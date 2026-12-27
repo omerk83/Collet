@@ -1,0 +1,281 @@
+{
+ "id": "mirrored-block",
+ "title": "Block mirrored into a second body",
+ "prompt": "Model a 10 mm by 20 mm block, 5 mm thick, one corner at the origin, then mirror it about the YZ plane, so that the part holds two separate blocks that touch along x = 0 (a mirrored new body stays its own body). Make these named parameters, with these names, so that I can edit them later: length = 10 mm, width = 20 mm, thickness = 5 mm.",
+ "expect": {
+  "volume": 2000,
+  "surfaces": {
+   "plane": 12
+  },
+  "bodies": 2
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 10.0
+  },
+  {
+   "name": "width",
+   "value": 20.0
+  },
+  {
+   "name": "thickness",
+   "value": 5.0
+  }
+ ],
+ "edit": {
+  "name": "thickness",
+  "expr": "10 mm",
+  "volume": 4000
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Block mirrored into a second body"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "5 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Block sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           10,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           10,
+           0
+          ],
+          "to": [
+           10,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           10,
+           10
+          ],
+          "to": [
+           0,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           10
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Half",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "thickness",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/mirror",
+      "name": "Mirror",
+      "definition": {
+       "seed": "$x1.id",
+       "plane": {
+        "datum": "YZ"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

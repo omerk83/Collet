@@ -1,0 +1,28 @@
+[package]
+name = "collet-plugin-host"
+description = "Out-of-process plugins (ADR-0010): find, start, talk to, time out and stop them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "collet-plugin-mass-properties"
+path = "src/bin/mass_properties.rs"
+
+# A plugin that behaves badly on purpose, for the host's tests.
+[[bin]]
+name = "collet-plugin-testbed"
+path = "src/bin/testbed.rs"
+
+[dependencies]
+collet-packages.workspace = true
+collet-core.workspace = true
+collet-app-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

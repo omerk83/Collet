@@ -1,0 +1,186 @@
+{
+ "id": "tube",
+ "title": "Tube",
+ "prompt": "Model a tube with a 40 mm outside diameter, a 30 mm inside diameter and 50 mm length, its axis on Z through the origin, standing on the XY plane. Make these named parameters, with these names, so that I can edit them later: outer_d = 40 mm, inner_d = 30 mm, length = 50 mm.",
+ "expect": {
+  "volume": 27488.93571891069,
+  "surfaces": {
+   "plane": 2,
+   "cylinder": 2
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "outer_d",
+   "value": 40
+  },
+  {
+   "name": "inner_d",
+   "value": 30
+  },
+  {
+   "name": "length",
+   "value": 50
+  }
+ ],
+ "edit": {
+  "name": "inner_d",
+  "expr": "36 mm",
+  "volume": 11938.052083641212
+ },
+ "replay": [
+  {
+   "say": "Two concentric circles in one sketch; the inner one becomes the bore.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Tube"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "outer_d",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "inner_d",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "50 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Tube sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_o1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        },
+        {
+         "id": "e_i1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_oo",
+         "coincident": [
+          "origin",
+          "e_o1.center"
+         ]
+        },
+        {
+         "id": "c_io",
+         "coincident": [
+          "origin",
+          "e_i1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_od",
+         "diameter": {
+          "of": [
+           "e_o1"
+          ]
+         },
+         "value": "outer_d"
+        },
+        {
+         "id": "c_id",
+         "diameter": {
+          "of": [
+           "e_i1"
+          ]
+         },
+         "value": "inner_d"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Tube",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "depth": "length",
+       "operation": "new"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Move face",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 26949.69,
+      "faces": 7
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/move-face/features/f_2umg6cty.moveface.json": "{\n  \"format\": 1,\n  \"id\": \"f_2umg6cty\",\n  \"type\": \"builtin/move_face\",\n  \"name\": \"Moveface1\",\n  \"definition\": {\n    \"faces\": [\n      {\"face\": \"f_ewyntwbp/side/e_c\"}\n    ],\n    \"type\": \"translate\",\n    \"dx\": \"15 mm\",\n    \"dy\": \"3 mm\"\n  }\n}\n",
+  "parts/move-face/features/f_ewyntwbp.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_ewyntwbp\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_qfh58zby\"\n    },\n    \"depth\": \"20 mm\"\n  }\n}\n",
+  "parts/move-face/features/f_qfh58zby.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_qfh58zby\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_2\", \"line\": {\"from\": [40, 0], \"to\": [40, 30]}},\n      {\"id\": \"e_3\", \"line\": {\"from\": [40, 30], \"to\": [0, 30]}},\n      {\"id\": \"e_4\", \"line\": {\"from\": [0, 30], \"to\": [0, 0]}},\n      {\"id\": \"e_c\", \"circle\": {\"center\": [12, 15], \"radius\": 4}}\n    ]\n  }\n}\n",
+  "parts/move-face/features/f_r2zvuq8h.moveface.json": "{\n  \"format\": 1,\n  \"id\": \"f_r2zvuq8h\",\n  \"type\": \"builtin/move_face\",\n  \"name\": \"Moveface3\",\n  \"definition\": {\n    \"faces\": [\n      {\"face\": \"f_ewyntwbp/side/e_c\"}\n    ],\n    \"distance\": \"1 mm\"\n  }\n}\n",
+  "parts/move-face/features/f_xykg8ygy.moveface.json": "{\n  \"format\": 1,\n  \"id\": \"f_xykg8ygy\",\n  \"type\": \"builtin/move_face\",\n  \"name\": \"Moveface2\",\n  \"definition\": {\n    \"faces\": [\n      {\"face\": \"f_ewyntwbp/cap-end\"}\n    ],\n    \"distance\": \"3 mm\"\n  }\n}\n",
+  "parts/move-face/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_2iixqwvu\",\n  \"name\": \"Move face\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_qfh58zby\",\n    \"f_ewyntwbp\",\n    \"f_2umg6cty\",\n    \"f_xykg8ygy\",\n    \"f_r2zvuq8h\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"move-face\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_2iixqwvu\", \"kind\": \"part\", \"path\": \"parts/move-face\"}\n  ]\n}\n"
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "f_m4c8y2ne",
+  "type": "builtin/fillet",
+  "name": "Corner fillets",
+  "definition": {
+    "radius": "corner_r",
+    "edges": [
+      {"edge": {"between": ["f_p03hz1vd/side/e_a1", "f_p03hz1vd/side/e_a2"]}, "hint": [40, 0, 5]},
+      {"query": {"filter": {"input": {"edges_between": [{"query": {"created_by": {"feature": "f_p03hz1vd", "kind": "face", "role": "side"}}}, {"query": {"created_by": {"feature": "f_p03hz1vd", "kind": "face", "role": "side"}}}]}, "where": {"parallel_to": "Z"}}}}
+    ]
+  }
+}

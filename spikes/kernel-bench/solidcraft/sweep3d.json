@@ -1,0 +1,89 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Prof"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "radius": 3
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "Path"
+   }
+  },
+  {
+   "command": "sketch.options",
+   "params": {
+    "sketch_3d": true
+   }
+  },
+  {
+   "command": "sketch.spline3d",
+   "params": {
+    "points": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      20
+     ],
+     [
+      10,
+      5,
+      40
+     ],
+     [
+      30,
+      20,
+      50
+     ],
+     [
+      60,
+      20,
+      45
+     ],
+     [
+      80,
+      0,
+      60
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.sweep",
+   "params": {
+    "sketch": "Prof",
+    "path_sketch": "Path",
+    "path": [
+     "w1"
+    ]
+   }
+  }
+ ]
+}

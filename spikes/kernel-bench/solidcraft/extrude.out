@@ -1,0 +1,30 @@
+{
+  "timings": [
+    {
+      "command": "sketch.create",
+      "index": 0,
+      "ms": 1.671
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "index": 1,
+      "ms": 1.045
+    },
+    {
+      "command": "sketch.circle.center",
+      "index": 2,
+      "ms": 0.487
+    },
+    {
+      "command": "sketch.finish",
+      "index": 3,
+      "ms": 0.023
+    },
+    {
+      "command": "solid.extrude",
+      "index": 4,
+      "ms": 25.3
+    }
+  ],
+  "total_ms": 28.652
+}

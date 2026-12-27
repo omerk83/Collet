@@ -1,0 +1,30 @@
+[package]
+name = "collet-agent"
+description = "The agent's side of Collet: tools made from the command registry, run on a session"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+collet-core.workspace = true
+collet-app-core.workspace = true
+collet-commands.workspace = true
+collet-doc.workspace = true
+# The agent's eyes draw the model with the window's own renderer, off screen.
+collet-kernel-api.workspace = true
+collet-viewport.workspace = true
+glam.workspace = true
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+pollster.workspace = true
+wgpu.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+ureq.workspace = true
+keyring.workspace = true
+# The window's endpoint (`live`): a Unix socket or a named pipe, one thread.
+tokio = { workspace = true, features = ["net", "io-util", "sync", "macros"] }
+
+[lints]
+workspace = true

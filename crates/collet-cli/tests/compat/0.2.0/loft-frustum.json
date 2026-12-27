@@ -1,0 +1,31 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Loft frustum",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 7000.0,
+      "faces": 6
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/loft-frustum/features/f_94u7bv2r.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_94u7bv2r\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane1\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"h\"\n  }\n}\n",
+  "parts/loft-frustum/features/f_m4z5vwh5.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_m4z5vwh5\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"plane\": \"f_94u7bv2r\"\n    },\n    \"entities\": [\n      {\"id\": \"e_b1\", \"line\": {\"from\": [5, 5], \"to\": [15, 5]}},\n      {\"id\": \"e_b2\", \"line\": {\"from\": [15, 5], \"to\": [15, 15]}},\n      {\"id\": \"e_b3\", \"line\": {\"from\": [15, 15], \"to\": [5, 15]}},\n      {\"id\": \"e_b4\", \"line\": {\"from\": [5, 15], \"to\": [5, 5]}}\n    ]\n  }\n}\n",
+  "parts/loft-frustum/features/f_ntaghp93.loft.json": "{\n  \"format\": 1,\n  \"id\": \"f_ntaghp93\",\n  \"type\": \"builtin/loft\",\n  \"name\": \"Loft1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_si2dxss7\"\n    },\n    \"profile2\": {\n      \"sketch\": \"f_m4z5vwh5\"\n    },\n    \"ruled\": \"yes\"\n  }\n}\n",
+  "parts/loft-frustum/features/f_si2dxss7.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_si2dxss7\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [20, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [20, 0], \"to\": [20, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [20, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/loft-frustum/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_nf8vfxff\",\n  \"name\": \"Loft frustum\",\n  \"parameters\": [\n    {\"id\": \"p_5q5gr82x\", \"name\": \"h\", \"expr\": \"30 mm\"}\n  ],\n  \"features\": [\n    \"f_si2dxss7\",\n    \"f_94u7bv2r\",\n    \"f_m4z5vwh5\",\n    \"f_ntaghp93\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"loft-frustum\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_nf8vfxff\", \"kind\": \"part\", \"path\": \"parts/loft-frustum\"}\n  ]\n}\n"
+ }
+}

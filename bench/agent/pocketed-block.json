@@ -1,0 +1,488 @@
+{
+ "id": "pocketed-block",
+ "title": "Block with a pocket",
+ "prompt": "Model a 50 mm by 30 mm by 20 mm block with one corner at the origin, and cut a rectangular pocket 20 mm (along X) by 10 mm (along Y) and 8 mm deep into its bottom face (the XY plane), with the pocket's lower-left corner at x = 15 mm, y = 10 mm. Make these named parameters, with these names, so that I can edit them later: length = 50 mm, width = 30 mm, height = 20 mm, pocket_w = 20 mm, pocket_l = 10 mm, pocket_depth = 8 mm.",
+ "expect": {
+  "volume": 28400,
+  "surfaces": {
+   "plane": 11
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 50
+  },
+  {
+   "name": "width",
+   "value": 30
+  },
+  {
+   "name": "height",
+   "value": 20
+  },
+  {
+   "name": "pocket_w",
+   "value": 20
+  },
+  {
+   "name": "pocket_l",
+   "value": 10
+  },
+  {
+   "name": "pocket_depth",
+   "value": 8
+  }
+ ],
+ "edit": {
+  "name": "pocket_depth",
+  "expr": "12 mm",
+  "volume": 27600
+ },
+ "replay": [
+  {
+   "say": "The block, then a pocket cut from its bottom face with a second sketch.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Pocketed block"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "50 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "pocket_w",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "pocket_l",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "pocket_depth",
+      "expr": "8 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Block sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           10,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           10,
+           0
+          ],
+          "to": [
+           10,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           10,
+           10
+          ],
+          "to": [
+           0,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           10
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Block",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "height",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Pocket sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_b1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           10,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_b2",
+         "line": {
+          "from": [
+           10,
+           0
+          ],
+          "to": [
+           10,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_b3",
+         "line": {
+          "from": [
+           10,
+           10
+          ],
+          "to": [
+           0,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_b4",
+         "line": {
+          "from": [
+           0,
+           10
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_bj0",
+         "coincident": [
+          "e_b1.end",
+          "e_b2.start"
+         ]
+        },
+        {
+         "id": "c_bj1",
+         "coincident": [
+          "e_b2.end",
+          "e_b3.start"
+         ]
+        },
+        {
+         "id": "c_bj2",
+         "coincident": [
+          "e_b3.end",
+          "e_b4.start"
+         ]
+        },
+        {
+         "id": "c_bj3",
+         "coincident": [
+          "e_b4.end",
+          "e_b1.start"
+         ]
+        },
+        {
+         "id": "c_bh1",
+         "horizontal": [
+          "e_b1"
+         ]
+        },
+        {
+         "id": "c_bv2",
+         "vertical": [
+          "e_b2"
+         ]
+        },
+        {
+         "id": "c_bh3",
+         "horizontal": [
+          "e_b3"
+         ]
+        },
+        {
+         "id": "c_bv4",
+         "vertical": [
+          "e_b4"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_bx",
+         "distance": {
+          "of": [
+           "origin",
+           "e_b1.start"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "15 mm"
+        },
+        {
+         "id": "c_by",
+         "distance": {
+          "of": [
+           "origin",
+           "e_b1.start"
+          ],
+          "direction": "vertical"
+         },
+         "value": "10 mm"
+        },
+        {
+         "id": "c_bd1",
+         "distance": {
+          "of": [
+           "e_b1"
+          ]
+         },
+         "value": "pocket_w"
+        },
+        {
+         "id": "c_bd2",
+         "distance": {
+          "of": [
+           "e_b2"
+          ]
+         },
+         "value": "pocket_l"
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Pocket",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "depth": "pocket_depth",
+       "operation": "cut"
+      }
+     },
+     "as": "x2"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

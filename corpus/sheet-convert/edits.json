@@ -1,0 +1,11 @@
+[
+  {"command": "part.create", "params": {"name": "Solid L"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "arc": {"center": [20, 5], "from": [20, 0], "to": [25, 5]}}, {"id": "e_a2", "line": {"from": [25, 5], "to": [25, 20]}}, {"id": "e_a3", "line": {"from": [25, 20], "to": [23, 20]}}, {"id": "e_a4", "line": {"from": [23, 20], "to": [23, 5]}}, {"id": "e_a5", "arc": {"center": [20, 5], "from": [20, 2], "to": [23, 5]}}, {"id": "e_a6", "line": {"from": [20, 2], "to": [0, 2]}}, {"id": "e_a7", "line": {"from": [0, 2], "to": [0, 0]}}, {"id": "e_a8", "line": {"from": [0, 0], "to": [20, 0]}}]}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s1.id"}, "depth": "30 mm"}}, "as": "b"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/convert_to_sheet", "definition": {"face": [{"face": "${b.id}/side/e_a6"}]}}, "as": "c"},
+  {"check": "the conversion leaves the solid as it was", "volume": 2476.9911184307753},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/edge_flange", "definition": {"edge": [{"edge": {"between": ["${b.id}/side/e_a6", "${b.id}/side/e_a7"]}}], "length": "12 mm"}}, "as": "f"},
+  {"check": "a flange on the converted sheet takes its thickness and radius", "volume": 2973.9822368615505},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$b.id", "definition": {"profile": {"sketch": "$s1.id"}, "depth": "40 mm"}}},
+  {"check": "a wider solid keeps the names", "volume": 3965.309649148734}
+]

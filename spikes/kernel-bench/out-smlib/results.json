@@ -1,0 +1,107 @@
+{
+ "kernel": "SMLib C++ (usd-brep 1.0.1)",
+ "results": [
+  {
+   "case": "extrude",
+   "seconds": 0.0036,
+   "note": "profile+hole",
+   "volume": 7214.601836629627,
+   "expected": 7214.601836602552,
+   "rel_err": 3.7527708930127384e-12,
+   "faces": 7,
+   "valid": true,
+   "step": "unsupported (no STEP in SM_API)",
+   "mesh_seconds": 0.0151,
+   "watertight": true,
+   "triangles": 272,
+   "mesh_volume_rel": 0.000175920110671711
+  },
+  {
+   "case": "revolve",
+   "seconds": 0.0048,
+   "volume": 38013.27110822922,
+   "expected": 38013.2711084365,
+   "rel_err": 5.452766217397565e-12,
+   "faces": 6,
+   "valid": true,
+   "step": "unsupported (no STEP in SM_API)",
+   "mesh_seconds": 0.0861,
+   "watertight": true,
+   "triangles": 2056,
+   "mesh_volume_rel": 0.0002685519366526548
+  },
+  {
+   "case": "sweep3d",
+   "seconds": 0.0259,
+   "note": "pipe_sweep (circular section)",
+   "volume": 3881.5042875078643,
+   "expected": null,
+   "faces": 3,
+   "valid": true,
+   "step": "unsupported (no STEP in SM_API)",
+   "mesh_seconds": 0.2858,
+   "watertight": true,
+   "triangles": 17778,
+   "mesh_volume_rel": 0.001705180209050151
+  },
+  {
+   "case": "loft-frustum",
+   "seconds": 0.0038,
+   "volume": 21991.14857283835,
+   "expected": 21991.14857512855,
+   "rel_err": 1.0414200234649773e-10,
+   "faces": 3,
+   "valid": true,
+   "step": "unsupported (no STEP in SM_API)",
+   "mesh_seconds": 0.014,
+   "watertight": true,
+   "triangles": 508,
+   "mesh_volume_rel": 0.0004041789471738129
+  },
+  {
+   "case": "loft-sq-circle-sq",
+   "seconds": 0.0086,
+   "volume": 17862.41590730685,
+   "expected": null,
+   "faces": 6,
+   "valid": true,
+   "step": "unsupported (no STEP in SM_API)",
+   "mesh_seconds": 0.2024,
+   "watertight": true,
+   "triangles": 16404,
+   "mesh_volume_rel": 0.00029052888950091386
+  },
+  {
+   "case": "fillet-on-boolean",
+   "seconds": 0.0162,
+   "volume": 7173.222441587748,
+   "expected": 7173.22244165753,
+   "rel_err": 9.728109096823861e-12,
+   "faces": 12,
+   "valid": true,
+   "step": "unsupported (no STEP in SM_API)",
+   "mesh_seconds": 0.0375,
+   "watertight": true,
+   "triangles": 1776,
+   "mesh_volume_rel": 0.00012460851622635922
+  },
+  {
+   "case": "shell",
+   "seconds": 0.0638,
+   "volume": 2620.9878562525428,
+   "expected": 2620.987821754713,
+   "rel_err": 1.3162148070798068e-08,
+   "faces": 19,
+   "valid": true,
+   "step": "unsupported (no STEP in SM_API)",
+   "mesh_seconds": 0.0127,
+   "watertight": true,
+   "triangles": 412,
+   "mesh_volume_rel": 6.11365063010905e-05
+  },
+  {
+   "case": "move-face",
+   "unsupported": "SM_API has no move/offset-face (direct edit) operation"
+  }
+ ]
+}

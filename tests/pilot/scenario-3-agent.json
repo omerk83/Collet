@@ -1,0 +1,77 @@
+{
+  "turns": [
+    [
+      {
+        "text": "1. Inspect the model tree.\n2. Increase Block depth to 15 mm.",
+        "calls": [
+          { "id": "m1", "name": "model_tree", "arguments": {} }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "e1",
+            "name": "feature_edit",
+            "arguments": {
+              "part": "$m1.parts.0.id",
+              "id": "$m1.parts.0.features.1.id",
+              "set": { "depth": "15 mm" }
+            }
+          }
+        ]
+      },
+      {
+        "text": "Increased Block depth to 15 mm (12000 mm³)."
+      }
+    ],
+    [
+      {
+        "text": "1. Create a second part.\n2. Pause before finishing so Stop agent can interrupt.",
+        "calls": [
+          { "id": "s1", "name": "part_create", "arguments": { "name": "Temp" } }
+        ]
+      },
+      {
+        "delay_ms": 2000,
+        "text": "Finished creating Temp."
+      }
+    ],
+    [
+      {
+        "text": "1. Read the tree.\n2. Rename Block and change its depth to 12 mm.",
+        "calls": [
+          { "id": "m2", "name": "model_tree", "arguments": {} }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "r1",
+            "name": "feature_rename",
+            "arguments": {
+              "part": "$m2.parts.0.id",
+              "id": "$m2.parts.0.features.1.id",
+              "name": "TallBlock"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "e2",
+            "name": "feature_edit",
+            "arguments": {
+              "part": "$m2.parts.0.id",
+              "id": "$m2.parts.0.features.1.id",
+              "set": { "depth": "12 mm" }
+            }
+          }
+        ]
+      },
+      {
+        "text": "Renamed Block to TallBlock and set depth to 12 mm."
+      }
+    ]
+  ]
+}

@@ -1,0 +1,210 @@
+== two holes through the top wall only
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_x1 builtin/extrude built
+  feature f_s3 builtin/sketch built
+  feature f_x3 builtin/extrude built
+  feature f_p1 builtin/plane built
+  feature f_s2 builtin/sketch built
+  feature f_h1 builtin/hole built
+  body f_x1#0 valid, volume 12000.000, plane 6
+    edge (f_x1/side/e_a1|f_x1/cap-start)
+    edge (f_x1/side/e_a1|f_x1/side/e_a2)
+    edge (f_x1/side/e_a1|f_x1/side/e_a4)
+    edge (f_x1/side/e_a1|f_x3/side/e_s1)
+    edge (f_x1/side/e_a2|f_x1/cap-start)
+    edge (f_x1/side/e_a2|f_x1/side/e_a3)
+    edge (f_x1/side/e_a2|f_x3/side/e_s1)
+    edge (f_x1/side/e_a3|f_x1/cap-start)
+    edge (f_x1/side/e_a3|f_x1/side/e_a4)
+    edge (f_x1/side/e_a3|f_x3/side/e_s1)
+    edge (f_x1/side/e_a4|f_x1/cap-start)
+    edge (f_x1/side/e_a4|f_x3/side/e_s1)
+    face f_x1/cap-start
+    face f_x1/side/e_a1
+    face f_x1/side/e_a2
+    face f_x1/side/e_a3
+    face f_x1/side/e_a4
+    face f_x3/side/e_s1
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x1/cap-start>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x1/cap-start>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x1/cap-start>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x1/cap-start>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x3/side/e_s1>
+  body f_x3#0 valid, volume 11657.881, cylinder 2, plane 6
+    edge (f_h1/side/e_h1b|f_x1/cap-end)
+    edge (f_h1/side/e_h1b|f_x3/side/e_s3)
+    edge (f_h1/side/e_h2b|f_x1/cap-end)
+    edge (f_h1/side/e_h2b|f_x3/side/e_s3)
+    edge (f_x1/side/e_a1|f_x1/cap-end)
+    edge (f_x1/side/e_a1|f_x1/side/e_a2)
+    edge (f_x1/side/e_a1|f_x1/side/e_a4)
+    edge (f_x1/side/e_a1|f_x3/side/e_s3)
+    edge (f_x1/side/e_a2|f_x1/cap-end)
+    edge (f_x1/side/e_a2|f_x1/side/e_a3)
+    edge (f_x1/side/e_a2|f_x3/side/e_s3)
+    edge (f_x1/side/e_a3|f_x1/cap-end)
+    edge (f_x1/side/e_a3|f_x1/side/e_a4)
+    edge (f_x1/side/e_a3|f_x3/side/e_s3)
+    edge (f_x1/side/e_a4|f_x1/cap-end)
+    edge (f_x1/side/e_a4|f_x3/side/e_s3)
+    face f_h1/side/e_h1b
+    face f_h1/side/e_h2b
+    face f_x1/cap-end
+    face f_x1/side/e_a1
+    face f_x1/side/e_a2
+    face f_x1/side/e_a3
+    face f_x1/side/e_a4
+    face f_x3/side/e_s3
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x1/cap-end>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x1/cap-end>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x1/cap-end>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x1/cap-end>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x3/side/e_s3>
+== the second hole goes through both walls
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_x1 builtin/extrude built
+  feature f_s3 builtin/sketch built
+  feature f_x3 builtin/extrude built
+  feature f_p1 builtin/plane built
+  feature f_s2 builtin/sketch built
+  feature f_h1 builtin/hole built
+  body f_x1#0 valid, volume 11828.940, cylinder 1, plane 6
+    edge (f_h1/side/e_h2b|f_x1/cap-start)
+    edge (f_h1/side/e_h2b|f_x3/side/e_s1)
+    edge (f_x1/side/e_a1|f_x1/cap-start)
+    edge (f_x1/side/e_a1|f_x1/side/e_a2)
+    edge (f_x1/side/e_a1|f_x1/side/e_a4)
+    edge (f_x1/side/e_a1|f_x3/side/e_s1)
+    edge (f_x1/side/e_a2|f_x1/cap-start)
+    edge (f_x1/side/e_a2|f_x1/side/e_a3)
+    edge (f_x1/side/e_a2|f_x3/side/e_s1)
+    edge (f_x1/side/e_a3|f_x1/cap-start)
+    edge (f_x1/side/e_a3|f_x1/side/e_a4)
+    edge (f_x1/side/e_a3|f_x3/side/e_s1)
+    edge (f_x1/side/e_a4|f_x1/cap-start)
+    edge (f_x1/side/e_a4|f_x3/side/e_s1)
+    face f_h1/side/e_h2b
+    face f_x1/cap-start
+    face f_x1/side/e_a1
+    face f_x1/side/e_a2
+    face f_x1/side/e_a3
+    face f_x1/side/e_a4
+    face f_x3/side/e_s1
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x1/cap-start>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x1/cap-start>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x1/cap-start>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x1/cap-start>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x3/side/e_s1>
+  body f_x3#0 valid, volume 11657.881, cylinder 2, plane 6
+    edge (f_h1/side/e_h1b|f_x1/cap-end)
+    edge (f_h1/side/e_h1b|f_x3/side/e_s3)
+    edge (f_h1/side/e_h2b|f_x1/cap-end)
+    edge (f_h1/side/e_h2b|f_x3/side/e_s3)
+    edge (f_x1/side/e_a1|f_x1/cap-end)
+    edge (f_x1/side/e_a1|f_x1/side/e_a2)
+    edge (f_x1/side/e_a1|f_x1/side/e_a4)
+    edge (f_x1/side/e_a1|f_x3/side/e_s3)
+    edge (f_x1/side/e_a2|f_x1/cap-end)
+    edge (f_x1/side/e_a2|f_x1/side/e_a3)
+    edge (f_x1/side/e_a2|f_x3/side/e_s3)
+    edge (f_x1/side/e_a3|f_x1/cap-end)
+    edge (f_x1/side/e_a3|f_x1/side/e_a4)
+    edge (f_x1/side/e_a3|f_x3/side/e_s3)
+    edge (f_x1/side/e_a4|f_x1/cap-end)
+    edge (f_x1/side/e_a4|f_x3/side/e_s3)
+    face f_h1/side/e_h1b
+    face f_h1/side/e_h2b
+    face f_x1/cap-end
+    face f_x1/side/e_a1
+    face f_x1/side/e_a2
+    face f_x1/side/e_a3
+    face f_x1/side/e_a4
+    face f_x3/side/e_s3
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x1/cap-end>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x1/cap-end>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x1/cap-end>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x1/cap-end>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x3/side/e_s3>
+== M8, both up to next
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_x1 builtin/extrude built
+  feature f_s3 builtin/sketch built
+  feature f_x3 builtin/extrude built
+  feature f_p1 builtin/plane built
+  feature f_s2 builtin/sketch built
+  feature f_h1 builtin/hole built
+  body f_x1#0 valid, volume 12000.000, plane 6
+    edge (f_x1/side/e_a1|f_x1/cap-start)
+    edge (f_x1/side/e_a1|f_x1/side/e_a2)
+    edge (f_x1/side/e_a1|f_x1/side/e_a4)
+    edge (f_x1/side/e_a1|f_x3/side/e_s1)
+    edge (f_x1/side/e_a2|f_x1/cap-start)
+    edge (f_x1/side/e_a2|f_x1/side/e_a3)
+    edge (f_x1/side/e_a2|f_x3/side/e_s1)
+    edge (f_x1/side/e_a3|f_x1/cap-start)
+    edge (f_x1/side/e_a3|f_x1/side/e_a4)
+    edge (f_x1/side/e_a3|f_x3/side/e_s1)
+    edge (f_x1/side/e_a4|f_x1/cap-start)
+    edge (f_x1/side/e_a4|f_x3/side/e_s1)
+    face f_x1/cap-start
+    face f_x1/side/e_a1
+    face f_x1/side/e_a2
+    face f_x1/side/e_a3
+    face f_x1/side/e_a4
+    face f_x3/side/e_s1
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x1/cap-start>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x1/cap-start>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x1/cap-start>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x3/side/e_s1>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x1/cap-start>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x3/side/e_s1>
+  body f_x3#0 valid, volume 11363.827, cylinder 2, plane 6
+    edge (f_h1/side/e_h1b|f_x1/cap-end)
+    edge (f_h1/side/e_h1b|f_x3/side/e_s3)
+    edge (f_h1/side/e_h2b|f_x1/cap-end)
+    edge (f_h1/side/e_h2b|f_x3/side/e_s3)
+    edge (f_x1/side/e_a1|f_x1/cap-end)
+    edge (f_x1/side/e_a1|f_x1/side/e_a2)
+    edge (f_x1/side/e_a1|f_x1/side/e_a4)
+    edge (f_x1/side/e_a1|f_x3/side/e_s3)
+    edge (f_x1/side/e_a2|f_x1/cap-end)
+    edge (f_x1/side/e_a2|f_x1/side/e_a3)
+    edge (f_x1/side/e_a2|f_x3/side/e_s3)
+    edge (f_x1/side/e_a3|f_x1/cap-end)
+    edge (f_x1/side/e_a3|f_x1/side/e_a4)
+    edge (f_x1/side/e_a3|f_x3/side/e_s3)
+    edge (f_x1/side/e_a4|f_x1/cap-end)
+    edge (f_x1/side/e_a4|f_x3/side/e_s3)
+    face f_h1/side/e_h1b
+    face f_h1/side/e_h2b
+    face f_x1/cap-end
+    face f_x1/side/e_a1
+    face f_x1/side/e_a2
+    face f_x1/side/e_a3
+    face f_x1/side/e_a4
+    face f_x3/side/e_s3
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x1/cap-end>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a2|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x1/cap-end>
+    vertex <f_x1/side/e_a1|f_x1/side/e_a4|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x1/cap-end>
+    vertex <f_x1/side/e_a2|f_x1/side/e_a3|f_x3/side/e_s3>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x1/cap-end>
+    vertex <f_x1/side/e_a3|f_x1/side/e_a4|f_x3/side/e_s3>

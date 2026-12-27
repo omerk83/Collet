@@ -1,0 +1,20 @@
+L 90                               faces  3 Polygon  overlap   -0.000 area   2243.788 expected   2243.788 err 8.6e-08 | length 56.0947 expected 56.0947 
+L 90 after STEP                    faces  3 Polygon  overlap   -0.000 area   2243.788 expected   2243.788 err 8.6e-08 | length 56.0947 expected 56.0947 
+L acute (135 bend)                 faces  3 Polygon  overlap   -0.000 area   2365.682 expected   2365.681 err 8.4e-08 | length 59.1420 expected 59.1420 
+L acute (135 bend) after STEP      faces  3 Polygon  overlap   -0.000 area   2365.682 expected   2365.681 err 8.4e-08 | length 59.1420 expected 59.1420 
+L obtuse (30 bend)                 faces  3 Polygon  overlap   -0.000 area   2081.263 expected   2081.263 err 8.8e-08 | length 52.0316 expected 52.0316 
+L obtuse (30 bend) after STEP      faces  3 Polygon  overlap   -0.000 area   2081.263 expected   2081.263 err 8.8e-08 | length 52.0316 expected 52.0316 
+U channel                          faces  5 Polygon  overlap   -0.000 area   4087.575 expected   4087.575 err 7.0e-08 | length 102.1894 expected 102.1894 
+U channel after STEP               faces  5 Polygon  overlap   -0.000 area   4087.575 expected   4087.575 err 7.0e-08 | length 102.1894 expected 102.1894 
+Z (opposite bends)                 faces  5 Polygon  overlap   -0.000 area   2687.575 expected   2687.575 err 8.0e-08 | length 67.1894 expected 67.1894 
+Z (opposite bends) after STEP      faces  5 Polygon  overlap   -0.000 area   2687.575 expected   2687.575 err 8.0e-08 | length 67.1894 expected 67.1894 
+hem (180)                          faces  3 Polygon  overlap   -0.000 area   2007.575 expected   2007.575 err 9.0e-08 | length 50.1894 expected 50.1894 
+hem (180) after STEP               faces  3 Polygon  overlap   -0.000 area   2007.575 expected   2007.575 err 9.0e-08 | length 50.1894 expected 50.1894 
+hat, four bends                    faces  9 Polygon  overlap   -0.000 area   4175.151 expected   4175.150 err 6.9e-08 | length 104.3788 expected 104.3788 
+hat, four bends after STEP         faces  9 Polygon  overlap   -0.000 area   4175.151 expected   4175.150 err 6.9e-08 | length 104.3788 expected 104.3788 
+L 90, K = 0.33                     faces  3 Polygon  overlap   -0.000 area   2229.965 expected   2229.965 err 8.6e-08 | length 55.7491 expected 55.7491 
+L 90, K = 0.50                     faces  3 Polygon  overlap   -0.000 area   2251.328 expected   2251.327 err 8.6e-08 | length 56.2832 expected 56.2832 
+L 90 with a hole across the bend   faces  3 Polygon  overlap   -0.000  volume removed 126.3
+    flat holes 1, sizes [(8.0, 11.26)], area removed 71.15
+tray: four flanges on one base     faces  9 Polygon  overlap   -0.000 area   4975.151 expected   4975.150 err 6.6e-08 
+unfold refusal: closed square tube REFUSED: the faces form a closed loop; it needs a rip

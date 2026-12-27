@@ -1,0 +1,243 @@
+[32;1m
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+[0m
+[32;1m******        Transferring Shape, ShapeType = 2                      ******
+[0m
+[32;1m** WorkSession : Sending all data
+[0m
+[32;1m Step File Name : out-occt/extrude.step(434 ents)  Write  Done
+[0m
+[32;1m
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+[0m
+[32;1m******        Transferring Shape, ShapeType = 2                      ******
+[0m
+[32;1m** WorkSession : Sending all data
+[0m
+[32;1m Step File Name : out-occt/revolve.step(292 ents)  Write  Done
+[0m
+[32;1m
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+[0m
+[32;1m******        Transferring Shape, ShapeType = 2                      ******
+[0m
+[32;1m** WorkSession : Sending all data
+[0m
+[32;1m Step File Name : out-occt/sweep3d.step(948 ents)  Write  Done
+[0m
+[32;1m
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+[0m
+[32;1m******        Transferring Shape, ShapeType = 2                      ******
+[0m
+[32;1m** WorkSession : Sending all data
+[0m
+[32;1m Step File Name : out-occt/loft-frustum.step(115 ents)  Write  Done
+[0m
+[32;1m
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+[0m
+[32;1m******        Transferring Shape, ShapeType = 2                      ******
+[0m
+[32;1m** WorkSession : Sending all data
+[0m
+[32;1m Step File Name : out-occt/loft-sq-circle-sq.step(663 ents)  Write  Done
+[0m
+[32;1m
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+[0m
+[32;1m******        Transferring Shape, ShapeType = 0                      ******
+[0m
+[32;1m** WorkSession : Sending all data
+[0m
+[32;1m Step File Name : out-occt/fillet-on-boolean.step(824 ents)  Write  Done
+[0m
+[32;1m
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+[0m
+[32;1m******        Transferring Shape, ShapeType = 2                      ******
+[0m
+[32;1m** WorkSession : Sending all data
+[0m
+[32;1m Step File Name : out-occt/shell.step(1328 ents)  Write  Done
+[0m
+[32;1m
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+[0m
+[32;1m******        Transferring Shape, ShapeType = 0                      ******
+[0m
+[32;1m** WorkSession : Sending all data
+[0m
+[32;1m Step File Name : out-occt/move-face.step(705 ents)  Write  Done
+[0m
+{
+ "kernel": "OCCT 8.0.1 (cadquery-ocp 8.0.1.1.0)",
+ "results": [
+  {
+   "case": "extrude",
+   "seconds": 0.0008,
+   "volume": 7214.601836602551,
+   "expected": 7214.601836602552,
+   "rel_err": 1.2606304857444787e-16,
+   "faces": 7,
+   "valid": true,
+   "step_seconds": 0.0115,
+   "step_volume_rel": 3.7818914572334365e-15,
+   "step_faces": 7,
+   "step_valid": true,
+   "mesh_seconds": 0.2959,
+   "watertight": true,
+   "triangles": 300,
+   "mesh_volume_rel": 0.00014203311765313795
+  },
+  {
+   "case": "revolve",
+   "seconds": 0.0007,
+   "volume": 38013.2711084365,
+   "expected": 38013.2711084365,
+   "rel_err": 0.0,
+   "faces": 6,
+   "valid": true,
+   "step_seconds": 0.0162,
+   "step_volume_rel": 1.2249966228357348e-14,
+   "step_faces": 6,
+   "step_valid": true,
+   "mesh_seconds": 0.0277,
+   "watertight": true,
+   "triangles": 1536,
+   "mesh_volume_rel": 0.0002401315120198935
+  },
+  {
+   "case": "sweep3d",
+   "seconds": 0.0148,
+   "volume": 3926.082287574907,
+   "expected": null,
+   "faces": 3,
+   "valid": true,
+   "step_seconds": 0.0318,
+   "step_volume_rel": 4.280975501189884e-13,
+   "step_faces": 3,
+   "step_valid": true,
+   "mesh_seconds": 1.7295,
+   "watertight": true,
+   "triangles": 54908,
+   "mesh_volume_rel": 0.0025363702965301733
+  },
+  {
+   "case": "loft-frustum",
+   "seconds": 0.0016,
+   "volume": 21991.14857512855,
+   "expected": 21991.14857512855,
+   "rel_err": 0.0,
+   "faces": 3,
+   "valid": true,
+   "step_seconds": 0.0075,
+   "step_volume_rel": 5.111763251250591e-13,
+   "step_faces": 3,
+   "step_valid": true,
+   "mesh_seconds": 0.0569,
+   "watertight": true,
+   "triangles": 2278,
+   "mesh_volume_rel": 0.0006168631525379923
+  },
+  {
+   "case": "loft-sq-circle-sq",
+   "seconds": 0.0056,
+   "volume": 35230.48853189792,
+   "expected": null,
+   "faces": 7,
+   "valid": true,
+   "step_seconds": 0.0206,
+   "step_volume_rel": 8.260978393865558e-16,
+   "step_faces": 7,
+   "step_valid": true,
+   "mesh_seconds": 0.2458,
+   "watertight": true,
+   "triangles": 15926,
+   "mesh_volume_rel": 2.0493985880780203e-05
+  },
+  {
+   "case": "fillet-on-boolean",
+   "seconds": 0.0111,
+   "volume": 7173.222441657532,
+   "expected": 7173.22244165753,
+   "rel_err": 2.535805097834857e-16,
+   "faces": 12,
+   "valid": true,
+   "step_seconds": 0.0249,
+   "step_volume_rel": 9.00210809731374e-15,
+   "step_faces": 12,
+   "step_valid": true,
+   "mesh_seconds": 0.035,
+   "watertight": true,
+   "triangles": 2866,
+   "mesh_volume_rel": 7.561231097456573e-05
+  },
+  {
+   "case": "shell",
+   "seconds": 0.0199,
+   "volume": 2620.987821754714,
+   "expected": 2620.987821754713,
+   "rel_err": 3.4700455081246233e-16,
+   "faces": 19,
+   "valid": true,
+   "step_seconds": 0.0378,
+   "step_volume_rel": 8.328109219499093e-15,
+   "step_faces": 19,
+   "step_valid": true,
+   "mesh_seconds": 0.0154,
+   "watertight": true,
+   "triangles": 396,
+   "mesh_volume_rel": 0.00012814509745929183
+  },
+  {
+   "case": "move-face",
+   "seconds": 0.0051,
+   "volume": 9378.982387583317,
+   "expected": 9378.982387583317,
+   "rel_err": 0.0,
+   "faces": 12,
+   "valid": true,
+   "step_seconds": 0.0206,
+   "step_volume_rel": 3.684919881406937e-15,
+   "step_faces": 12,
+   "step_valid": true,
+   "mesh_seconds": 0.017,
+   "watertight": true,
+   "triangles": 450,
+   "mesh_volume_rel": 0.00014203311765312825
+  }
+ ]
+}

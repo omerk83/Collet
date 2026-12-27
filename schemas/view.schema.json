@@ -1,0 +1,560 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "name": {
+      "type": "string",
+      "description": "The label in the tree, such as `Drawing View1`."
+    },
+    "sheet": {
+      "type": "string",
+      "description": "The sheet it is on."
+    },
+    "source": {
+      "$ref": "#/$defs/ViewSource",
+      "description": "What it shows."
+    },
+    "position": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "format": "double"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Where the centre of its outline sits on the sheet."
+    },
+    "scale": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Scale"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Its own scale; `None` follows the sheet."
+    },
+    "view": {
+      "$ref": "#/$defs/ViewKind",
+      "description": "How it is derived."
+    },
+    "display": {
+      "$ref": "#/$defs/ViewDisplay",
+      "description": "Which lines it draws.",
+      "default": {
+        "hidden": "removed",
+        "tangent": "visible",
+        "centre_marks": true,
+        "centre_lines": true
+      }
+    },
+    "crop": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Outline"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Only what is inside this is drawn."
+    },
+    "breaks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Break"
+      },
+      "description": "Spans left out to shorten a long part."
+    },
+    "broken_out": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/BrokenOut"
+      },
+      "description": "Pockets cut into it."
+    },
+    "exploded": {
+      "type": "boolean",
+      "description": "An assembly drawn with its components moved apart, as its exploded view has them."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "sheet",
+    "source",
+    "position",
+    "view"
+  ],
+  "additionalProperties": true,
+  "description": "`<drawing>/views/<id>.json`.",
+  "title": "ViewFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ViewSource": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The file, relative to the folder of the drawing, with `/`; `None` for a document of\nthe drawing's own project."
+        },
+        "document": {
+          "type": "string",
+          "description": "Which document of that file."
+        },
+        "configuration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The configuration shown; `None` is Default."
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "additionalProperties": true,
+      "description": "What a drawing or a view shows: a part or assembly, in this project or another file."
+    },
+    "Scale": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "A drawing scale: `[1, 2]` is 1:2, half size."
+    },
+    "ViewKind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ViewProjection",
+          "description": "A kind this version draws."
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "A kind it does not."
+        }
+      ],
+      "description": "How a view is derived, or what a newer version wrote, kept as it is."
+    },
+    "ViewProjection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "named"
+            },
+            "orientation": {
+              "type": "string",
+              "description": "One of [`ORIENTATIONS`]."
+            }
+          },
+          "required": [
+            "kind",
+            "orientation"
+          ],
+          "additionalProperties": true,
+          "description": "Looking at the model from a named side."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "projected"
+            },
+            "from": {
+              "type": "string",
+              "description": "The view it comes from."
+            },
+            "direction": {
+              "type": "string",
+              "description": "One of [`DIRECTIONS`]."
+            }
+          },
+          "required": [
+            "kind",
+            "from",
+            "direction"
+          ],
+          "additionalProperties": true,
+          "description": "Folded out of another view."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "auxiliary"
+            },
+            "from": {
+              "type": "string",
+              "description": "The view it comes from."
+            },
+            "edge": {
+              "$ref": "#/$defs/ViewAnchor",
+              "description": "The edge it folds about."
+            },
+            "flip": {
+              "type": "boolean",
+              "description": "Looking from the other side.",
+              "default": false
+            }
+          },
+          "required": [
+            "kind",
+            "from",
+            "edge"
+          ],
+          "additionalProperties": true,
+          "description": "Looking square at an edge of another view."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "section"
+            },
+            "from": {
+              "type": "string",
+              "description": "The view the cutting line is drawn on."
+            },
+            "line": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "description": "The cutting line, in that view's coordinates (see [`shape`]): two points for a\nfull section, three for a half or an aligned one."
+            },
+            "flip": {
+              "type": "boolean",
+              "description": "Looking from the other side.",
+              "default": false
+            },
+            "label": {
+              "type": "string",
+              "description": "The letter it is labelled with, such as `A` for `SECTION A-A`."
+            },
+            "uncut": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "description": "Components the cut leaves whole, such as shafts, each the chain of component ids\nto it. Standard fasteners are left whole without being listed."
+            }
+          },
+          "required": [
+            "kind",
+            "from",
+            "line",
+            "label"
+          ],
+          "additionalProperties": true,
+          "description": "Another view cut along a line and seen square to it."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "flat_pattern"
+            },
+            "flip": {
+              "type": "boolean",
+              "description": "Seen from the other side, so that bends up are bends down."
+            },
+            "notes": {
+              "type": "boolean",
+              "description": "Each bend line says which way, how far and at what radius.",
+              "default": true
+            },
+            "k_factor": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double",
+              "description": "The K-factor to unfold by; left out, the part's own (its base flange's)."
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "kind"
+          ],
+          "description": "A sheet metal part laid flat (a flat pattern view)."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "detail"
+            },
+            "from": {
+              "type": "string",
+              "description": "The view it is taken from."
+            },
+            "centre": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "The centre of the circle, in that view's coordinates (see [`shape`])."
+            },
+            "radius": {
+              "type": "number",
+              "format": "double",
+              "description": "The radius of the circle, millimetres of the model."
+            },
+            "label": {
+              "type": "string",
+              "description": "The letter it is labelled with."
+            }
+          },
+          "required": [
+            "kind",
+            "from",
+            "centre",
+            "radius",
+            "label"
+          ],
+          "additionalProperties": true,
+          "description": "A circle of another view, drawn larger."
+        }
+      ],
+      "description": "How a view is derived."
+    },
+    "ViewAnchor": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The chain of component ids down to the part; empty when the view shows a part."
+        },
+        "body": {
+          "$ref": "#/$defs/AnchorBody",
+          "description": "The body."
+        },
+        "anchor": {
+          "type": "string",
+          "description": "The text form of a `collet_drawing::Anchor`, such as `edge (…)`."
+        }
+      },
+      "required": [
+        "body",
+        "anchor"
+      ],
+      "additionalProperties": true,
+      "description": "A name of something of a model that a view or dimension holds on to (ADR-0058)."
+    },
+    "AnchorBody": {
+      "type": "object",
+      "properties": {
+        "feature": {
+          "type": "string",
+          "description": "The feature."
+        },
+        "slot": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "Which of its bodies."
+        }
+      },
+      "required": [
+        "feature",
+        "slot"
+      ],
+      "additionalProperties": true,
+      "description": "A body, by the feature that added it and which of its bodies it is."
+    },
+    "ViewDisplay": {
+      "type": "object",
+      "properties": {
+        "hidden": {
+          "type": "string",
+          "description": "Hidden edges: `removed` or `shown`.",
+          "default": "removed"
+        },
+        "tangent": {
+          "type": "string",
+          "description": "Tangent edges: `visible`, `phantom` or `removed`.",
+          "default": "visible"
+        },
+        "centre_marks": {
+          "type": "boolean",
+          "description": "Centre marks on circles.",
+          "default": true
+        },
+        "centre_lines": {
+          "type": "boolean",
+          "description": "Centre lines on cylinders and cones.",
+          "default": true
+        }
+      },
+      "additionalProperties": true,
+      "description": "Which lines a view draws."
+    },
+    "Outline": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "type": "string",
+              "const": "circle"
+            },
+            "centre": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Its centre."
+            },
+            "radius": {
+              "type": "number",
+              "format": "double",
+              "description": "Its radius."
+            }
+          },
+          "required": [
+            "shape",
+            "centre",
+            "radius"
+          ],
+          "additionalProperties": true,
+          "description": "A circle."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "type": "string",
+              "const": "polygon"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "description": "The corners."
+            }
+          },
+          "required": [
+            "shape",
+            "points"
+          ],
+          "additionalProperties": true,
+          "description": "Three or more corners, in order."
+        }
+      ],
+      "description": "A closed region of a view."
+    },
+    "Break": {
+      "type": "object",
+      "properties": {
+        "runs": {
+          "type": "string",
+          "description": "Which way the break runs through the part: `vertical` takes out a span of `x`,\n`horizontal` a span of `y`."
+        },
+        "from": {
+          "type": "number",
+          "format": "double",
+          "description": "Where the span starts."
+        },
+        "to": {
+          "type": "number",
+          "format": "double",
+          "description": "Where it ends."
+        }
+      },
+      "required": [
+        "runs",
+        "from",
+        "to"
+      ],
+      "additionalProperties": true,
+      "description": "A band taken out of a view, with the two sides drawn close together."
+    },
+    "BrokenOut": {
+      "type": "object",
+      "properties": {
+        "outline": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "The corners of the pocket, three or more, in order."
+        },
+        "depth": {
+          "type": "number",
+          "format": "double",
+          "description": "How far it goes in from the nearest face of the part, millimetres."
+        }
+      },
+      "required": [
+        "outline",
+        "depth"
+      ],
+      "additionalProperties": true,
+      "description": "A pocket cut into a view to show what is inside."
+    }
+  }
+}

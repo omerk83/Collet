@@ -1,0 +1,179 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Reference datums"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "20 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [0, 0],
+       "to": [40, 0]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [40, 0],
+       "to": [40, 30]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [40, 30],
+       "to": [0, 30]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [0, 30],
+       "to": [0, 0]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "height"
+   }
+  },
+  "as": "x1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/axis",
+   "definition": {
+    "kind": "planes",
+    "plane": [
+     {"datum": "XZ"},
+     {"datum": "XY"}
+    ]
+   }
+  },
+  "as": "ax"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/point",
+   "definition": {
+    "kind": "vertex",
+    "points": [
+     {
+      "vertex": {
+       "of": [
+        "f_x1/side/e_a2",
+        "f_x1/side/e_a3",
+        "f_x1/cap-end"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "pt"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/csys",
+   "definition": {
+    "kind": "plane",
+    "plane": [
+     {"face": "f_x1/cap-end"}
+    ]
+   }
+  },
+  "as": "cs"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "plane": "$cs.id"
+    },
+    "entities": [
+     {
+      "id": "e_c1",
+      "circle": {
+       "center": [20, 15],
+       "radius": 5
+      }
+     }
+    ]
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s2.id"
+    },
+    "depth": "2 mm",
+    "direction": "reverse",
+    "operation": "cut"
+   }
+  },
+  "as": "x2"
+ },
+ {
+  "check": "a pocket from the csys on the top",
+  "volume": 23842.92036732051
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "30 mm"
+  }
+ },
+ {
+  "check": "the csys follows the taller block",
+  "volume": 35842.92036732051
+ }
+]

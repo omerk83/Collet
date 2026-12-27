@@ -1,0 +1,40 @@
+{
+  "timings": [
+    {
+      "command": "sketch.create",
+      "index": 0,
+      "ms": 0.575
+    },
+    {
+      "command": "sketch.circle.center",
+      "index": 1,
+      "ms": 0.294
+    },
+    {
+      "command": "sketch.finish",
+      "index": 2,
+      "ms": 0.007
+    },
+    {
+      "command": "sketch.create",
+      "index": 3,
+      "ms": 0.092
+    },
+    {
+      "command": "sketch.circle.center",
+      "index": 4,
+      "ms": 0.094
+    },
+    {
+      "command": "sketch.finish",
+      "index": 5,
+      "ms": 0.004
+    },
+    {
+      "command": "solid.loft",
+      "index": 6,
+      "ms": 36.449
+    }
+  ],
+  "total_ms": 37.558
+}

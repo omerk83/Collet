@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "project",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": [],
+  "documents": []
+}

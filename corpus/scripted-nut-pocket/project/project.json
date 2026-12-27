@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "scripted-nut-pocket",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": [],
+  "documents": []
+}

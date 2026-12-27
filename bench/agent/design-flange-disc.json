@@ -1,0 +1,288 @@
+{
+ "id": "design-flange-disc",
+ "title": "Disc with a bolt circle (design spec)",
+ "prompt": "Design spec: a light flange disc. Model a disc 60 mm in diameter and 6 mm thick, its axis on Z through the origin, standing on the XY plane, with 6 through holes 6 mm in diameter on a 40 mm diameter circle, the first at x = 20 mm, y = 0. Build it as one hole and a circular pattern of it around Z over 360 degrees. Make these named parameters, with these names, so that I can edit them later: diameter = 60 mm, thickness = 6 mm, hole_d = 6 mm. Requirements to record on the part, before you build, and to meet: mass below 22 g in PLA (1.24 g/cm3); volume above 15000 mm3; exactly one body.",
+ "expect": {
+  "volume": 15946.724309621792,
+  "surfaces": {
+   "plane": 2,
+   "cylinder": 7
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "diameter",
+   "value": 60.0
+  },
+  {
+   "name": "thickness",
+   "value": 6.0
+  },
+  {
+   "name": "hole_d",
+   "value": 6.0
+  }
+ ],
+ "edit": {
+  "name": "hole_d",
+  "expr": "8 mm",
+  "volume": 15155.042960917164
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Disc with a bolt circle"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The spec's requirements go on the part first.",
+   "calls": [
+    {
+     "tool": "requirement_add",
+     "args": {
+      "part": "$part.id",
+      "name": "Mass limit",
+      "kind": "mass_below",
+      "limit": 22
+     }
+    },
+    {
+     "tool": "requirement_add",
+     "args": {
+      "part": "$part.id",
+      "name": "Enough material",
+      "kind": "volume_above",
+      "limit": 15000
+     }
+    },
+    {
+     "tool": "requirement_add",
+     "args": {
+      "part": "$part.id",
+      "name": "One body",
+      "kind": "body_count",
+      "limit": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "diameter",
+      "expr": "60 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "6 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "hole_d",
+      "expr": "6 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Disc sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 2
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "diameter"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Disc",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "thickness",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Hole sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           20,
+           0
+          ],
+          "radius": 2
+         }
+        }
+       ],
+       "constraints": [],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "hole_d"
+        },
+        {
+         "id": "c_cx",
+         "distance": {
+          "of": [
+           "origin",
+           "e_c1.center"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "20 mm"
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Hole",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "depth": "thickness",
+       "operation": "cut"
+      }
+     },
+     "as": "x2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/pattern",
+      "name": "Bolt circle",
+      "definition": {
+       "seed": "$x2.id",
+       "kind": "circular",
+       "count": "6",
+       "axis": "z",
+       "angle": "360 deg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ],
+ "requirements": 3
+}

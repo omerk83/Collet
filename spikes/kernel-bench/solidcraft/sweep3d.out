@@ -1,0 +1,45 @@
+{
+  "timings": [
+    {
+      "command": "sketch.create",
+      "index": 0,
+      "ms": 0.645
+    },
+    {
+      "command": "sketch.circle.center",
+      "index": 1,
+      "ms": 0.335
+    },
+    {
+      "command": "sketch.finish",
+      "index": 2,
+      "ms": 0.009
+    },
+    {
+      "command": "sketch.create",
+      "index": 3,
+      "ms": 0.061
+    },
+    {
+      "command": "sketch.options",
+      "index": 4,
+      "ms": 0.085
+    },
+    {
+      "command": "sketch.spline3d",
+      "index": 5,
+      "ms": 0.335
+    },
+    {
+      "command": "sketch.finish",
+      "index": 6,
+      "ms": 0.005
+    },
+    {
+      "command": "solid.sweep",
+      "index": 7,
+      "ms": 746.44
+    }
+  ],
+  "total_ms": 747.964
+}

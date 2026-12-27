@@ -1,0 +1,196 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "name": {
+      "type": "string",
+      "description": "The label in the tree, such as `bracket<1>`."
+    },
+    "source": {
+      "$ref": "#/$defs/ComponentSource",
+      "description": "What it is a copy of."
+    },
+    "configuration": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The configuration of the source; `None` is Default."
+    },
+    "fixed": {
+      "type": "boolean",
+      "description": "A fixed component does not move.",
+      "default": false
+    },
+    "suppressed": {
+      "type": "boolean",
+      "description": "A suppressed component is left out, and so are its mates.",
+      "default": false
+    },
+    "hidden": {
+      "type": "boolean",
+      "description": "A hidden component is not drawn; its mates still hold.",
+      "default": false
+    },
+    "flexible": {
+      "type": "boolean",
+      "description": "A flexible sub-assembly: its components move under the parent's mates (ADR-0050)."
+    },
+    "pose": {
+      "$ref": "#/$defs/Pose",
+      "description": "Where it sits."
+    },
+    "inner": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Pose"
+      },
+      "description": "The inner poses of a flexible instance, by the id (or `/`-joined ids) of the\ncomponents inside it."
+    },
+    "seen": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Seen"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the source looked like at the last save."
+    },
+    "pattern": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PatternCopy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set on a copy made by a pattern; its pose and source follow the seed."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "source",
+    "pose"
+  ],
+  "additionalProperties": true,
+  "description": "`<assembly>/components/<id>.json`.",
+  "title": "ComponentFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ComponentSource": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The file, relative to the folder of the assembly, with `/`; `None` for a document of\nthe assembly's own project."
+        },
+        "document": {
+          "type": "string",
+          "description": "Which document of that file."
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "additionalProperties": true,
+      "description": "What a component is a copy of."
+    },
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Translation."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Unit quaternion `w, x, y, z`."
+        }
+      },
+      "required": [
+        "position",
+        "rotation"
+      ],
+      "description": "Where a component sits: a rotation (unit quaternion `w, x, y, z`) about the origin, then a\ntranslation in millimetres."
+    },
+    "Seen": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "SHA-256 of the model files."
+        },
+        "entry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The newest history entry of the source, if it was recorded."
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "additionalProperties": true,
+      "description": "What the source looked like when the assembly was last saved (ADR-0051)."
+    },
+    "PatternCopy": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "The pattern that made it."
+        },
+        "seed": {
+          "type": "string",
+          "description": "The component it follows."
+        },
+        "index": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Its place in the pattern."
+        }
+      },
+      "required": [
+        "pattern",
+        "seed",
+        "index"
+      ],
+      "description": "What a pattern copy is a copy of."
+    }
+  }
+}

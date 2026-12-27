@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "f_xjqgak7z",
+  "type": "builtin/extrude",
+  "name": "Extrude2",
+  "definition": {
+    "profile": {
+      "sketch": "f_qdsi4837",
+      "regions": [
+        ["e_7h67nvqz", "e_7rdzuwxq", "e_a35pidwm", "e_ww2hggfp"]
+      ]
+    },
+    "depth": "30",
+    "direction": "reverse",
+    "operation": "cut"
+  }
+}

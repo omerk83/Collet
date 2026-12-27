@@ -1,0 +1,352 @@
+{
+ "id": "step-flange",
+ "title": "Rebuild from STEP: Flange with hub and bore",
+ "prompt": "The part `Reference` holds an imported STEP file. Rebuild it in a new part as features in the tree, in the same coordinates, so that the volume and both differences (`step_compare`) are under 0.1 %. Read the sizes from the import with `step_faces`. Make these named parameters, with these names, with the values you read, so that I can edit them later: flange_d, base_t (disc diameter and thickness), hub_d, hub_h (hub diameter and its height above the XY plane), bore_d.",
+ "step": "step-flange.step",
+ "expect": {
+  "volume": 21036.104408437255,
+  "surfaces": {
+   "plane": 3,
+   "cylinder": 3
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "flange_d",
+   "value": 60
+  },
+  {
+   "name": "base_t",
+   "value": 6
+  },
+  {
+   "name": "hub_d",
+   "value": 30
+  },
+  {
+   "name": "hub_h",
+   "value": 14
+  },
+  {
+   "name": "bore_d",
+   "value": 12
+  }
+ ],
+ "edit": {
+  "name": "hub_h",
+  "expr": "20 mm",
+  "volume": 24598.67047760808
+ },
+ "replay": [
+  {
+   "say": "The sizes come from the import's faces.",
+   "calls": [
+    {
+     "tool": "step_faces",
+     "args": {
+      "part": "Reference"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Three features: the disc, the hub joined to it and the bore cut through both.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Flange"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "flange_d",
+      "expr": "60 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "base_t",
+      "expr": "6 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "hub_d",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "hub_h",
+      "expr": "14 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "bore_d",
+      "expr": "12 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Disc sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad",
+         "diameter": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "flange_d"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Disc",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "base_t",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Hub sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_b1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_bo",
+         "coincident": [
+          "origin",
+          "e_b1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_bd",
+         "diameter": {
+          "of": [
+           "e_b1"
+          ]
+         },
+         "value": "hub_d"
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Hub",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "depth": "hub_h",
+       "operation": "join"
+      }
+     },
+     "as": "x2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Bore sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "bore_d"
+        }
+       ]
+      }
+     },
+     "as": "s3"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Bore",
+      "definition": {
+       "profile": {
+        "sketch": "$s3.id"
+       },
+       "depth": "hub_h",
+       "operation": "cut"
+      }
+     },
+     "as": "x3"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "say": "Comparing with the import.",
+   "calls": [
+    {
+     "tool": "step_compare",
+     "args": {
+      "reference": "Reference",
+      "rebuilt": "$part.id"
+     }
+    }
+   ]
+  }
+ ]
+}

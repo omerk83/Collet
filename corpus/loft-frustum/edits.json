@@ -1,0 +1,201 @@
+[
+{
+"command": "part.create",
+"params": {
+"name": "Loft frustum"
+},
+"as": "part"
+},
+{
+"command": "parameter.set",
+"params": {
+"part": "$part.id",
+"name": "h",
+"expr": "20 mm"
+}
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_a1",
+"line": {
+"from": [
+0,
+0
+],
+"to": [
+20,
+0
+]
+}
+},
+{
+"id": "e_a2",
+"line": {
+"from": [
+20,
+0
+],
+"to": [
+20,
+20
+]
+}
+},
+{
+"id": "e_a3",
+"line": {
+"from": [
+20,
+20
+],
+"to": [
+0,
+20
+]
+}
+},
+{
+"id": "e_a4",
+"line": {
+"from": [
+0,
+20
+],
+"to": [
+0,
+0
+]
+}
+}
+]
+}
+},
+"as": "s1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/plane",
+"definition": {
+"kind": "offset",
+"plane": [
+{
+"datum": "XY"
+}
+],
+"distance": "h"
+}
+},
+"as": "p1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"plane": "$p1.id"
+},
+"entities": [
+{
+"id": "e_b1",
+"line": {
+"from": [
+5,
+5
+],
+"to": [
+15,
+5
+]
+}
+},
+{
+"id": "e_b2",
+"line": {
+"from": [
+15,
+5
+],
+"to": [
+15,
+15
+]
+}
+},
+{
+"id": "e_b3",
+"line": {
+"from": [
+15,
+15
+],
+"to": [
+5,
+15
+]
+}
+},
+{
+"id": "e_b4",
+"line": {
+"from": [
+5,
+15
+],
+"to": [
+5,
+5
+]
+}
+}
+]
+}
+},
+"as": "s2"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/loft",
+"definition": {
+"profile": {
+"sketch": "$s1.id"
+},
+"profile2": {
+"sketch": "$s2.id"
+},
+"ruled": "yes"
+}
+},
+"as": "l1"
+},
+{
+"check": "a ruled frustum",
+"volume": 4666.666666666667
+},
+{
+"command": "parameter.set",
+"params": {
+"part": "$part.id",
+"name": "h",
+"expr": "30 mm"
+}
+},
+{
+"check": "the second profile moves up and the frustum follows",
+"volume": 7000.0
+}
+]

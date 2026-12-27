@@ -1,0 +1,346 @@
+{
+ "id": "sheet-design-bracket",
+ "title": "Sheet metal bracket to shop limits",
+ "prompt": "Design spec: a small sheet metal bracket for a shop whose press brake needs an inside bend radius of at least 2 mm and every leg at least 12 mm long. It is an L: a flat leg along X 50 mm long overall from the origin, 25 mm wide along Y, and an upright leg at the X = 0 end 20 mm high overall, 1.5 mm thick, bend radius 2 mm. Make these named parameters, with these names, so that I can edit them later: length = 50 mm, width = 25 mm, height = 20 mm, thickness = 1.5 mm, radius = 2 mm. Requirements to record on the part, before you build, and to meet: inside bend radius at least 2 mm; every leg at least 12 mm; exactly one body.",
+ "expect": {
+  "volume": 2524.4883712007236,
+  "surfaces": {
+   "plane": 8,
+   "cylinder": 2
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 50
+  },
+  {
+   "name": "width",
+   "value": 25
+  },
+  {
+   "name": "height",
+   "value": 20
+  },
+  {
+   "name": "thickness",
+   "value": 1.5
+  },
+  {
+   "name": "radius",
+   "value": 2
+  }
+ ],
+ "edit": {
+  "name": "thickness",
+  "expr": "2 mm",
+  "volume": 3335.6194490192343
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Sheet metal bracket to shop limits"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The shop's limits go on the part first.",
+   "calls": [
+    {
+     "tool": "requirement_add",
+     "args": {
+      "part": "$part.id",
+      "name": "Bend radius",
+      "kind": "bend_radius_above",
+      "limit": 2
+     }
+    },
+    {
+     "tool": "requirement_add",
+     "args": {
+      "part": "$part.id",
+      "name": "Leg length",
+      "kind": "flange_above",
+      "limit": 12
+     }
+    },
+    {
+     "tool": "requirement_add",
+     "args": {
+      "part": "$part.id",
+      "name": "One body",
+      "kind": "body_count",
+      "limit": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": "The sizes go in as named parameters.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "50 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "25 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "1.5 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "radius",
+      "expr": "2 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "The plate's outline is one rectangle.",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Plate sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           50,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           50,
+           0
+          ],
+          "to": [
+           50,
+           25
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           50,
+           25
+          ],
+          "to": [
+           0,
+           25
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           25
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/base_flange",
+      "name": "Base",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "thickness": "thickness",
+       "radius": "radius"
+      }
+     },
+     "as": "b"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/edge_flange",
+      "name": "Flange 1",
+      "definition": {
+       "edge": [
+        {
+         "edge": {
+          "between": [
+           "${b.id}/cap-end",
+           "${b.id}/side/e_a4"
+          ]
+         }
+        }
+       ],
+       "length": "height"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ],
+ "requirements": 3
+}

@@ -1,0 +1,149 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Shell box"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "20 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        30
+       ],
+       "to": [
+        0,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        30
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "height"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/shell",
+   "definition": {
+    "faces": [
+     {
+      "face": "${e1.id}/cap-end"
+     }
+    ],
+    "thickness": "2 mm"
+   }
+  },
+  "as": "sh1"
+ },
+ {
+  "check": "40x30x20 box shelled 2 mm with top open",
+  "volume": 7152.0
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "30 mm"
+  }
+ },
+ {
+  "check": "height 30, open face re-resolves",
+  "volume": 9792.0
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$sh1.id",
+   "definition": {
+    "faces": [
+     {
+      "face": "${e1.id}/cap-end"
+     }
+    ],
+    "thickness": "3 mm"
+   }
+  }
+ },
+ {
+  "check": "thickness 3",
+  "volume": 13968.0
+ }
+]

@@ -1,0 +1,127 @@
+[
+{
+"command": "part.create",
+"params": {
+"name": "Split block"
+},
+"as": "part"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_a1",
+"line": {
+"from": [
+0,
+0
+],
+"to": [
+40,
+0
+]
+}
+},
+{
+"id": "e_a2",
+"line": {
+"from": [
+40,
+0
+],
+"to": [
+40,
+30
+]
+}
+},
+{
+"id": "e_a3",
+"line": {
+"from": [
+40,
+30
+],
+"to": [
+0,
+30
+]
+}
+},
+{
+"id": "e_a4",
+"line": {
+"from": [
+0,
+30
+],
+"to": [
+0,
+0
+]
+}
+}
+]
+}
+},
+"as": "s1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/extrude",
+"definition": {
+"profile": {
+"sketch": "$s1.id"
+},
+"depth": "20 mm"
+}
+},
+"as": "x1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/plane",
+"definition": {
+"kind": "offset",
+"plane": [
+{
+"datum": "XY"
+}
+],
+"distance": "10 mm"
+}
+},
+"as": "p1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/split",
+"definition": {
+"plane": {
+"plane": "$p1.id"
+}
+}
+},
+"as": "sp1"
+},
+{
+"check": "a block split in two halves",
+"volume": [
+12000.0,
+12000.0
+]
+}
+]

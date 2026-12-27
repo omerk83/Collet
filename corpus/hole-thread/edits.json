@@ -1,0 +1,172 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Threaded hole"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        30,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_2",
+      "line": {
+       "from": [
+        30,
+        0
+       ],
+       "to": [
+        30,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_3",
+      "line": {
+       "from": [
+        30,
+        20
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_4",
+      "line": {
+       "from": [
+        0,
+        20
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "10 mm"
+   }
+  },
+  "as": "x1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/plane",
+   "definition": {
+    "kind": "offset",
+    "plane": [
+     {
+      "datum": "XY"
+     }
+    ],
+    "distance": "10 mm"
+   }
+  },
+  "as": "top"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "plane": "$top.id"
+    },
+    "entities": [
+     {
+      "id": "e_p",
+      "point": {
+       "at": [
+        10,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/hole",
+   "definition": {
+    "points": {
+     "sketch": "$s2.id"
+    },
+    "kind": "tapped",
+    "size": "M8",
+    "thread": "yes"
+   }
+  },
+  "as": "h1"
+ },
+ {
+  "check": "a through hole with its thread",
+  "volume": 5568.803185122887
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$h1.id",
+   "definition": {
+    "points": {
+     "sketch": "$s2.id"
+    },
+    "kind": "tapped",
+    "size": "M8",
+    "end": "blind",
+    "depth": "8 mm",
+    "thread": "yes"
+   }
+  }
+ },
+ {
+  "check": "a blind threaded hole",
+  "volume": 5660.1118197847
+ }
+]

@@ -1,0 +1,291 @@
+{
+ "id": "full-round-end-bar",
+ "title": "Bar with a fully rounded end",
+ "prompt": "Model a 40 mm by 10 mm rectangle with one corner at the origin, extruded 20 mm up from the XY plane. Then round its end face at x = 40 mm with a full round: the end face is the centre face and the two 40 mm by 10 mm faces at the bottom and top are the sides, so the end becomes a half-cylinder. Make these named parameters, with these names, so that I can edit them later: length = 40 mm, width = 10 mm, thickness = 20 mm.",
+ "expect": {
+  "volume": 7570.796326794896,
+  "surfaces": {
+   "plane": 5,
+   "cylinder": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 40.0
+  },
+  {
+   "name": "width",
+   "value": 10.0
+  },
+  {
+   "name": "thickness",
+   "value": 20.0
+  }
+ ],
+ "edit": {
+  "name": "thickness",
+  "expr": "30 mm",
+  "volume": 11034.291735288518
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Bar with a fully rounded end"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "20 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Bar sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           10,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           10,
+           0
+          ],
+          "to": [
+           10,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           10,
+           10
+          ],
+          "to": [
+           0,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           10
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Bar",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "thickness",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/full_round",
+      "name": "End round",
+      "definition": {
+       "centre": [
+        {
+         "face": "${x1.id}/side/e_a2"
+        }
+       ],
+       "sides": [
+        {
+         "face": "${x1.id}/cap-start"
+        },
+        {
+         "face": "${x1.id}/cap-end"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "id": "round-frustum",
+ "title": "Lofted round frustum",
+ "prompt": "Model a round frustum by lofting two circles: a 20 mm circle on the XY plane and a 10 mm circle on a plane 30 mm above it, both centred on the Z axis, with a ruled loft. Make these named parameters, with these names, so that I can edit them later: height = 30 mm, bottom_d = 20 mm, top_d = 10 mm.",
+ "expect": {
+  "volume": 5497.787143782138,
+  "surfaces": {
+   "plane": 2,
+   "cone": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "height",
+   "value": 30.0
+  },
+  {
+   "name": "bottom_d",
+   "value": 20.0
+  },
+  {
+   "name": "top_d",
+   "value": 10.0
+  }
+ ],
+ "edit": {
+  "name": "top_d",
+  "expr": "20 mm",
+  "volume": 9424.77796076938
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Lofted round frustum"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "bottom_d",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "top_d",
+      "expr": "10 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Bottom circle",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 2
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "bottom_d"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/plane",
+      "name": "Top plane",
+      "definition": {
+       "kind": "offset",
+       "plane": [
+        {
+         "datum": "XY"
+        }
+       ],
+       "distance": "height"
+      }
+     },
+     "as": "p1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Top circle",
+      "definition": {
+       "plane": {
+        "plane": "$p1.id"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 2
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "top_d"
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/loft",
+      "name": "Frustum",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "profile2": {
+        "sketch": "$s2.id"
+       },
+       "ruled": "yes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

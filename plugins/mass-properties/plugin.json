@@ -1,0 +1,21 @@
+{
+  "id": "mass-properties",
+  "name": "Mass properties",
+  "version": "0.1.0",
+  "description": "Mass of every body from a density, with the centre of mass of the whole.",
+  "executable": "collet-plugin-mass-properties",
+  "commands": [
+    {
+      "id": "mass.compute",
+      "label": "Compute mass",
+      "description": "Mass and centre of mass from a density in g/cm³ (steel 7.85, aluminium 2.70, PLA 1.24).",
+      "params": {
+        "type": "object",
+        "properties": {
+          "density": {"type": "number", "default": 7.85, "minimum": 0, "description": "Density, g/cm³"}
+        },
+        "required": ["density"]
+      }
+    }
+  ]
+}

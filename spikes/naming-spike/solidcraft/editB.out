@@ -1,0 +1,166 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 4163.876080089286,
+      "bbox": {
+        "max": [
+          60.0,
+          20.0,
+          10.0
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        30.00000000010438,
+        10.051815962662394,
+        5.000000000009848
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 39,
+      "face_types": {
+        "cylinder": 5,
+        "plane": 11
+      },
+      "faces": 16,
+      "kernel": {
+        "edges": 39,
+        "faces": 16,
+        "shells": 1,
+        "vertices": 26
+      },
+      "mass_g": 14.339982550361698,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Body1",
+      "notes": [],
+      "vertices": 26,
+      "volume_mm3": 11116.265542916044
+    }
+  ],
+  "body_count": 1,
+  "params": [
+    {
+      "comment": "",
+      "error": null,
+      "expression": "60 mm",
+      "model": false,
+      "name": "W",
+      "unit": "mm",
+      "value": 60.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "20",
+      "model": true,
+      "name": "d1",
+      "unit": "mm",
+      "value": 20.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "W",
+      "model": true,
+      "name": "d2",
+      "unit": "mm",
+      "value": 60.0
+    }
+  ],
+  "sketches": [
+    {
+      "curves": 4,
+      "dof": 0,
+      "id": 1,
+      "name": "S1",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false
+    },
+    {
+      "curves": 5,
+      "dof": 1,
+      "id": 3,
+      "name": "S2",
+      "profiles": 2,
+      "status": "solved",
+      "visible": false
+    }
+  ],
+  "timeline": [
+    {
+      "error": null,
+      "id": 1,
+      "ms": 0.331806,
+      "name": "S1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 2,
+      "ms": 2.089432,
+      "name": "E1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ExtrudeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 6,
+      "ms": 7.665646,
+      "name": "P1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 3,
+      "ms": 1.018432,
+      "name": "S2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 4,
+      "ms": 18.657648,
+      "name": "C1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ExtrudeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 5,
+      "ms": 82.403575,
+      "name": "F1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "FilletFeature",
+      "warning": null
+    }
+  ],
+  "total": {
+    "area_mm2": 4163.876080089286,
+    "edges": 39,
+    "faces": 16,
+    "mass_g": 14.339982550361698,
+    "open_bodies_skipped": 0,
+    "vertices": 26,
+    "volume_mm3": 11116.265542916044
+  }
+}

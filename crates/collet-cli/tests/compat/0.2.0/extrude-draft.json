@@ -1,0 +1,27 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Extrude draft",
+    "clean": true,
+    "status": [
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 7485.274,
+      "faces": 6
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/extrude-draft/features/f_gtvb5ns3.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_gtvb5ns3\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/extrude-draft/features/f_qwv5992w.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_qwv5992w\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"draft\": \"5 deg\",\n    \"profile\": {\n      \"sketch\": \"f_gtvb5ns3\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/extrude-draft/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_jjvr8ttp\",\n  \"name\": \"Extrude draft\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_gtvb5ns3\",\n    \"f_qwv5992w\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"extrude-draft\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_jjvr8ttp\", \"kind\": \"part\", \"path\": \"parts/extrude-draft\"}\n  ]\n}\n"
+ }
+}

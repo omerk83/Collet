@@ -1,0 +1,33 @@
+{
+ "expect": {
+  "clean": false,
+  "parts": [
+   {
+    "name": "Shaft",
+    "clean": false,
+    "status": [
+     "built",
+     "built",
+     "error",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 15858.76,
+      "faces": 9
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/shaft/features/f_3p5by7pn.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_3p5by7pn\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_p1\", \"line\": {\"from\": [0, 0], \"to\": [18, 0]}},\n      {\"id\": \"e_p2\", \"line\": {\"from\": [18, 0], \"to\": [18, 10]}},\n      {\"id\": \"e_p3\", \"line\": {\"from\": [18, 10], \"to\": [8, 10]}},\n      {\"id\": \"e_p4\", \"line\": {\"from\": [8, 10], \"to\": [8, 40]}},\n      {\"id\": \"e_p5\", \"line\": {\"from\": [8, 40], \"to\": [0, 40]}},\n      {\"id\": \"e_p6\", \"line\": {\"from\": [0, 40], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/shaft/features/f_buqsm8dx.revolve.json": "{\n  \"format\": 1,\n  \"id\": \"f_buqsm8dx\",\n  \"type\": \"builtin/revolve\",\n  \"name\": \"Revolve1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_3p5by7pn\"\n    },\n    \"axis\": {\n      \"line\": \"e_p6\"\n    },\n    \"angle\": \"360 deg\"\n  }\n}\n",
+  "parts/shaft/features/f_hmbkxejx.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_hmbkxejx\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_g1\", \"line\": {\"from\": [6, 20], \"to\": [9, 20]}},\n      {\"id\": \"e_g2\", \"line\": {\"from\": [9, 20], \"to\": [9, 24]}},\n      {\"id\": \"e_g3\", \"line\": {\"from\": [9, 24], \"to\": [6, 24]}},\n      {\"id\": \"e_g4\", \"line\": {\"from\": [6, 24], \"to\": [6, 20]}},\n      {\"id\": \"e_c1\", \"line\": {\"from\": [0, 0], \"to\": [0, 40]}, \"construction\": true}\n    ]\n  }\n}\n",
+  "parts/shaft/features/f_mwyyu5kw.revolve.json": "{\n  \"format\": 1,\n  \"id\": \"f_mwyyu5kw\",\n  \"type\": \"builtin/revolve\",\n  \"name\": \"Revolve2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_hmbkxejx\"\n    },\n    \"axis\": {\n      \"line\": \"e_c1\"\n    },\n    \"angle\": \"360 deg\",\n    \"operation\": \"cut\"\n  }\n}\n",
+  "parts/shaft/features/f_q7cmjr8g.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_q7cmjr8g\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_r1/side/e_p3\", \"f_r1/side/e_p4\"]}}\n    ],\n    \"radius\": \"2 mm\"\n  }\n}\n",
+  "parts/shaft/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_zgfx2ece\",\n  \"name\": \"Shaft\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_3p5by7pn\",\n    \"f_buqsm8dx\",\n    \"f_q7cmjr8g\",\n    \"f_hmbkxejx\",\n    \"f_mwyyu5kw\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"turned-shaft\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_zgfx2ece\", \"kind\": \"part\", \"path\": \"parts/shaft\"}\n  ]\n}\n"
+ }
+}

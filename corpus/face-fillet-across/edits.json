@@ -1,0 +1,184 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Face fillet across a chamfer"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        20
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        20
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "10 mm"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/chamfer",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/side/e_a2",
+        "${e1.id}/cap-end"
+       ]
+      }
+     }
+    ],
+    "distance": "2 mm"
+   }
+  },
+  "as": "c1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/face_fillet",
+   "definition": {
+    "first": [
+     {
+      "face": "${e1.id}/cap-end"
+     }
+    ],
+    "second": [
+     {
+      "face": "${e1.id}/side/e_a2"
+     }
+    ],
+    "radius": "4 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "check": "the round consumes the chamfer",
+  "volume": 7931.3274122871835
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$c1.id",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/side/e_a2",
+        "${e1.id}/cap-end"
+       ]
+      }
+     }
+    ],
+    "distance": "1.5 mm"
+   }
+  }
+ },
+ {
+  "check": "a narrower chamfer, the same round",
+  "volume": 7931.3274122871835
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$f1.id",
+   "definition": {
+    "first": [
+     {
+      "face": "${e1.id}/cap-end"
+     }
+    ],
+    "second": [
+     {
+      "face": "${e1.id}/side/e_a2"
+     }
+    ],
+    "radius": "5 mm"
+   }
+  }
+ },
+ {
+  "check": "radius 5",
+  "volume": 7892.6990816987245
+ }
+]

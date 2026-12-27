@@ -1,0 +1,29 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Fillet run off",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 549.084,
+      "faces": 6
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/fillet-run-off/features/f_b5j2gxsi.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_b5j2gxsi\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_jsvbu3y9\"\n    },\n    \"depth\": \"height\"\n  }\n}\n",
+  "parts/fillet-run-off/features/f_jsvbu3y9.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_jsvbu3y9\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [20, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [20, 0], \"to\": [20, 10]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [20, 10], \"to\": [0, 10]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 10], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/fillet-run-off/features/f_sjy7um8k.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_sjy7um8k\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_b5j2gxsi/side/e_a2\", \"f_b5j2gxsi/cap-end\"]}}\n    ],\n    \"radius\": \"5 mm\"\n  }\n}\n",
+  "parts/fillet-run-off/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_vwjp5b4h\",\n  \"name\": \"Fillet run off\",\n  \"parameters\": [\n    {\"id\": \"p_hdnw5vtu\", \"name\": \"height\", \"expr\": \"3 mm\"}\n  ],\n  \"features\": [\n    \"f_jsvbu3y9\",\n    \"f_b5j2gxsi\",\n    \"f_sjy7um8k\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"fillet-run-off\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_vwjp5b4h\", \"kind\": \"part\", \"path\": \"parts/fillet-run-off\"}\n  ]\n}\n"
+ }
+}

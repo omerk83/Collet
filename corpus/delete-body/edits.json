@@ -1,0 +1,359 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Delete and keep"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        20
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        20
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "10 mm"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_b1",
+      "line": {
+       "from": [
+        60,
+        0
+       ],
+       "to": [
+        70,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_b2",
+      "line": {
+       "from": [
+        70,
+        0
+       ],
+       "to": [
+        70,
+        10
+       ]
+      }
+     },
+     {
+      "id": "e_b3",
+      "line": {
+       "from": [
+        70,
+        10
+       ],
+       "to": [
+        60,
+        10
+       ]
+      }
+     },
+     {
+      "id": "e_b4",
+      "line": {
+       "from": [
+        60,
+        10
+       ],
+       "to": [
+        60,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "ske2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$ske2.id"
+    },
+    "depth": "5 mm",
+    "operation": "new"
+   }
+  },
+  "as": "e2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_c1",
+      "line": {
+       "from": [
+        80,
+        0
+       ],
+       "to": [
+        90,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_c2",
+      "line": {
+       "from": [
+        90,
+        0
+       ],
+       "to": [
+        90,
+        10
+       ]
+      }
+     },
+     {
+      "id": "e_c3",
+      "line": {
+       "from": [
+        90,
+        10
+       ],
+       "to": [
+        80,
+        10
+       ]
+      }
+     },
+     {
+      "id": "e_c4",
+      "line": {
+       "from": [
+        80,
+        10
+       ],
+       "to": [
+        80,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "ske3"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$ske3.id"
+    },
+    "depth": "8 mm",
+    "operation": "new"
+   }
+  },
+  "as": "e3"
+ },
+ {
+  "check": "three bodies",
+  "volume": [
+   8000.0,
+   500.0,
+   800.0
+  ]
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/delete_body",
+   "definition": {
+    "bodies": [
+     {
+      "face": "${e2.id}/cap-end",
+      "body": {
+       "feature": "${e2.id}",
+       "slot": 0
+      }
+     }
+    ]
+   }
+  },
+  "as": "d1"
+ },
+ {
+  "check": "one deleted",
+  "volume": [
+   8000.0,
+   800.0
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$d1.id",
+   "definition": {
+    "kind": "keep",
+    "bodies": [
+     {
+      "face": "${e2.id}/cap-end",
+      "body": {
+       "feature": "${e2.id}",
+       "slot": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "check": "only the picked one kept",
+  "volume": [
+   500.0
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$d1.id",
+   "definition": {
+    "bodies": [
+     {
+      "face": "${e2.id}/cap-end",
+      "body": {
+       "feature": "${e2.id}",
+       "slot": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/fillet",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${e3.id}/side/e_c2",
+        "${e3.id}/cap-end"
+       ]
+      }
+     }
+    ],
+    "radius": "1 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "check": "a fillet on a body that stayed",
+  "volume": [
+   8000.0,
+   797.8539816339745
+  ]
+ }
+]

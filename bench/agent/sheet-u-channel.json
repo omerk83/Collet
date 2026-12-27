@@ -1,0 +1,339 @@
+{
+ "id": "sheet-u-channel",
+ "title": "Sheet metal U channel",
+ "prompt": "Model a sheet metal U channel, 1.5 mm thick with an inside bend radius of 2 mm: 60 mm wide overall along X, 40 mm long along Y, with one corner at the origin, and both side walls standing 25 mm high overall. Build it with sheet metal features (a base flange and two edge flanges). Make these named parameters, with these names, so that I can edit them later: length = 60 mm, width = 40 mm, height = 25 mm, thickness = 1.5 mm, radius = 2 mm.",
+ "expect": {
+  "volume": 6278.362787842316,
+  "surfaces": {
+   "plane": 10,
+   "cylinder": 4
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 60
+  },
+  {
+   "name": "width",
+   "value": 40
+  },
+  {
+   "name": "height",
+   "value": 25
+  },
+  {
+   "name": "thickness",
+   "value": 1.5
+  },
+  {
+   "name": "radius",
+   "value": 2
+  }
+ ],
+ "edit": {
+  "name": "length",
+  "expr": "80 mm",
+  "volume": 7478.362787842316
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Sheet metal U channel"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The sizes go in as named parameters.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "60 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "25 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "1.5 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "radius",
+      "expr": "2 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "The plate's outline is one rectangle.",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Plate sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           60,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           60,
+           0
+          ],
+          "to": [
+           60,
+           40
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           60,
+           40
+          ],
+          "to": [
+           0,
+           40
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           40
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/base_flange",
+      "name": "Base",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "thickness": "thickness",
+       "radius": "radius"
+      }
+     },
+     "as": "b"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/edge_flange",
+      "name": "Flange 1",
+      "definition": {
+       "edge": [
+        {
+         "edge": {
+          "between": [
+           "${b.id}/cap-end",
+           "${b.id}/side/e_a4"
+          ]
+         }
+        }
+       ],
+       "length": "height"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/edge_flange",
+      "name": "Flange 2",
+      "definition": {
+       "edge": [
+        {
+         "edge": {
+          "between": [
+           "${b.id}/cap-end",
+           "${b.id}/side/e_a2"
+          ]
+         }
+        }
+       ],
+       "length": "height"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+# The same fields and label as a report sent from Help > Report a problem.
+name: Bug
+description: Something does not work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In Collet, **Help > Report a problem** fills this in for you and can attach a marked
+        screenshot. Issues are public: leave out private names, paths and models you cannot share.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the steps that lead to it.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where
+      description: The command, feature or part of the window it is about.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and system
+      description: The window title shows the version. Add the operating system, and the kernel if you changed it.
+      placeholder: Collet 0.2.0 on Windows 11, kernel OpenCASCADE
+    validations:
+      required: true

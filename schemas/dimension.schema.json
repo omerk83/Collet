@@ -1,0 +1,197 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "view": {
+      "type": "string",
+      "description": "The view it is on."
+    },
+    "kind": {
+      "type": "string",
+      "description": "What it measures: one of [`DIMENSION_KINDS`]. A kind from a newer version is kept."
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ViewAnchor"
+      },
+      "description": "What it is attached to."
+    },
+    "position": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number",
+        "format": "double"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Where its text is, millimetres on the sheet from the view's position, so that it moves\nwith the view. `None` finds a clear place each time it is read."
+    },
+    "measured": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "format": "double"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "The box round what was measured when `position` was given, from the view's position\n(low corner, high corner). The text keeps its place beside it when the model changes."
+    },
+    "text": {
+      "$ref": "#/$defs/DimensionText",
+      "description": "How it is written.",
+      "default": {}
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "view",
+    "kind",
+    "anchors"
+  ],
+  "additionalProperties": true,
+  "description": "`<drawing>/dimensions/<id>.json`.",
+  "title": "DimensionFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ViewAnchor": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The chain of component ids down to the part; empty when the view shows a part."
+        },
+        "body": {
+          "$ref": "#/$defs/AnchorBody",
+          "description": "The body."
+        },
+        "anchor": {
+          "type": "string",
+          "description": "The text form of a `collet_drawing::Anchor`, such as `edge (…)`."
+        }
+      },
+      "required": [
+        "body",
+        "anchor"
+      ],
+      "additionalProperties": true,
+      "description": "A name of something of a model that a view or dimension holds on to (ADR-0058)."
+    },
+    "AnchorBody": {
+      "type": "object",
+      "properties": {
+        "feature": {
+          "type": "string",
+          "description": "The feature."
+        },
+        "slot": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "Which of its bodies."
+        }
+      },
+      "required": [
+        "feature",
+        "slot"
+      ],
+      "additionalProperties": true,
+      "description": "A body, by the feature that added it and which of its bodies it is."
+    },
+    "DimensionText": {
+      "type": "object",
+      "properties": {
+        "precision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Decimal places; `None` follows the units."
+        },
+        "prefix": {
+          "type": "string",
+          "description": "Written before the value, such as `4X `."
+        },
+        "suffix": {
+          "type": "string",
+          "description": "Written after it, such as ` TYP`."
+        },
+        "reference": {
+          "type": "boolean",
+          "description": "In parentheses: for reference only."
+        },
+        "tolerance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tolerance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its tolerance or fit."
+        }
+      },
+      "additionalProperties": true,
+      "description": "How the text of a dimension is written."
+    },
+    "Tolerance": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "One of [`TOLERANCE_KINDS`]."
+        },
+        "upper": {
+          "type": "number",
+          "format": "double",
+          "description": "How far above the size (`symmetric`, `deviation`, `limits`), millimetres or degrees."
+        },
+        "lower": {
+          "type": "number",
+          "format": "double",
+          "description": "How far the lower limit is from the size, with its sign (`deviation`, `limits`)."
+        },
+        "class": {
+          "type": "string",
+          "description": "An ISO 286 class (`fit`), such as `H7`, `g6` or `H7/g6`."
+        },
+        "show": {
+          "type": "string",
+          "description": "One of [`FIT_SHOWS`] (`fit`); empty is `class`."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": true,
+      "description": "The tolerance of a dimension."
+    }
+  }
+}

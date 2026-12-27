@@ -1,0 +1,76 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Screw"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "script/std/iso4762@1",
+   "definition": {
+    "size": "M6",
+    "length": "20 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/chamfer",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${f1.id}/side/e_top",
+        "${f1.id}/side/e_side"
+       ]
+      }
+     }
+    ],
+    "distance": "0.5 mm"
+   }
+  },
+  "as": "c1"
+ },
+ {
+  "check": "M6 x 20 with a chamfer on the head",
+  "volume": 964.8108538828926
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$f1.id",
+   "definition": {
+    "size": "M8",
+    "length": "20 mm"
+   }
+  }
+ },
+ {
+  "check": "changed to M8",
+  "volume": 1929.9798075019637
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$f1.id",
+   "definition": {
+    "size": "M8",
+    "length": "35 mm"
+   }
+  }
+ },
+ {
+  "check": "35 mm long",
+  "volume": 2683.962044363514
+ }
+]

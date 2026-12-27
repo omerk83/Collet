@@ -1,0 +1,11 @@
+[
+  {"command": "part.create", "params": {"name": "Tray"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [100, 0]}}, {"id": "e_a2", "line": {"from": [100, 0], "to": [100, 60]}}, {"id": "e_a3", "line": {"from": [100, 60], "to": [0, 60]}}, {"id": "e_a4", "line": {"from": [0, 60], "to": [0, 0]}}], "constraints": [{"id": "c_j0", "coincident": ["e_a1.end", "e_a2.start"]}, {"id": "c_j1", "coincident": ["e_a2.end", "e_a3.start"]}, {"id": "c_j2", "coincident": ["e_a3.end", "e_a4.start"]}, {"id": "c_j3", "coincident": ["e_a4.end", "e_a1.start"]}, {"id": "c_o0", "horizontal": ["e_a1"]}, {"id": "c_o1", "vertical": ["e_a2"]}, {"id": "c_o2", "horizontal": ["e_a3"]}, {"id": "c_o3", "vertical": ["e_a4"]}], "dimensions": []}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/base_flange", "definition": {"profile": {"sketch": "$s1.id"}, "thickness": "2 mm", "radius": "3 mm"}}, "as": "b"},
+  {"check": "a flat 100 by 60 plate, 2 thick", "volume": 12000.0},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/edge_flange", "definition": {"edge": [{"edge": {"between": ["${b.id}/cap-end", "${b.id}/side/e_a1"]}}], "length": "20 mm", "position": "bend_outside"}}, "as": "f1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/edge_flange", "definition": {"edge": [{"edge": {"between": ["${b.id}/cap-end", "${b.id}/side/e_a2"]}}], "length": "20 mm", "position": "bend_outside"}}, "as": "f2"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/edge_flange", "definition": {"edge": [{"edge": {"between": ["${b.id}/cap-end", "${b.id}/side/e_a3"]}}], "length": "20 mm", "position": "bend_outside"}}, "as": "f3"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/edge_flange", "definition": {"edge": [{"edge": {"between": ["${b.id}/cap-end", "${b.id}/side/e_a4"]}}], "length": "20 mm", "position": "bend_outside"}}, "as": "f4"},
+  {"check": "four flanges bent up, the bends outside the plate, open corners", "volume": 25621.238596594936}
+]

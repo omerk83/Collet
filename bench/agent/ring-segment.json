@@ -1,0 +1,311 @@
+{
+ "id": "ring-segment",
+ "title": "Part of a ring",
+ "prompt": "Model a part of a ring: a 10 mm by 10 mm square section whose inner edge is 20 mm from the Y axis of the sketch plane (its lower edge on y = 0), revolved about that axis through 270 degrees. Make these named parameters, with these names, so that I can edit them later: r_in = 20 mm, section = 10 mm, sweep = 270 deg.",
+ "expect": {
+  "volume": 11780.972450961724,
+  "surfaces": {
+   "plane": 4,
+   "cylinder": 2
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "r_in",
+   "value": 20
+  },
+  {
+   "name": "section",
+   "value": 10
+  },
+  {
+   "name": "sweep"
+  }
+ ],
+ "edit": {
+  "name": "sweep",
+  "expr": "180 deg",
+  "volume": 7853.981633974482
+ },
+ "replay": [
+  {
+   "say": "A square section revolved about the Y axis through part of a turn.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Ring segment"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "r_in",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "section",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "sweep",
+      "expr": "270 deg"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Section",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           20,
+           0
+          ],
+          "to": [
+           30,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           30,
+           0
+          ],
+          "to": [
+           30,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           30,
+           10
+          ],
+          "to": [
+           20,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           20,
+           10
+          ],
+          "to": [
+           20,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_ax",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           0,
+           10
+          ]
+         },
+         "construction": true
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ay",
+         "horizontal": [
+          "origin",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_axv",
+         "vertical": [
+          "e_ax"
+         ]
+        },
+        {
+         "id": "c_axo",
+         "coincident": [
+          "origin",
+          "e_ax.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ax",
+         "distance": {
+          "of": [
+           "origin",
+           "e_a1.start"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "r_in"
+        },
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "section"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "section"
+        },
+        {
+         "id": "c_axl",
+         "distance": {
+          "of": [
+           "e_ax"
+          ]
+         },
+         "value": "section"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/revolve",
+      "name": "Ring segment",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "axis": {
+        "line": "e_ax"
+       },
+       "angle": "sweep"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

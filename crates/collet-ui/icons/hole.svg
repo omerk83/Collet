@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(12 12) scale(0.78) translate(-12 -12)">
+  <polygon points="12,-4 27.59,5 12,14 -3.59,5" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.0"/><polygon points="-3.59,18 12,27 12,14 -3.59,5" fill="currentColor" fill-opacity="0.13" stroke="currentColor" stroke-width="1.0"/><polygon points="27.59,18 12,27 12,14 27.59,5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.0"/>
+  <ellipse cx="12" cy="5" rx="4.2" ry="2.3" fill="#e0533d" fill-opacity="0.55" stroke="currentColor" stroke-width="1.0"/>
+  <path d="M9.5 6 V13.5 A2.5 1.3 0 0 0 14.5 13.5 V6" stroke="currentColor" stroke-width="1" fill="#e0533d" fill-opacity="0.9"/>
+  <path d="M12 2 V20" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="2 1.8"/>
+  </g>
+</svg>

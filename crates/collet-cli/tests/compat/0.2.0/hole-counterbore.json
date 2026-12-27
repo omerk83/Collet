@@ -1,0 +1,33 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Counterbored plate",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 22488.592,
+      "faces": 12
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/counterbored-plate/features/f_4at89reg.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_4at89reg\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [60, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [60, 0], \"to\": [60, 40]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [60, 40], \"to\": [0, 40]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 40], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/counterbored-plate/features/f_d8i4x8az.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_d8i4x8az\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"plane\": \"f_g4q33ffr\"\n    },\n    \"entities\": [\n      {\"id\": \"e_h1\", \"point\": {\"at\": [15, 20]}},\n      {\"id\": \"e_h2\", \"point\": {\"at\": [45, 20]}}\n    ]\n  }\n}\n",
+  "parts/counterbored-plate/features/f_g4q33ffr.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_g4q33ffr\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane1\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"10 mm\"\n  }\n}\n",
+  "parts/counterbored-plate/features/f_vxp6tcay.hole.json": "{\n  \"format\": 1,\n  \"id\": \"f_vxp6tcay\",\n  \"type\": \"builtin/hole\",\n  \"name\": \"Hole1\",\n  \"definition\": {\n    \"points\": {\n      \"sketch\": \"f_d8i4x8az\"\n    },\n    \"kind\": \"counterbore\",\n    \"size\": \"M6\",\n    \"end\": \"through\"\n  }\n}\n",
+  "parts/counterbored-plate/features/f_y8tc484x.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_y8tc484x\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_4at89reg\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/counterbored-plate/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_5v97ihph\",\n  \"name\": \"Counterbored plate\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_4at89reg\",\n    \"f_y8tc484x\",\n    \"f_g4q33ffr\",\n    \"f_d8i4x8az\",\n    \"f_vxp6tcay\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"hole-counterbore\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_5v97ihph\", \"kind\": \"part\", \"path\": \"parts/counterbored-plate\"}\n  ]\n}\n"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "expect": {
+  "clean": false,
+  "parts": [
+   {
+    "name": "Pattern fillet",
+    "clean": false,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "error"
+    ],
+    "bodies": [
+     {
+      "volume": 3488.0,
+      "faces": 36
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/pattern-fillet/features/f_3xvusa5c.pattern.json": "{\n  \"format\": 1,\n  \"id\": \"f_3xvusa5c\",\n  \"type\": \"builtin/pattern\",\n  \"name\": \"Pattern1\",\n  \"definition\": {\n    \"seed\": \"f_aav59ikm\",\n    \"kind\": \"circular\",\n    \"count\": \"n\",\n    \"axis\": \"z\",\n    \"angle\": \"360 deg\"\n  }\n}\n",
+  "parts/pattern-fillet/features/f_4dn4w7yv.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_4dn4w7yv\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_b1\", \"line\": {\"from\": [10, 0], \"to\": [14, 0]}},\n      {\"id\": \"e_b2\", \"line\": {\"from\": [14, 0], \"to\": [14, 4]}},\n      {\"id\": \"e_b3\", \"line\": {\"from\": [14, 4], \"to\": [10, 4]}},\n      {\"id\": \"e_b4\", \"line\": {\"from\": [10, 4], \"to\": [10, 0]}}\n    ]\n  }\n}\n",
+  "parts/pattern-fillet/features/f_aav59ikm.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_aav59ikm\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_4dn4w7yv\"\n    },\n    \"depth\": \"5 mm\",\n    \"operation\": \"join\"\n  }\n}\n",
+  "parts/pattern-fillet/features/f_errc4xga.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_errc4xga\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [-20, -20], \"to\": [20, -20]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [20, -20], \"to\": [20, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [20, 20], \"to\": [-20, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [-20, 20], \"to\": [-20, -20]}}\n    ]\n  }\n}\n",
+  "parts/pattern-fillet/features/f_z646ghz2.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_z646ghz2\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_errc4xga\"\n    },\n    \"depth\": \"2 mm\"\n  }\n}\n",
+  "parts/pattern-fillet/features/f_zaezebgb.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_zaezebgb\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_p1/instance/[f_p1/side/e_b1],#5\", \"f_p1/instance/[f_p1/cap-end],#5\"]}}\n    ],\n    \"radius\": \"1 mm\"\n  }\n}\n",
+  "parts/pattern-fillet/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_zxm7ac9y\",\n  \"name\": \"Pattern fillet\",\n  \"parameters\": [\n    {\"id\": \"p_jj64mmzd\", \"name\": \"n\", \"expr\": \"6\"}\n  ],\n  \"features\": [\n    \"f_errc4xga\",\n    \"f_z646ghz2\",\n    \"f_4dn4w7yv\",\n    \"f_aav59ikm\",\n    \"f_3xvusa5c\",\n    \"f_zaezebgb\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"pattern-fillet\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_zxm7ac9y\", \"kind\": \"part\", \"path\": \"parts/pattern-fillet\"}\n  ]\n}\n"
+ }
+}

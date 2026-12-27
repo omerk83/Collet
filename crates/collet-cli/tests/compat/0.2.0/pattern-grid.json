@@ -1,0 +1,35 @@
+{
+ "expect": {
+  "clean": false,
+  "parts": [
+   {
+    "name": "Pattern grid",
+    "clean": false,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "error"
+    ],
+    "bodies": [
+     {
+      "volume": 3392.0,
+      "faces": 26
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/pattern-grid/features/f_9c46pu99.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_9c46pu99\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_p1/instance/[f_p1/side/e_b1],#2,#1\", \"f_p1/instance/[f_p1/cap-end],#2,#1\"]}}\n    ],\n    \"radius\": \"1 mm\"\n  }\n}\n",
+  "parts/pattern-grid/features/f_dbcx6yjj.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_dbcx6yjj\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_gqmthit7\"\n    },\n    \"depth\": \"5 mm\",\n    \"operation\": \"join\"\n  }\n}\n",
+  "parts/pattern-grid/features/f_gqmthit7.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_gqmthit7\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_b1\", \"line\": {\"from\": [10, 0], \"to\": [14, 0]}},\n      {\"id\": \"e_b2\", \"line\": {\"from\": [14, 0], \"to\": [14, 4]}},\n      {\"id\": \"e_b3\", \"line\": {\"from\": [14, 4], \"to\": [10, 4]}},\n      {\"id\": \"e_b4\", \"line\": {\"from\": [10, 4], \"to\": [10, 0]}}\n    ]\n  }\n}\n",
+  "parts/pattern-grid/features/f_hg2d2mft.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_hg2d2mft\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [-20, -20], \"to\": [20, -20]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [20, -20], \"to\": [20, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [20, 20], \"to\": [-20, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [-20, 20], \"to\": [-20, -20]}}\n    ]\n  }\n}\n",
+  "parts/pattern-grid/features/f_z6imppdt.pattern.json": "{\n  \"format\": 1,\n  \"id\": \"f_z6imppdt\",\n  \"type\": \"builtin/pattern\",\n  \"name\": \"Pattern1\",\n  \"definition\": {\n    \"seed\": \"f_dbcx6yjj\",\n    \"kind\": \"linear\",\n    \"count\": \"n\",\n    \"direction\": \"-x\",\n    \"spacing\": \"8 mm\"\n  }\n}\n",
+  "parts/pattern-grid/features/f_znpcjb4w.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_znpcjb4w\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_hg2d2mft\"\n    },\n    \"depth\": \"2 mm\"\n  }\n}\n",
+  "parts/pattern-grid/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_uxnz95dv\",\n  \"name\": \"Pattern grid\",\n  \"parameters\": [\n    {\"id\": \"p_i9i9m2nj\", \"name\": \"n\", \"expr\": \"4\"}\n  ],\n  \"features\": [\n    \"f_hg2d2mft\",\n    \"f_znpcjb4w\",\n    \"f_gqmthit7\",\n    \"f_dbcx6yjj\",\n    \"f_z6imppdt\",\n    \"f_9c46pu99\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"pattern-grid\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_uxnz95dv\", \"kind\": \"part\", \"path\": \"parts/pattern-grid\"}\n  ]\n}\n"
+ }
+}

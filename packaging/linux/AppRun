@@ -1,0 +1,8 @@
+#!/bin/sh
+# What the AppImage starts: the window, or with `mcp` or `cli` first, those programs.
+here=$(dirname "$(readlink -f "$0")")/usr/lib/collet
+case "${1:-}" in
+    mcp) shift; exec "$here/collet-mcp" "$@" ;;
+    cli) shift; exec "$here/collet-cli" "$@" ;;
+    *) exec "$here/collet" "$@" ;;
+esac

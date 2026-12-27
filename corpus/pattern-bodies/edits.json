@@ -1,0 +1,186 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Pattern bodies"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        20
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        20
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "10 mm"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "check": "one block",
+  "volume": [
+   8000.0
+  ]
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/pattern",
+   "definition": {
+    "repeat": "bodies",
+    "bodies": [
+     {
+      "face": "${e1.id}/cap-end",
+      "body": {
+       "feature": "${e1.id}",
+       "slot": 0
+      }
+     }
+    ],
+    "count": "3",
+    "spacing": "60 mm"
+   }
+  },
+  "as": "p1"
+ },
+ {
+  "check": "three blocks",
+  "volume": [
+   8000.0,
+   8000.0,
+   8000.0
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$p1.id",
+   "definition": {
+    "repeat": "bodies",
+    "bodies": [
+     {
+      "face": "${e1.id}/cap-end",
+      "body": {
+       "feature": "${e1.id}",
+       "slot": 0
+      }
+     }
+    ],
+    "count": "4",
+    "spacing": "60 mm",
+    "skip": [
+     1
+    ]
+   }
+  }
+ },
+ {
+  "check": "one more, one skipped",
+  "volume": [
+   8000.0,
+   8000.0,
+   8000.0
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$p1.id",
+   "definition": {
+    "repeat": "bodies",
+    "bodies": [
+     {
+      "face": "${e1.id}/cap-end",
+      "body": {
+       "feature": "${e1.id}",
+       "slot": 0
+      }
+     }
+    ],
+    "count": "2",
+    "spacing": "10 mm"
+   }
+  }
+ },
+ {
+  "check": "overlapping copies stay separate",
+  "volume": [
+   8000.0,
+   8000.0
+  ]
+ }
+]

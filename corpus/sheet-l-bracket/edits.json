@@ -1,0 +1,8 @@
+[
+  {"command": "part.create", "params": {"name": "L bracket"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [40, 0]}}, {"id": "e_a2", "line": {"from": [40, 0], "to": [40, 30]}}], "constraints": [{"id": "c_j0", "coincident": ["e_a1.end", "e_a2.start"]}, {"id": "c_o0", "horizontal": ["e_a1"]}, {"id": "c_o1", "vertical": ["e_a2"]}], "dimensions": []}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/base_flange", "definition": {"profile": {"sketch": "$s1.id"}, "thickness": "2 mm", "radius": "3 mm", "depth": "50 mm"}}, "as": "b"},
+  {"check": "an L of 40 by 30 outside, 2 thick, radius 3, 50 deep", "volume": 6628.318530717959},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$b.id", "definition": {"profile": {"sketch": "$s1.id"}, "thickness": "2 mm", "radius": "5 mm", "depth": "60 mm"}}},
+  {"check": "a larger radius and a longer bracket keep the names", "volume": 7850.973355292325}
+]

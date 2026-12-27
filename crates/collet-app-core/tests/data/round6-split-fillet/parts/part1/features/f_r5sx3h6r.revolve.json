@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "f_r5sx3h6r",
+  "type": "builtin/revolve",
+  "name": "Revolve1",
+  "definition": {
+    "profile": {
+      "sketch": "f_ur3rsw7y"
+    },
+    "axis": {
+      "line": "e_j6jsv7bs"
+    },
+    "angle": "360 deg",
+    "operation": "cut"
+  }
+}

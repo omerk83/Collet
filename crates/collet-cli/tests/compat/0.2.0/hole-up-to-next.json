@@ -1,0 +1,41 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Two walls",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 12000.0,
+      "faces": 6
+     },
+     {
+      "volume": 11363.827,
+      "faces": 8
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/two-walls/features/f_38seauz7.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_38seauz7\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_uws5x4y6\"\n    },\n    \"end\": \"mid_plane\",\n    \"depth\": \"100 mm\",\n    \"operation\": \"cut\"\n  }\n}\n",
+  "parts/two-walls/features/f_43fawv59.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_43fawv59\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch3\",\n  \"definition\": {\n    \"plane\": {\n      \"plane\": \"f_zcfwv5ga\"\n    },\n    \"entities\": [\n      {\"id\": \"e_h1\", \"point\": {\"at\": [15, 20]}},\n      {\"id\": \"e_h2\", \"point\": {\"at\": [45, 20]}}\n    ]\n  }\n}\n",
+  "parts/two-walls/features/f_jdntiep7.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_jdntiep7\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [60, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [60, 0], \"to\": [60, 40]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [60, 40], \"to\": [0, 40]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 40], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/two-walls/features/f_n2nfq75y.hole.json": "{\n  \"format\": 1,\n  \"id\": \"f_n2nfq75y\",\n  \"type\": \"builtin/hole\",\n  \"name\": \"Hole1\",\n  \"definition\": {\n    \"points\": {\n      \"sketch\": \"f_43fawv59\"\n    },\n    \"size\": \"M8\",\n    \"end\": \"up_to_next\"\n  }\n}\n",
+  "parts/two-walls/features/f_uws5x4y6.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_uws5x4y6\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XZ\"\n    },\n    \"entities\": [\n      {\"id\": \"e_s1\", \"line\": {\"from\": [-1, 5], \"to\": [61, 5]}},\n      {\"id\": \"e_s2\", \"line\": {\"from\": [61, 5], \"to\": [61, 15]}},\n      {\"id\": \"e_s3\", \"line\": {\"from\": [61, 15], \"to\": [-1, 15]}},\n      {\"id\": \"e_s4\", \"line\": {\"from\": [-1, 15], \"to\": [-1, 5]}}\n    ]\n  }\n}\n",
+  "parts/two-walls/features/f_vwsqetky.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_vwsqetky\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_jdntiep7\"\n    },\n    \"depth\": \"20 mm\"\n  }\n}\n",
+  "parts/two-walls/features/f_zcfwv5ga.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_zcfwv5ga\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane1\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"20 mm\"\n  }\n}\n",
+  "parts/two-walls/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_wg94xpte\",\n  \"name\": \"Two walls\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_jdntiep7\",\n    \"f_vwsqetky\",\n    \"f_uws5x4y6\",\n    \"f_38seauz7\",\n    \"f_zcfwv5ga\",\n    \"f_43fawv59\",\n    \"f_n2nfq75y\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"hole-up-to-next\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_wg94xpte\", \"kind\": \"part\", \"path\": \"parts/two-walls\"}\n  ]\n}\n"
+ }
+}

@@ -1,0 +1,66 @@
+== a ruled frustum
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_p1 builtin/plane built
+  feature f_s2 builtin/sketch built
+  feature f_l1 builtin/loft built
+  body f_l1#0 valid, volume 4666.667, other 4, plane 2
+    edge (f_l1/side/e_a1|f_l1/cap-end)
+    edge (f_l1/side/e_a1|f_l1/cap-start)
+    edge (f_l1/side/e_a1|f_l1/side/e_a2)
+    edge (f_l1/side/e_a1|f_l1/side/e_a4)
+    edge (f_l1/side/e_a2|f_l1/cap-end)
+    edge (f_l1/side/e_a2|f_l1/cap-start)
+    edge (f_l1/side/e_a2|f_l1/side/e_a3)
+    edge (f_l1/side/e_a3|f_l1/cap-end)
+    edge (f_l1/side/e_a3|f_l1/cap-start)
+    edge (f_l1/side/e_a3|f_l1/side/e_a4)
+    edge (f_l1/side/e_a4|f_l1/cap-end)
+    edge (f_l1/side/e_a4|f_l1/cap-start)
+    face f_l1/cap-end
+    face f_l1/cap-start
+    face f_l1/side/e_a1
+    face f_l1/side/e_a2
+    face f_l1/side/e_a3
+    face f_l1/side/e_a4
+    vertex <f_l1/side/e_a1|f_l1/side/e_a2|f_l1/cap-end>
+    vertex <f_l1/side/e_a1|f_l1/side/e_a2|f_l1/cap-start>
+    vertex <f_l1/side/e_a1|f_l1/side/e_a4|f_l1/cap-end>
+    vertex <f_l1/side/e_a1|f_l1/side/e_a4|f_l1/cap-start>
+    vertex <f_l1/side/e_a2|f_l1/side/e_a3|f_l1/cap-end>
+    vertex <f_l1/side/e_a2|f_l1/side/e_a3|f_l1/cap-start>
+    vertex <f_l1/side/e_a3|f_l1/side/e_a4|f_l1/cap-end>
+    vertex <f_l1/side/e_a3|f_l1/side/e_a4|f_l1/cap-start>
+== the second profile moves up and the frustum follows
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_p1 builtin/plane built
+  feature f_s2 builtin/sketch built
+  feature f_l1 builtin/loft built
+  body f_l1#0 valid, volume 7000.000, other 4, plane 2
+    edge (f_l1/side/e_a1|f_l1/cap-end)
+    edge (f_l1/side/e_a1|f_l1/cap-start)
+    edge (f_l1/side/e_a1|f_l1/side/e_a2)
+    edge (f_l1/side/e_a1|f_l1/side/e_a4)
+    edge (f_l1/side/e_a2|f_l1/cap-end)
+    edge (f_l1/side/e_a2|f_l1/cap-start)
+    edge (f_l1/side/e_a2|f_l1/side/e_a3)
+    edge (f_l1/side/e_a3|f_l1/cap-end)
+    edge (f_l1/side/e_a3|f_l1/cap-start)
+    edge (f_l1/side/e_a3|f_l1/side/e_a4)
+    edge (f_l1/side/e_a4|f_l1/cap-end)
+    edge (f_l1/side/e_a4|f_l1/cap-start)
+    face f_l1/cap-end
+    face f_l1/cap-start
+    face f_l1/side/e_a1
+    face f_l1/side/e_a2
+    face f_l1/side/e_a3
+    face f_l1/side/e_a4
+    vertex <f_l1/side/e_a1|f_l1/side/e_a2|f_l1/cap-end>
+    vertex <f_l1/side/e_a1|f_l1/side/e_a2|f_l1/cap-start>
+    vertex <f_l1/side/e_a1|f_l1/side/e_a4|f_l1/cap-end>
+    vertex <f_l1/side/e_a1|f_l1/side/e_a4|f_l1/cap-start>
+    vertex <f_l1/side/e_a2|f_l1/side/e_a3|f_l1/cap-end>
+    vertex <f_l1/side/e_a2|f_l1/side/e_a3|f_l1/cap-start>
+    vertex <f_l1/side/e_a3|f_l1/side/e_a4|f_l1/cap-end>
+    vertex <f_l1/side/e_a3|f_l1/side/e_a4|f_l1/cap-start>

@@ -1,0 +1,483 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Parameter"
+      },
+      "default": []
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Feature ids in rebuild order, one per line in the file.",
+      "default": []
+    },
+    "bodies": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/BodyLook"
+      },
+      "description": "How bodies look, by `<feature id>/<slot>`; left out when no body differs."
+    },
+    "datums": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/DatumLook"
+      },
+      "description": "How the planes and the origin are drawn, by `XY`, `XZ`, `YZ`, `origin`; left out when\nnone differs."
+    },
+    "sketches": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/SketchLook"
+      },
+      "description": "Which sketches a person showed or hid, by feature id; left out when none was."
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Requirement"
+      },
+      "description": "The part's requirements (ADR-0031); left out when there are none."
+    },
+    "material": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Material"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the part is made of (ADR-0040)."
+    },
+    "color": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The colour of the whole part, `#rrggbb`."
+    },
+    "feature_colors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "The colour of a feature's faces, by feature id."
+    },
+    "face_colors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "The colour of single faces, by face name."
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Property"
+      },
+      "description": "Custom properties (ADR-0041)."
+    },
+    "configurations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Configuration"
+      },
+      "description": "Variants of the part (ADR-0039); left out when there are none."
+    },
+    "freeze": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Freeze"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The freeze bar (ADR-0046); left out when there is none."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name"
+  ],
+  "additionalProperties": true,
+  "description": "`<part>/part.json`.",
+  "title": "PartFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Parameter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity; the name can change freely."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name expressions use."
+        },
+        "expr": {
+          "type": "string",
+          "description": "The expression text exactly as entered. It is parsed when evaluated, so a file with a\nbroken expression still loads and the error shows on the parameter."
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A free-text note."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "expr"
+      ],
+      "additionalProperties": true,
+      "description": "A named expression: `width = 40 mm`, `pcd = flange_d - 15 mm`."
+    },
+    "BodyLook": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A name given by a person; `None` means the name of the feature that made the body."
+        },
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The colour as `#rrggbb`; `None` means the default colour."
+        },
+        "material": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Material"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What this body is made of; `None` means the part's material."
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "A hidden body is not drawn and cannot be picked in the view. It still exists."
+        }
+      },
+      "additionalProperties": true,
+      "description": "How a body looks and is called in the Solid Bodies folder (ADR-0016). Everything is\noptional: a body without an entry has the name of the feature that made it, the default\ncolour and is shown."
+    },
+    "Material": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "What a person calls it, such as `Aluminium 6061-T6`."
+        },
+        "density": {
+          "type": "number",
+          "format": "double",
+          "description": "Density in g/cm3; finite and more than zero."
+        },
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The colour a body of this material is drawn in unless an appearance says otherwise,\nas `#rrggbb`."
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the density comes from."
+        }
+      },
+      "required": [
+        "name",
+        "density"
+      ],
+      "additionalProperties": true,
+      "description": "What a part or body is made of (ADR-0040). The numbers are stored with the part, so a\nlater change of the built-in library never changes the mass of a saved part."
+    },
+    "DatumLook": {
+      "type": "object",
+      "properties": {
+        "shown": {
+          "type": "boolean",
+          "description": "A plane: true if it is drawn although the part has bodies."
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "The origin: true if it is not drawn once the part has bodies."
+        }
+      },
+      "additionalProperties": true,
+      "description": "How a datum (a plane or the origin) is drawn in the view (ADR-0023). Every datum is shown\nwhile the part has no body. After that a plane is hidden unless `shown`, and the origin is\nshown unless `hidden`, as in SolidWorks."
+    },
+    "SketchLook": {
+      "type": "object",
+      "properties": {
+        "hidden": {
+          "type": "boolean",
+          "description": "True to hide the sketch, false to show it. Both are written: `false` is a choice."
+        }
+      },
+      "required": [
+        "hidden"
+      ],
+      "additionalProperties": true,
+      "description": "Whether a sketch is drawn in the 3D view, when a person (or the agent) has said so\n(ADR-0024). A sketch without an entry follows the SolidWorks rule: shown until a feature\nuses it, hidden after."
+    },
+    "Requirement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity."
+        },
+        "name": {
+          "type": "string",
+          "description": "What a person calls it (\"Fits the printer\", \"Light enough\")."
+        },
+        "kind": {
+          "type": "string",
+          "description": "One of [`REQUIREMENT_KINDS`]."
+        },
+        "limit": {
+          "type": "number",
+          "format": "double",
+          "description": "The limit: grams for `mass_below` and `filament_below`, cubic millimetres for the\nvolumes, a count for `body_count`, mm² for `overhang_below`, mm for `wall_above`,\n`footprint_below` and `height_below`, minutes for `print_time_below`, mm for\n`bend_radius_above`, `flange_above` and `relief_above`."
+        },
+        "density": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "description": "Density in g/cm³ for `mass_below`; the part's materials when left out."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "limit"
+      ],
+      "additionalProperties": true,
+      "description": "A named check of a part against its rebuilt model (ADR-0031): the part's mass or volume\nagainst a limit, or how many bodies it has. It is data; the check runs at every rebuild."
+    },
+    "Property": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The property's name, unique in its part."
+        },
+        "value": {
+          "type": "string",
+          "description": "The value as entered. A value starting with `=` is an expression over the part's\nparameters."
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "One of [`PROPERTY_KINDS`]; text if absent."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "value"
+      ],
+      "additionalProperties": true,
+      "description": "A custom property of a part (ADR-0041): a named value such as a part number or a finish."
+    },
+    "Configuration": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name, unique in its part."
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Parameter expressions, by parameter id (of the part or the project)."
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/FeatureOverride"
+          },
+          "description": "Changes to features, by feature id."
+        },
+        "material": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Material"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the part is made of."
+        },
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The colour of the whole part, `#rrggbb`."
+        },
+        "feature_colors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The colour of a feature's faces, by feature id."
+        },
+        "face_colors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The colour of single faces, by face name."
+        },
+        "bodies": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/BodyOverride"
+          },
+          "description": "Looks and materials of bodies, by `<feature id>/<slot>`."
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Custom property values, by property id."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": true,
+      "description": "A named variant of a part. Every key except `id` and `name` is optional; a missing one\nfollows Default. Overrides are by id, so renaming something does not break them."
+    },
+    "FeatureOverride": {
+      "type": "object",
+      "properties": {
+        "suppressed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Suppressed or not in this configuration; follows Default if absent."
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Top-level fields of the feature's definition that are replaced; `null` leaves the\nfield out."
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Value expressions of sketch dimensions, by the dimension's constraint id."
+        }
+      },
+      "additionalProperties": true,
+      "description": "What a configuration changes about one feature."
+    },
+    "BodyOverride": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The body's colour, `#rrggbb`."
+        },
+        "material": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Material"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the body is made of."
+        }
+      },
+      "additionalProperties": true,
+      "description": "What a configuration changes about the look or material of one body."
+    },
+    "Freeze": {
+      "type": "object",
+      "properties": {
+        "through": {
+          "type": "string",
+          "description": "The last frozen feature."
+        },
+        "project": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Parameter"
+          },
+          "description": "The project's parameters when the bar was set."
+        },
+        "part": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Parameter"
+          },
+          "description": "The part's own parameters when the bar was set."
+        }
+      },
+      "required": [
+        "through"
+      ],
+      "description": "A part's freeze bar (ADR-0046). The features down to `through` cannot be edited and are\nbuilt with the parameter values they had when the bar was set, so a later change of a\nparameter leaves them as they were."
+    }
+  }
+}

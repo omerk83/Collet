@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "f_qdsi4837",
+  "type": "builtin/sketch",
+  "name": "Sketch3",
+  "definition": {
+    "plane": {
+      "face": "f_bmr8yt9h/side/e_8cdk67ke"
+    },
+    "entities": [
+      {"id": "e_ww2hggfp", "line": {"from": [-3.1508238534626627, -0.06728787366687072], "to": [2.247559252761121, -0.06728787366687072]}},
+      {"id": "e_7rdzuwxq", "line": {"from": [2.247559252761121, -0.06728787366687072], "to": [2.247559252761121, 10.00686014205084]}},
+      {"id": "e_a35pidwm", "line": {"from": [2.247559252761121, 10.00686014205084], "to": [-3.1508238534626627, 10.00686014205084]}},
+      {"id": "e_7h67nvqz", "line": {"from": [-3.1508238534626627, 10.00686014205084], "to": [-3.1508238534626627, -0.06728787366687072]}}
+    ],
+    "constraints": [
+      {"id": "c_nunq7peh", "coincident": ["e_ww2hggfp.end", "e_7rdzuwxq.start"]},
+      {"id": "c_v9sfr4ay", "coincident": ["e_7rdzuwxq.end", "e_a35pidwm.start"]},
+      {"id": "c_cbbmbe7m", "coincident": ["e_a35pidwm.end", "e_7h67nvqz.start"]},
+      {"id": "c_8u69hwqc", "coincident": ["e_7h67nvqz.end", "e_ww2hggfp.start"]},
+      {"id": "c_9j7e24bt", "horizontal": ["e_ww2hggfp"]},
+      {"id": "c_gbifs66a", "vertical": ["e_7rdzuwxq"]},
+      {"id": "c_padz6m7d", "horizontal": ["e_a35pidwm"]},
+      {"id": "c_qb7e3viz", "vertical": ["e_7h67nvqz"]},
+      {"id": "c_ca64s4fk", "midpoint": ["origin", "e_ww2hggfp"]}
+    ],
+    "dimensions": [
+      {"id": "c_93tni2uc", "distance": {"of": ["e_7rdzuwxq"]}, "at": [7.67, -0.22], "value": "10"},
+      {"id": "c_8bdgmpya", "distance": {"of": ["e_a35pidwm"]}, "at": [0.94, 2.65], "value": "1"}
+    ]
+  }
+}

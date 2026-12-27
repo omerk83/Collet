@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "f_b7xqys7c",
+  "type": "builtin/fillet",
+  "name": "Fillet1",
+  "definition": {
+    "edges": [
+      {"edge": {"between": ["f_bmr8yt9h/side/e_p5fsxzb3", "f_bmr8yt9h/cap-end"]}},
+      {"edge": {"between": ["f_bmr8yt9h/side/e_8cdk67ke", "f_bmr8yt9h/cap-end"]}},
+      {"edge": {"between": ["f_bmr8yt9h/cap-end", "f_xjqgak7z/side/e_7h67nvqz"]}},
+      {"edge": {"between": ["f_bmr8yt9h/side/e_6s6snivu", "f_bmr8yt9h/cap-end"]}}
+    ],
+    "radius": "2 mm"
+  }
+}

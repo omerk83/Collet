@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(12 12) scale(0.9) translate(-12 -12)">
+  <polygon points="12,5.95 26.81,14.5 12,23.05 -2.81,14.5" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.0"/>
+  <polygon points="12,-1.5 20.66,3.5 12,8.5 3.34,3.5" fill="#2fa86b" fill-opacity="0.4" stroke="currentColor" stroke-width="1.0"/><polygon points="3.34,14.5 12,19.5 12,8.5 3.34,3.5" fill="#2fa86b" fill-opacity="0.65" stroke="currentColor" stroke-width="1.0"/><polygon points="20.66,14.5 12,19.5 12,8.5 20.66,3.5" fill="#2fa86b" fill-opacity="0.85" stroke="currentColor" stroke-width="1.0"/>
+  </g>
+</svg>

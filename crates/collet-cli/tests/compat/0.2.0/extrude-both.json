@@ -1,0 +1,31 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Extrude both ways",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 19800.0,
+      "faces": 10
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/extrude-both-ways/features/f_3bhxwvu6.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_3bhxwvu6\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 30]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 30], \"to\": [0, 30]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 30], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/extrude-both-ways/features/f_aquruwsz.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_aquruwsz\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_kezz3gyj\"\n    },\n    \"end\": \"through_all\",\n    \"end2\": \"through_all\",\n    \"operation\": \"cut\"\n  }\n}\n",
+  "parts/extrude-both-ways/features/f_kezz3gyj.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_kezz3gyj\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_b1\", \"line\": {\"from\": [15, 10], \"to\": [25, 10]}},\n      {\"id\": \"e_b2\", \"line\": {\"from\": [25, 10], \"to\": [25, 20]}},\n      {\"id\": \"e_b3\", \"line\": {\"from\": [25, 20], \"to\": [15, 20]}},\n      {\"id\": \"e_b4\", \"line\": {\"from\": [15, 20], \"to\": [15, 10]}}\n    ]\n  }\n}\n",
+  "parts/extrude-both-ways/features/f_qy5ycyz8.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_qy5ycyz8\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_3bhxwvu6\"\n    },\n    \"end\": \"blind\",\n    \"depth\": \"10 mm\",\n    \"end2\": \"blind\",\n    \"depth2\": \"back\"\n  }\n}\n",
+  "parts/extrude-both-ways/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_byrvtrn3\",\n  \"name\": \"Extrude both ways\",\n  \"parameters\": [\n    {\"id\": \"p_rg5mmc38\", \"name\": \"back\", \"expr\": \"8 mm\"}\n  ],\n  \"features\": [\n    \"f_3bhxwvu6\",\n    \"f_qy5ycyz8\",\n    \"f_kezz3gyj\",\n    \"f_aquruwsz\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"extrude-both\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_byrvtrn3\", \"kind\": \"part\", \"path\": \"parts/extrude-both-ways\"}\n  ]\n}\n"
+ }
+}

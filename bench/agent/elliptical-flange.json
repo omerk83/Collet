@@ -1,0 +1,223 @@
+{
+ "id": "elliptical-flange",
+ "title": "Elliptical flange with a bore",
+ "prompt": "Model an elliptical flange lying in the XY plane, centred on the origin, 6 mm thick: its outline is an ellipse with semi-axes 30 mm along X and 18 mm along Y, and it has a 12 mm diameter bore through the middle. Make these named parameters, with these names, so that I can edit them later: semi_a = 30 mm, semi_b = 18 mm, thickness = 6 mm, bore_d = 12 mm.",
+ "expect": {
+  "volume": 9500.176184455535,
+  "surfaces": {
+   "plane": 2,
+   "cylinder": 1,
+   "other": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "semi_a",
+   "value": 30
+  },
+  {
+   "name": "semi_b",
+   "value": 18
+  },
+  {
+   "name": "thickness",
+   "value": 6
+  },
+  {
+   "name": "bore_d",
+   "value": 12
+  }
+ ],
+ "edit": {
+  "name": "semi_a",
+  "expr": "36 mm",
+  "volume": 11535.92822398172
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Elliptical flange with a bore"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "semi_a",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "semi_b",
+      "expr": "18 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "6 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "bore_d",
+      "expr": "12 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Outline",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_e",
+         "ellipse": {
+          "center": [
+           0,
+           0
+          ],
+          "major": [
+           25,
+           0
+          ],
+          "minor": [
+           0,
+           15
+          ]
+         }
+        },
+        {
+         "id": "e_c",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 4
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_eo",
+         "coincident": [
+          "e_e.center",
+          "origin"
+         ]
+        },
+        {
+         "id": "c_eh",
+         "horizontal": [
+          "origin",
+          "e_e.major"
+         ]
+        },
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_a",
+         "distance": {
+          "of": [
+           "e_e.center",
+           "e_e.major"
+          ]
+         },
+         "value": "semi_a"
+        },
+        {
+         "id": "c_b",
+         "distance": {
+          "of": [
+           "e_e.center",
+           "e_e.minor"
+          ]
+         },
+         "value": "semi_b"
+        },
+        {
+         "id": "c_d",
+         "diameter": {
+          "of": [
+           "e_c"
+          ]
+         },
+         "value": "bore_d"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Flange",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "thickness"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

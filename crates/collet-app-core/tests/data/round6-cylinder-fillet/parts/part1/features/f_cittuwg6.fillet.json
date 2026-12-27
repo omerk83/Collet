@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "f_cittuwg6",
+  "type": "builtin/fillet",
+  "name": "Fillet2",
+  "definition": {
+    "edges": [
+      {"edge": {"between": ["f_iqhjufqn/cap-start", "f_sz7dq464/side/e_44pyhuk8"]}}
+    ],
+    "radius": "2 mm"
+  }
+}

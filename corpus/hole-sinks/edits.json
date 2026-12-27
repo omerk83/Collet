@@ -1,0 +1,167 @@
+[
+{
+"command": "part.create",
+"params": {
+"name": "Countersinks plate"
+},
+"as": "part"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_a1",
+"line": {
+"from": [
+0,
+0
+],
+"to": [
+60,
+0
+]
+}
+},
+{
+"id": "e_a2",
+"line": {
+"from": [
+60,
+0
+],
+"to": [
+60,
+40
+]
+}
+},
+{
+"id": "e_a3",
+"line": {
+"from": [
+60,
+40
+],
+"to": [
+0,
+40
+]
+}
+},
+{
+"id": "e_a4",
+"line": {
+"from": [
+0,
+40
+],
+"to": [
+0,
+0
+]
+}
+}
+]
+}
+},
+"as": "s1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/extrude",
+"definition": {
+"profile": {
+"sketch": "$s1.id"
+},
+"depth": "10 mm"
+}
+},
+"as": "x1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/plane",
+"definition": {
+"kind": "offset",
+"plane": [
+{
+"datum": "XY"
+}
+],
+"distance": "10 mm"
+}
+},
+"as": "p1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"plane": "$p1.id"
+},
+"entities": [
+{
+"id": "e_h1",
+"point": {
+"at": [
+30,
+20
+]
+}
+}
+]
+}
+},
+"as": "s2"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/hole",
+"definition": {
+"points": {
+"sketch": "$s2.id"
+},
+"size": "M6",
+"fit": "close",
+"near_sink": "10 mm",
+"far_sink": "9 mm"
+}
+},
+"as": "h1"
+},
+{
+"check": "a close M6 hole countersunk on both sides",
+"volume": 23620.331197430816
+},
+{
+"command": "feature.edit",
+"params": {
+"part": "$part.id",
+"id": "$h1.id",
+"set": {
+"fit": "loose",
+"near_sink": "11 mm"
+}
+}
+},
+{
+"check": "a looser hole and a wider near side",
+"volume": 23550.752250536658
+}
+]

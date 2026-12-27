@@ -1,0 +1,16 @@
+[
+  {"command": "part.create", "params": {"name": "Two walls"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [60, 0]}}, {"id": "e_a2", "line": {"from": [60, 0], "to": [60, 40]}}, {"id": "e_a3", "line": {"from": [60, 40], "to": [0, 40]}}, {"id": "e_a4", "line": {"from": [0, 40], "to": [0, 0]}}]}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s1.id"}, "depth": "20 mm"}}, "as": "x1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XZ"}, "entities": [{"id": "e_s1", "line": {"from": [-1, 5], "to": [61, 5]}}, {"id": "e_s2", "line": {"from": [61, 5], "to": [61, 15]}}, {"id": "e_s3", "line": {"from": [61, 15], "to": [-1, 15]}}, {"id": "e_s4", "line": {"from": [-1, 15], "to": [-1, 5]}}]}}, "as": "s3"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s3.id"}, "operation": "cut", "end": "mid_plane", "depth": "100 mm"}}, "as": "x3"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/plane", "definition": {"kind": "offset", "plane": [{"datum": "XY"}], "distance": "20 mm"}}, "as": "p1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"plane": "$p1.id"}, "entities": [{"id": "e_h1", "point": {"at": [15, 20]}}, {"id": "e_h2", "point": {"at": [45, 20]}}]}}, "as": "s2"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/hole", "definition": {"points": {"sketch": "$s2.id"}, "size": "M6", "end": "up_to_next"}}, "as": "h1"},
+  {"check": "two holes through the top wall only", "volume": [12000.0, 11657.880560024072]},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$h1.id", "definition": {"points": {"sketch": "$s2.id"}, "size": "M6", "end": "up_to_next", "overrides": {"e_h2": {"end": "through"}}}}},
+  {"check": "the second hole goes through both walls", "volume": [11828.940280012035, 11657.880560024072]},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$x3.id", "definition": {"profile": {"sketch": "$s3.id"}, "operation": "cut", "end": "mid_plane", "depth": "100 mm"}}},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$h1.id", "definition": {"points": {"sketch": "$s2.id"}, "size": "M8", "end": "up_to_next"}}},
+  {"check": "M8, both up to next", "volume": [12000.0, 11363.827487648066]}
+]

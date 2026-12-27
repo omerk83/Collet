@@ -1,0 +1,52 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      8,
+      0
+     ],
+     [
+      30,
+      0
+     ],
+     [
+      30,
+      -6
+     ],
+     [
+      15,
+      -6
+     ],
+     [
+      15,
+      -50
+     ],
+     [
+      8,
+      -50
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "Z"
+   }
+  }
+ ]
+}

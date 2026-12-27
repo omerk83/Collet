@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 8 V16 A9 4 0 0 0 21 16 V8 Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.14"/><ellipse cx="12" cy="8" rx="9" ry="4" fill="currentColor" fill-opacity="0.4" stroke="currentColor" stroke-width="1.0"/>
+  <ellipse cx="12" cy="8" rx="4" ry="1.9" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.0"/>
+  <polygon points="8,8 11,9.8 11,19.6 8,17.8" fill="#e0533d" fill-opacity="0.85" stroke="currentColor" stroke-width="1.0"/>
+  <polygon points="16,8 13,9.8 13,19.6 16,17.8" fill="#e0533d" fill-opacity="0.6" stroke="currentColor" stroke-width="1.0"/>
+  <path d="M12 2 V22" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="2.5 2"/>
+</svg>

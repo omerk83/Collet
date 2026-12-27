@@ -1,0 +1,44 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Host",
+    "clean": true,
+    "status": [
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 9597.425,
+      "faces": 7
+     }
+    ]
+   },
+   {
+    "name": "Peg",
+    "clean": true,
+    "status": [
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 9600.0,
+      "faces": 6
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/host/features/f_emdgs8n9.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_emdgs8n9\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_nvp7zzcf/instance/[f_65uv7gci/side/e_a1],#1\", \"f_nvp7zzcf/instance/[f_65uv7gci/side/e_a2],#1\"]}}\n    ],\n    \"radius\": \"1 mm\"\n  }\n}\n",
+  "parts/host/features/f_nvp7zzcf.insertpart.json": "{\n  \"format\": 1,\n  \"id\": \"f_nvp7zzcf\",\n  \"type\": \"builtin/insert_part\",\n  \"name\": \"Insertpart1\",\n  \"definition\": {\n    \"part\": \"d_e2qn2w5q\",\n    \"dx\": \"100 mm\"\n  }\n}\n",
+  "parts/host/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_fzf2622u\",\n  \"name\": \"Host\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_nvp7zzcf\",\n    \"f_emdgs8n9\"\n  ]\n}\n",
+  "parts/peg/features/f_3kn6q64d.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_3kn6q64d\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/peg/features/f_65uv7gci.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_65uv7gci\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_3kn6q64d\"\n    },\n    \"depth\": \"12 mm\"\n  }\n}\n",
+  "parts/peg/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_e2qn2w5q\",\n  \"name\": \"Peg\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_3kn6q64d\",\n    \"f_65uv7gci\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"insert-part\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_fzf2622u\", \"kind\": \"part\", \"path\": \"parts/host\"},\n    {\"id\": \"d_e2qn2w5q\", \"kind\": \"part\", \"path\": \"parts/peg\"}\n  ]\n}\n"
+ }
+}

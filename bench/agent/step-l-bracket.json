@@ -1,0 +1,377 @@
+{
+ "id": "step-l-bracket",
+ "title": "Rebuild from STEP: L bracket",
+ "prompt": "The part `Reference` holds an imported STEP file. Rebuild it in a new part as features in the tree, in the same coordinates, so that the volume and both differences (`step_compare`) are under 0.1 %. Read the sizes from the import with `step_faces`. Make these named parameters, with these names, with the values you read, so that I can edit them later: width (along X), height (along Y), thickness (of both legs), depth (along Z).",
+ "step": "step-l-bracket.step",
+ "expect": {
+  "volume": 12750,
+  "surfaces": {
+   "plane": 8
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "width",
+   "value": 50
+  },
+  {
+   "name": "height",
+   "value": 40
+  },
+  {
+   "name": "thickness",
+   "value": 5
+  },
+  {
+   "name": "depth",
+   "value": 30
+  }
+ ],
+ "edit": {
+  "name": "thickness",
+  "expr": "8 mm",
+  "volume": 19680
+ },
+ "replay": [
+  {
+   "say": "The sizes come from the import's faces.",
+   "calls": [
+    {
+     "tool": "step_faces",
+     "args": {
+      "part": "Reference"
+     }
+    }
+   ]
+  },
+  {
+   "say": "The L profile is one sketch of six lines with the dimensions as formulas of the parameters.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "L bracket"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "50 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "5 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "depth",
+      "expr": "30 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "L profile",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           50,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           50,
+           0
+          ],
+          "to": [
+           50,
+           5
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           50,
+           5
+          ],
+          "to": [
+           5,
+           5
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           5,
+           5
+          ],
+          "to": [
+           5,
+           40
+          ]
+         }
+        },
+        {
+         "id": "e_a5",
+         "line": {
+          "from": [
+           5,
+           40
+          ],
+          "to": [
+           0,
+           40
+          ]
+         }
+        },
+        {
+         "id": "e_a6",
+         "line": {
+          "from": [
+           0,
+           40
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a5.start"
+         ]
+        },
+        {
+         "id": "c_aj4",
+         "coincident": [
+          "e_a5.end",
+          "e_a6.start"
+         ]
+        },
+        {
+         "id": "c_aj5",
+         "coincident": [
+          "e_a6.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ah5",
+         "horizontal": [
+          "e_a5"
+         ]
+        },
+        {
+         "id": "c_av6",
+         "vertical": [
+          "e_a6"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "width"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "thickness"
+        },
+        {
+         "id": "c_ad3",
+         "distance": {
+          "of": [
+           "e_a3"
+          ]
+         },
+         "value": "width - thickness"
+        },
+        {
+         "id": "c_ad4",
+         "distance": {
+          "of": [
+           "e_a4"
+          ]
+         },
+         "value": "height - thickness"
+        },
+        {
+         "id": "c_ad5",
+         "distance": {
+          "of": [
+           "e_a5"
+          ]
+         },
+         "value": "thickness"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "L bracket",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "depth": "depth",
+       "operation": "new"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "say": "Comparing with the import.",
+   "calls": [
+    {
+     "tool": "step_compare",
+     "args": {
+      "reference": "Reference",
+      "rebuilt": "$part.id"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "timings": [
+    {
+      "command": "sketch.create",
+      "index": 0,
+      "ms": 0.532
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "index": 1,
+      "ms": 0.46
+    },
+    {
+      "command": "sketch.finish",
+      "index": 2,
+      "ms": 0.01
+    },
+    {
+      "command": "sketch.create",
+      "index": 3,
+      "ms": 0.115
+    },
+    {
+      "command": "sketch.circle.center",
+      "index": 4,
+      "ms": 0.157
+    },
+    {
+      "command": "sketch.finish",
+      "index": 5,
+      "ms": 0.005
+    },
+    {
+      "command": "sketch.create",
+      "index": 6,
+      "ms": 0.091
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "index": 7,
+      "ms": 0.189
+    },
+    {
+      "command": "sketch.finish",
+      "index": 8,
+      "ms": 0.005
+    },
+    {
+      "command": "solid.loft",
+      "index": 9,
+      "ms": 31.277
+    }
+  ],
+  "total_ms": 32.9
+}

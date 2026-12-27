@@ -1,0 +1,199 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Thread"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_c1",
+      "circle": {
+       "center": [
+        0,
+        0
+       ],
+       "radius": 5
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "20 mm"
+   }
+  },
+  "as": "x1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/thread",
+   "definition": {
+    "face": [
+     {
+      "face": "${x1.id}/side/e_c1"
+     }
+    ]
+   }
+  },
+  "as": "t1"
+ },
+ {
+  "check": "an M10 thread on a rod",
+  "volume": 1302.8306422657702
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$t1.id",
+   "definition": {
+    "face": [
+     {
+      "face": "${x1.id}/side/e_c1"
+     }
+    ],
+    "length": "9 mm"
+   }
+  }
+ },
+ {
+  "check": "a 9 mm long thread",
+  "volume": 1440.8389753582805
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_p1",
+      "line": {
+       "from": [
+        20,
+        -10
+       ],
+       "to": [
+        40,
+        -10
+       ]
+      }
+     },
+     {
+      "id": "e_p2",
+      "line": {
+       "from": [
+        40,
+        -10
+       ],
+       "to": [
+        40,
+        10
+       ]
+      }
+     },
+     {
+      "id": "e_p3",
+      "line": {
+       "from": [
+        40,
+        10
+       ],
+       "to": [
+        20,
+        10
+       ]
+      }
+     },
+     {
+      "id": "e_p4",
+      "line": {
+       "from": [
+        20,
+        10
+       ],
+       "to": [
+        20,
+        -10
+       ]
+      }
+     },
+     {
+      "id": "e_bore",
+      "circle": {
+       "center": [
+        30,
+        0
+       ],
+       "radius": 4.188
+      }
+     }
+    ]
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s2.id"
+    },
+    "depth": "20 mm"
+   }
+  },
+  "as": "x2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/thread",
+   "definition": {
+    "face": [
+     {
+      "face": "${x2.id}/side/e_bore"
+     }
+    ]
+   }
+  },
+  "as": "t2"
+ },
+ {
+  "check": "an M10 thread in a bore",
+  "volume": [
+   1440.838976334062,
+   6697.22711975031
+  ]
+ }
+]

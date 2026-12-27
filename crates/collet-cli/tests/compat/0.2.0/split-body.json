@@ -1,0 +1,37 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Split body",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 4200.0,
+      "faces": 6
+     },
+     {
+      "volume": 2996.781,
+      "faces": 7
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/split-body/features/f_2j3vac8e.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_2j3vac8e\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"face\": \"f_62j24ie2/cap-end\"\n    },\n    \"entities\": [\n      {\"id\": \"e_b1\", \"line\": {\"from\": [15, -5], \"to\": [19, -5]}},\n      {\"id\": \"e_b2\", \"line\": {\"from\": [19, -5], \"to\": [19, 25]}},\n      {\"id\": \"e_b3\", \"line\": {\"from\": [19, 25], \"to\": [15, 25]}},\n      {\"id\": \"e_b4\", \"line\": {\"from\": [15, 25], \"to\": [15, -5]}}\n    ]\n  }\n}\n",
+  "parts/split-body/features/f_62j24ie2.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_62j24ie2\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_7ije6xvx\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/split-body/features/f_7ije6xvx.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_7ije6xvx\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/split-body/features/f_kqyfu6rw.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_kqyfu6rw\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_62j24ie2/cap-end\", \"f_62j24ie2/side/e_a1\"]}, \"body\": {\"feature\": \"f_t5ephj98\", \"slot\": 0}}\n    ],\n    \"radius\": \"1 mm\"\n  }\n}\n",
+  "parts/split-body/features/f_t5ephj98.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_t5ephj98\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_2j3vac8e\"\n    },\n    \"depth\": \"12 mm\",\n    \"direction\": \"reverse\",\n    \"operation\": \"cut\"\n  }\n}\n",
+  "parts/split-body/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_juk6uw9v\",\n  \"name\": \"Split body\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_7ije6xvx\",\n    \"f_62j24ie2\",\n    \"f_2j3vac8e\",\n    \"f_t5ephj98\",\n    \"f_kqyfu6rw\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"split-body\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_juk6uw9v\", \"kind\": \"part\", \"path\": \"parts/split-body\"}\n  ]\n}\n"
+ }
+}

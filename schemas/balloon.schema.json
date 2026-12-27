@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "view": {
+      "type": "string",
+      "description": "The view it is on."
+    },
+    "anchor": {
+      "$ref": "#/$defs/ViewAnchor",
+      "description": "What its leader touches; its component chain says which item it numbers."
+    },
+    "position": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "format": "double"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Where its circle is, millimetres on the sheet from the view's position."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "view",
+    "anchor",
+    "position"
+  ],
+  "additionalProperties": true,
+  "description": "`<drawing>/balloons/<id>.json`.",
+  "title": "BalloonFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ViewAnchor": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The chain of component ids down to the part; empty when the view shows a part."
+        },
+        "body": {
+          "$ref": "#/$defs/AnchorBody",
+          "description": "The body."
+        },
+        "anchor": {
+          "type": "string",
+          "description": "The text form of a `collet_drawing::Anchor`, such as `edge (…)`."
+        }
+      },
+      "required": [
+        "body",
+        "anchor"
+      ],
+      "additionalProperties": true,
+      "description": "A name of something of a model that a view or dimension holds on to (ADR-0058)."
+    },
+    "AnchorBody": {
+      "type": "object",
+      "properties": {
+        "feature": {
+          "type": "string",
+          "description": "The feature."
+        },
+        "slot": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "Which of its bodies."
+        }
+      },
+      "required": [
+        "feature",
+        "slot"
+      ],
+      "additionalProperties": true,
+      "description": "A body, by the feature that added it and which of its bodies it is."
+    }
+  }
+}

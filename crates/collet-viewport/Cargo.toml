@@ -1,0 +1,19 @@
+[package]
+name = "collet-viewport"
+description = "The 3D view: camera, navigation presets, display geometry and the wgpu renderer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+collet-kernel-api.workspace = true
+glam.workspace = true
+wgpu.workspace = true
+
+[dev-dependencies]
+pollster.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,357 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Combine blocks"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        30
+       ],
+       "to": [
+        0,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        30
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "20 mm"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_b1",
+      "line": {
+       "from": [
+        30,
+        10
+       ],
+       "to": [
+        60,
+        10
+       ]
+      }
+     },
+     {
+      "id": "e_b2",
+      "line": {
+       "from": [
+        60,
+        10
+       ],
+       "to": [
+        60,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_b3",
+      "line": {
+       "from": [
+        60,
+        20
+       ],
+       "to": [
+        30,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_b4",
+      "line": {
+       "from": [
+        30,
+        20
+       ],
+       "to": [
+        30,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s2.id"
+    },
+    "depth": "10 mm",
+    "operation": "new"
+   }
+  },
+  "as": "e2"
+ },
+ {
+  "check": "two overlapping blocks",
+  "volume": [
+   24000.0,
+   3000.0
+  ]
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/combine",
+   "definition": {
+    "operation": "add",
+    "bodies": [
+     {
+      "face": "${e1.id}/cap-end",
+      "body": {
+       "feature": "${e1.id}",
+       "slot": 0
+      }
+     },
+     {
+      "face": "${e2.id}/cap-end",
+      "body": {
+       "feature": "${e2.id}",
+       "slot": 0
+      }
+     }
+    ]
+   }
+  },
+  "as": "c1"
+ },
+ {
+  "check": "added into one body",
+  "volume": [
+   26000.0
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$c1.id",
+   "definition": {
+    "operation": "subtract",
+    "main": [
+     {
+      "face": "${e1.id}/cap-end",
+      "body": {
+       "feature": "${e1.id}",
+       "slot": 0
+      }
+     }
+    ],
+    "bodies": [
+     {
+      "face": "${e2.id}/cap-end",
+      "body": {
+       "feature": "${e2.id}",
+       "slot": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "check": "the second subtracted from the first",
+  "volume": [
+   23000.0
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$c1.id",
+   "definition": {
+    "operation": "common",
+    "bodies": [
+     {
+      "face": "${e1.id}/cap-end",
+      "body": {
+       "feature": "${e1.id}",
+       "slot": 0
+      }
+     },
+     {
+      "face": "${e2.id}/cap-end",
+      "body": {
+       "feature": "${e2.id}",
+       "slot": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "check": "what both share",
+  "volume": [
+   1000.0
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$c1.id",
+   "definition": {
+    "operation": "add",
+    "bodies": [
+     {
+      "face": "${e1.id}/cap-end",
+      "body": {
+       "feature": "${e1.id}",
+       "slot": 0
+      }
+     },
+     {
+      "face": "${e2.id}/cap-end",
+      "body": {
+       "feature": "${e2.id}",
+       "slot": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "check": "added again",
+  "volume": [
+   26000.0
+  ]
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/fillet",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${e2.id}/side/e_b2",
+        "${e2.id}/cap-end"
+       ]
+      }
+     }
+    ],
+    "radius": "1 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "check": "a fillet on a face of the added body",
+  "volume": [
+   25997.853981633976
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$e2.id",
+   "definition": {
+    "profile": {
+     "sketch": "$s2.id"
+    },
+    "depth": "25 mm",
+    "operation": "new"
+   }
+  }
+ },
+ {
+  "check": "a taller tool still adds, and the fillet follows",
+  "volume": [
+   29497.853981633976
+  ]
+ }
+]

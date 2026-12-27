@@ -1,0 +1,235 @@
+[
+{
+"command": "part.create",
+"params": {
+"name": "Mirror fillet"
+},
+"as": "part"
+},
+{
+"command": "parameter.set",
+"params": {
+"part": "$part.id",
+"name": "h",
+"expr": "5 mm"
+}
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_a1",
+"line": {
+"from": [
+-30,
+0
+],
+"to": [
+30,
+0
+]
+}
+},
+{
+"id": "e_a2",
+"line": {
+"from": [
+30,
+0
+],
+"to": [
+30,
+10
+]
+}
+},
+{
+"id": "e_a3",
+"line": {
+"from": [
+30,
+10
+],
+"to": [
+-30,
+10
+]
+}
+},
+{
+"id": "e_a4",
+"line": {
+"from": [
+-30,
+10
+],
+"to": [
+-30,
+0
+]
+}
+}
+]
+}
+},
+"as": "s1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/extrude",
+"definition": {
+"profile": {
+"sketch": "$s1.id"
+},
+"depth": "2 mm"
+}
+},
+"as": "x1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_b1",
+"line": {
+"from": [
+2,
+3
+],
+"to": [
+6,
+3
+]
+}
+},
+{
+"id": "e_b2",
+"line": {
+"from": [
+6,
+3
+],
+"to": [
+6,
+7
+]
+}
+},
+{
+"id": "e_b3",
+"line": {
+"from": [
+6,
+7
+],
+"to": [
+2,
+7
+]
+}
+},
+{
+"id": "e_b4",
+"line": {
+"from": [
+2,
+7
+],
+"to": [
+2,
+3
+]
+}
+}
+]
+}
+},
+"as": "s2"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/extrude",
+"definition": {
+"profile": {
+"sketch": "$s2.id"
+},
+"depth": "h",
+"operation": "join"
+}
+},
+"as": "x2"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/mirror",
+"definition": {
+"seed": "$x2.id",
+"plane": {
+"datum": "YZ"
+}
+}
+},
+"as": "m1"
+},
+{
+"check": "a boss and its mirror image",
+"volume": 1296
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/fillet",
+"definition": {
+"edges": [
+{
+"edge": {
+"between": [
+"f_m1/instance/[f_m1/side/e_b1],#1",
+"f_m1/instance/[f_m1/cap-end],#1"
+]
+}
+}
+],
+"radius": "1 mm"
+}
+},
+"as": "r1"
+},
+{
+"check": "a fillet on the mirrored boss",
+"volume": 1295.14159265359
+},
+{
+"command": "parameter.set",
+"params": {
+"part": "$part.id",
+"name": "h",
+"expr": "6 mm"
+}
+},
+{
+"check": "the seed grows and the fillet stays on the mirror image",
+"volume": 1327.14159265359
+}
+]

@@ -1,0 +1,187 @@
+== a flat 100 by 60 plate, 2 thick
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_b builtin/base_flange built
+  body f_b#0 valid, volume 12000.000, plane 6
+    edge (f_b/side/e_a1|f_b/cap-end)
+    edge (f_b/side/e_a1|f_b/cap-start)
+    edge (f_b/side/e_a1|f_b/side/e_a2)
+    edge (f_b/side/e_a1|f_b/side/e_a4)
+    edge (f_b/side/e_a2|f_b/cap-end)
+    edge (f_b/side/e_a2|f_b/cap-start)
+    edge (f_b/side/e_a2|f_b/side/e_a3)
+    edge (f_b/side/e_a3|f_b/cap-end)
+    edge (f_b/side/e_a3|f_b/cap-start)
+    edge (f_b/side/e_a3|f_b/side/e_a4)
+    edge (f_b/side/e_a4|f_b/cap-end)
+    edge (f_b/side/e_a4|f_b/cap-start)
+    face f_b/cap-end
+    face f_b/cap-start
+    face f_b/side/e_a1
+    face f_b/side/e_a2
+    face f_b/side/e_a3
+    face f_b/side/e_a4
+    vertex <f_b/side/e_a1|f_b/side/e_a2|f_b/cap-end>
+    vertex <f_b/side/e_a1|f_b/side/e_a2|f_b/cap-start>
+    vertex <f_b/side/e_a1|f_b/side/e_a4|f_b/cap-end>
+    vertex <f_b/side/e_a1|f_b/side/e_a4|f_b/cap-start>
+    vertex <f_b/side/e_a2|f_b/side/e_a3|f_b/cap-end>
+    vertex <f_b/side/e_a2|f_b/side/e_a3|f_b/cap-start>
+    vertex <f_b/side/e_a3|f_b/side/e_a4|f_b/cap-end>
+    vertex <f_b/side/e_a3|f_b/side/e_a4|f_b/cap-start>
+== four flanges bent up, the bends outside the plate, open corners
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_b builtin/base_flange built
+  feature f_f1 builtin/edge_flange built
+    reference (f_b/side/e_a1|f_b/cap-end) exact
+  feature f_f2 builtin/edge_flange built
+    reference (f_b/side/e_a2|f_b/cap-end) exact
+  feature f_f3 builtin/edge_flange built
+    reference (f_b/side/e_a3|f_b/cap-end) exact
+  feature f_f4 builtin/edge_flange built
+    reference (f_b/side/e_a4|f_b/cap-end) exact
+  body f_b#0 valid, volume 25621.239, cylinder 8, plane 22
+    edge (f_b/cap-end|f_f1/side/e_inbend)
+    edge (f_b/cap-end|f_f2/side/e_inbend)
+    edge (f_b/cap-end|f_f3/side/e_inbend)
+    edge (f_b/cap-end|f_f4/side/e_inbend)
+    edge (f_b/cap-start|f_f1/side/e_outbend)
+    edge (f_b/cap-start|f_f2/side/e_outbend)
+    edge (f_b/cap-start|f_f3/side/e_outbend)
+    edge (f_b/cap-start|f_f4/side/e_outbend)
+    edge (f_b/side/e_a2|f_f1/side/e_end)
+    edge (f_b/side/e_a2|f_f1/side/e_in)
+    edge (f_b/side/e_a2|f_f1/side/e_inbend)
+    edge (f_b/side/e_a2|f_f1/side/e_out)
+    edge (f_b/side/e_a2|f_f1/side/e_outbend)
+    edge (f_b/side/e_a2|f_f2/cap-end)
+    edge (f_b/side/e_a3|f_f2/side/e_end)
+    edge (f_b/side/e_a3|f_f2/side/e_in)
+    edge (f_b/side/e_a3|f_f2/side/e_inbend)
+    edge (f_b/side/e_a3|f_f2/side/e_out)
+    edge (f_b/side/e_a3|f_f2/side/e_outbend)
+    edge (f_b/side/e_a3|f_f3/cap-end)
+    edge (f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_end)
+    edge (f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_in)
+    edge (f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_inbend)
+    edge (f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_out)
+    edge (f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_outbend)
+    edge (f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f4/cap-start)
+    edge (f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_end)
+    edge (f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_in)
+    edge (f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_inbend)
+    edge (f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_out)
+    edge (f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_outbend)
+    edge (f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f4/cap-end)
+    edge (f_f1/side/e_end|f_f1/side/e_in)
+    edge (f_f1/side/e_end|f_f1/side/e_out)
+    edge (f_f1/side/e_in|f_f1/side/e_inbend)
+    edge (f_f1/side/e_out|f_f1/side/e_outbend)
+    edge (f_f2/side/e_end|f_f2/cap-end)
+    edge (f_f2/side/e_end|f_f2/side/e_in)
+    edge (f_f2/side/e_end|f_f2/side/e_out)
+    edge (f_f2/side/e_inbend|f_f2/cap-end)
+    edge (f_f2/side/e_in|f_f2/cap-end)
+    edge (f_f2/side/e_in|f_f2/side/e_inbend)
+    edge (f_f2/side/e_outbend|f_f2/cap-end)
+    edge (f_f2/side/e_out|f_f2/cap-end)
+    edge (f_f2/side/e_out|f_f2/side/e_outbend)
+    edge (f_f3/side/e_end|f_f3/cap-end)
+    edge (f_f3/side/e_end|f_f3/side/e_in)
+    edge (f_f3/side/e_end|f_f3/side/e_out)
+    edge (f_f3/side/e_inbend|f_f3/cap-end)
+    edge (f_f3/side/e_in|f_f3/cap-end)
+    edge (f_f3/side/e_in|f_f3/side/e_inbend)
+    edge (f_f3/side/e_outbend|f_f3/cap-end)
+    edge (f_f3/side/e_out|f_f3/cap-end)
+    edge (f_f3/side/e_out|f_f3/side/e_outbend)
+    edge (f_f4/side/e_end|f_f4/cap-end)
+    edge (f_f4/side/e_end|f_f4/cap-start)
+    edge (f_f4/side/e_end|f_f4/side/e_in)
+    edge (f_f4/side/e_end|f_f4/side/e_out)
+    edge (f_f4/side/e_inbend|f_f4/cap-end)
+    edge (f_f4/side/e_inbend|f_f4/cap-start)
+    edge (f_f4/side/e_in|f_f4/cap-end)
+    edge (f_f4/side/e_in|f_f4/cap-start)
+    edge (f_f4/side/e_in|f_f4/side/e_inbend)
+    edge (f_f4/side/e_outbend|f_f4/cap-end)
+    edge (f_f4/side/e_outbend|f_f4/cap-start)
+    edge (f_f4/side/e_out|f_f4/cap-end)
+    edge (f_f4/side/e_out|f_f4/cap-start)
+    edge (f_f4/side/e_out|f_f4/side/e_outbend)
+    face f_b/cap-end
+    face f_b/cap-start
+    face f_b/side/e_a2
+    face f_b/side/e_a3
+    face f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]
+    face f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]
+    face f_f1/side/e_end
+    face f_f1/side/e_in
+    face f_f1/side/e_inbend
+    face f_f1/side/e_out
+    face f_f1/side/e_outbend
+    face f_f2/cap-end
+    face f_f2/side/e_end
+    face f_f2/side/e_in
+    face f_f2/side/e_inbend
+    face f_f2/side/e_out
+    face f_f2/side/e_outbend
+    face f_f3/cap-end
+    face f_f3/side/e_end
+    face f_f3/side/e_in
+    face f_f3/side/e_inbend
+    face f_f3/side/e_out
+    face f_f3/side/e_outbend
+    face f_f4/cap-end
+    face f_f4/cap-start
+    face f_f4/side/e_end
+    face f_f4/side/e_in
+    face f_f4/side/e_inbend
+    face f_f4/side/e_out
+    face f_f4/side/e_outbend
+    former f_b/side/e_a4 -> f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start] + f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]
+    former f_f1/cap-end -> f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start] + f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]
+    former f_f1/cap-start -> f_b/side/e_a2
+    former f_f2/cap-start -> f_b/side/e_a3
+    former f_f3/cap-start -> f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start] + f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]
+    vertex <f_b/side/e_a2|f_b/cap-end|f_f1/side/e_inbend|f_f2/side/e_inbend|f_f2/cap-end>
+    vertex <f_b/side/e_a2|f_b/cap-start|f_f1/side/e_outbend|f_f2/side/e_outbend|f_f2/cap-end>
+    vertex <f_b/side/e_a2|f_f1/side/e_end|f_f1/side/e_in>
+    vertex <f_b/side/e_a2|f_f1/side/e_end|f_f1/side/e_out>
+    vertex <f_b/side/e_a2|f_f1/side/e_in|f_f1/side/e_inbend>
+    vertex <f_b/side/e_a2|f_f1/side/e_out|f_f1/side/e_outbend>
+    vertex <f_b/side/e_a3|f_b/cap-end|f_f2/side/e_inbend|f_f3/side/e_inbend|f_f3/cap-end>
+    vertex <f_b/side/e_a3|f_b/cap-start|f_f2/side/e_outbend|f_f3/side/e_outbend|f_f3/cap-end>
+    vertex <f_b/side/e_a3|f_f2/side/e_end|f_f2/side/e_in>
+    vertex <f_b/side/e_a3|f_f2/side/e_end|f_f2/side/e_out>
+    vertex <f_b/side/e_a3|f_f2/side/e_in|f_f2/side/e_inbend>
+    vertex <f_b/side/e_a3|f_f2/side/e_out|f_f2/side/e_outbend>
+    vertex <f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_b/cap-end|f_f1/side/e_inbend|f_f4/side/e_inbend|f_f4/cap-start>
+    vertex <f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_b/cap-start|f_f1/side/e_outbend|f_f4/side/e_outbend|f_f4/cap-start>
+    vertex <f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_end|f_f1/side/e_in>
+    vertex <f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_end|f_f1/side/e_out>
+    vertex <f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_in|f_f1/side/e_inbend>
+    vertex <f_b/side/e_a4~[f_f1/side/e_end|f_f1/side/e_in|f_f1/side/e_inbend|f_f1/side/e_out|f_f1/side/e_outbend|f_f4/cap-start]|f_f1/side/e_out|f_f1/side/e_outbend>
+    vertex <f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_b/cap-end|f_f3/side/e_inbend|f_f4/side/e_inbend|f_f4/cap-end>
+    vertex <f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_b/cap-start|f_f3/side/e_outbend|f_f4/side/e_outbend|f_f4/cap-end>
+    vertex <f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_end|f_f3/side/e_in>
+    vertex <f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_end|f_f3/side/e_out>
+    vertex <f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_in|f_f3/side/e_inbend>
+    vertex <f_b/side/e_a4~[f_f3/side/e_end|f_f3/side/e_in|f_f3/side/e_inbend|f_f3/side/e_out|f_f3/side/e_outbend|f_f4/cap-end]|f_f3/side/e_out|f_f3/side/e_outbend>
+    vertex <f_f2/side/e_end|f_f2/side/e_in|f_f2/cap-end>
+    vertex <f_f2/side/e_end|f_f2/side/e_out|f_f2/cap-end>
+    vertex <f_f2/side/e_in|f_f2/side/e_inbend|f_f2/cap-end>
+    vertex <f_f2/side/e_out|f_f2/side/e_outbend|f_f2/cap-end>
+    vertex <f_f3/side/e_end|f_f3/side/e_in|f_f3/cap-end>
+    vertex <f_f3/side/e_end|f_f3/side/e_out|f_f3/cap-end>
+    vertex <f_f3/side/e_in|f_f3/side/e_inbend|f_f3/cap-end>
+    vertex <f_f3/side/e_out|f_f3/side/e_outbend|f_f3/cap-end>
+    vertex <f_f4/side/e_end|f_f4/side/e_in|f_f4/cap-end>
+    vertex <f_f4/side/e_end|f_f4/side/e_in|f_f4/cap-start>
+    vertex <f_f4/side/e_end|f_f4/side/e_out|f_f4/cap-end>
+    vertex <f_f4/side/e_end|f_f4/side/e_out|f_f4/cap-start>
+    vertex <f_f4/side/e_in|f_f4/side/e_inbend|f_f4/cap-end>
+    vertex <f_f4/side/e_in|f_f4/side/e_inbend|f_f4/cap-start>
+    vertex <f_f4/side/e_out|f_f4/side/e_outbend|f_f4/cap-end>
+    vertex <f_f4/side/e_out|f_f4/side/e_outbend|f_f4/cap-start>

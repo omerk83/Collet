@@ -1,0 +1,37 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Rib",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 33900.0,
+      "faces": 15
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/rib/features/f_32au8a2w.rib.json": "{\n  \"format\": 1,\n  \"id\": \"f_32au8a2w\",\n  \"type\": \"builtin/rib\",\n  \"name\": \"Rib2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_wvtifk74\"\n    },\n    \"thickness\": \"2 mm\",\n    \"direction\": \"normal\"\n  }\n}\n",
+  "parts/rib/features/f_ecczsvet.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_ecczsvet\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XZ\"\n    },\n    \"entities\": [\n      {\"id\": \"e_b1\", \"line\": {\"from\": [10, 40], \"to\": [40, 10]}}\n    ]\n  }\n}\n",
+  "parts/rib/features/f_i2ecw2tp.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_i2ecw2tp\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane1\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"30 mm\"\n  }\n}\n",
+  "parts/rib/features/f_j7dhi7ue.rib.json": "{\n  \"format\": 1,\n  \"id\": \"f_j7dhi7ue\",\n  \"type\": \"builtin/rib\",\n  \"name\": \"Rib1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_ecczsvet\"\n    },\n    \"thickness\": \"t\"\n  }\n}\n",
+  "parts/rib/features/f_pur6yqg6.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_pur6yqg6\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_v33w942q\"\n    },\n    \"end\": \"mid_plane\",\n    \"depth\": \"30 mm\"\n  }\n}\n",
+  "parts/rib/features/f_v33w942q.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_v33w942q\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XZ\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [60, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [60, 0], \"to\": [60, 10]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [60, 10], \"to\": [10, 10]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [10, 10], \"to\": [10, 50]}},\n      {\"id\": \"e_a5\", \"line\": {\"from\": [10, 50], \"to\": [0, 50]}},\n      {\"id\": \"e_a6\", \"line\": {\"from\": [0, 50], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/rib/features/f_wvtifk74.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_wvtifk74\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch3\",\n  \"definition\": {\n    \"plane\": {\n      \"plane\": \"f_i2ecw2tp\"\n    },\n    \"entities\": [\n      {\"id\": \"e_c1\", \"line\": {\"from\": [10, 10], \"to\": [40, 10]}}\n    ]\n  }\n}\n",
+  "parts/rib/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_9egg74v4\",\n  \"name\": \"Rib\",\n  \"parameters\": [\n    {\"id\": \"p_vktahyax\", \"name\": \"t\", \"expr\": \"6 mm\"}\n  ],\n  \"features\": [\n    \"f_v33w942q\",\n    \"f_pur6yqg6\",\n    \"f_ecczsvet\",\n    \"f_j7dhi7ue\",\n    \"f_i2ecw2tp\",\n    \"f_wvtifk74\",\n    \"f_32au8a2w\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"rib\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_9egg74v4\", \"kind\": \"part\", \"path\": \"parts/rib\"}\n  ]\n}\n"
+ }
+}

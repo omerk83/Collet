@@ -1,0 +1,13 @@
+[
+  {"command": "part.create", "params": {"name": "Edge flange"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [100, 0]}}, {"id": "e_a2", "line": {"from": [100, 0], "to": [100, 60]}}, {"id": "e_a3", "line": {"from": [100, 60], "to": [0, 60]}}, {"id": "e_a4", "line": {"from": [0, 60], "to": [0, 0]}}], "constraints": [{"id": "c_j0", "coincident": ["e_a1.end", "e_a2.start"]}, {"id": "c_j1", "coincident": ["e_a2.end", "e_a3.start"]}, {"id": "c_j2", "coincident": ["e_a3.end", "e_a4.start"]}, {"id": "c_j3", "coincident": ["e_a4.end", "e_a1.start"]}, {"id": "c_o0", "horizontal": ["e_a1"]}, {"id": "c_o1", "vertical": ["e_a2"]}, {"id": "c_o2", "horizontal": ["e_a3"]}, {"id": "c_o3", "vertical": ["e_a4"]}], "dimensions": []}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/base_flange", "definition": {"profile": {"sketch": "$s1.id"}, "thickness": "2 mm", "radius": "3 mm"}}, "as": "b"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/edge_flange", "definition": {"edge": [{"edge": {"between": ["${b.id}/cap-end", "${b.id}/side/e_a1"]}}], "length": "20 mm"}}, "as": "f"},
+  {"check": "material inside: the default", "volume": 15256.637061435918},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$f.id", "definition": {"edge": [{"edge": {"between": ["${b.id}/cap-end", "${b.id}/side/e_a1"]}}], "length": "20 mm", "position": "material_outside", "reverse": "yes"}}},
+  {"check": "material outside, bent down", "volume": 15656.637061435918},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$f.id", "definition": {"edge": [{"edge": {"between": ["${b.id}/cap-end", "${b.id}/side/e_a1"]}}], "length": "20 mm", "angle": "45 deg", "position": "bend_outside"}}},
+  {"check": "45 degrees, bend outside", "volume": 16214.104968344864},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$f.id", "definition": {"edge": [{"edge": {"between": ["${b.id}/cap-end", "${b.id}/side/e_a1"]}}], "length": "30 mm", "angle": "135 deg"}}},
+  {"check": "135 degrees, material inside", "volume": 15056.528467407687}
+]

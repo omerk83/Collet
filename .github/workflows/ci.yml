@@ -1,0 +1,80 @@
+name: CI
+
+# Runs only by hand (Actions tab, "Run workflow"). The owner decided on 2026-11-15 that GitHub
+# minutes are not spent on every pull request: the reviewer runs `cargo xtask check` in the
+# cloud sandbox (with OpenCASCADE) before each merge, and the Windows build runs on the owner's PC.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+  # The workspace with OCCT, wgpu and the test binaries outgrew the Linux runner's disk
+  # (linker bus error, "No space left on device" on 2026-11-15). Incremental state and full
+  # debug info were most of target/.
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  CARGO_PROFILE_TEST_DEBUG: line-tables-only
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS minutes cost ten times Linux minutes on a private repository; add it here for
+        # a one-off run when it matters.
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Free disk space (Linux)
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # the ratchet check compares with the commit before
+      - name: Toolchain (from rust-toolchain.toml)
+        run: rustup show
+      # The OCCT workflow builds OpenCASCADE and fills this cache. Without it (macOS, or an
+      # expired cache) everything below still runs, with the kernel tests skipped.
+      - name: OpenCASCADE from the cache
+        id: occt
+        uses: actions/cache/restore@v4
+        with:
+          path: occt-install
+          key: occt-8.0.1-${{ runner.os }}-v1
+      - name: Use OpenCASCADE
+        if: steps.occt.outputs.cache-hit == 'true'
+        shell: bash
+        run: |
+          echo "OCCT_ROOT=$GITHUB_WORKSPACE/occt-install" >> "$GITHUB_ENV"
+          echo "COLLET_REQUIRE_KERNELS=occt" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cygpath -w "$GITHUB_WORKSPACE/occt-install/bin" >> "$GITHUB_PATH"
+          else
+            echo "LD_LIBRARY_PATH=$GITHUB_WORKSPACE/occt-install/lib" >> "$GITHUB_ENV"
+          fi
+      - name: Format
+        if: matrix.os == 'ubuntu-latest'
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets
+      - name: Test
+        run: cargo test --workspace
+      - name: Layers
+        run: cargo xtask layers
+      - name: Licences
+        run: cargo xtask licenses --check
+      - name: Tool-writing guide
+        run: cargo xtask guide --check
+      - name: Schemas
+        run: cargo xtask schemas --check
+      - name: Ratchets
+        run: cargo xtask ratchets HEAD~1

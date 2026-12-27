@@ -1,0 +1,15 @@
+[package]
+name = "collet-mate"
+description = "The assembly mate solver: rigid bodies, mates, degrees of freedom (ADR-0047)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+collet-kernel-api.workspace = true
+collet-sketch.workspace = true
+
+[lints]
+workspace = true

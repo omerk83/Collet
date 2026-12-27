@@ -1,0 +1,10 @@
+== a spring of five turns
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_w1 builtin/coil built
+  body f_w1#0 valid, volume 789.568, other 1, plane 2
+    edge (f_w1/side/e_w|f_w1/cap-end)
+    edge (f_w1/side/e_w|f_w1/cap-start)
+    face f_w1/cap-end
+    face f_w1/cap-start
+    face f_w1/side/e_w

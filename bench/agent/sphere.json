@@ -1,0 +1,177 @@
+{
+ "id": "sphere",
+ "title": "Sphere",
+ "prompt": "Model a sphere of 20 mm radius centred on the origin (revolve a half disc about its diameter). Make these named parameters, with these names, so that I can edit them later: radius = 20 mm.",
+ "expect": {
+  "volume": 33510.32163829113,
+  "surfaces": {
+   "sphere": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "radius",
+   "value": 20
+  }
+ ],
+ "edit": {
+  "name": "radius",
+  "expr": "25 mm",
+  "volume": 65449.84694978735
+ },
+ "replay": [
+  {
+   "say": "A half disc: one arc and its diameter as the axis.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Sphere"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "radius",
+      "expr": "20 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Sphere profile",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           -20
+          ],
+          "to": [
+           0,
+           20
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "arc": {
+          "center": [
+           0,
+           0
+          ],
+          "from": [
+           0,
+           -20
+          ],
+          "to": [
+           0,
+           20
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_1",
+         "coincident": [
+          "e_a1.start",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_2",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.end"
+         ]
+        },
+        {
+         "id": "c_3",
+         "vertical": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_4",
+         "coincident": [
+          "origin",
+          "e_a2.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_r",
+         "radius": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "radius"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/revolve",
+      "name": "Sphere",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "axis": {
+        "line": "e_a1"
+       },
+       "angle": "360 deg"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

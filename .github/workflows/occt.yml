@@ -1,0 +1,63 @@
+name: OCCT
+
+# Builds OpenCASCADE once per platform and keeps the installation in the Actions cache. The CI
+# workflow restores it; without it CI still passes, with the kernel tests skipped. Run this by
+# hand after the cache has expired (seven days without use) or when the version changes.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OCCT_TAG: V8_0_1
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 300
+    steps:
+      - name: Cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: occt-install
+          # Keep in step with the key in ci.yml.
+          key: occt-8.0.1-${{ runner.os }}-v1
+      - name: Source
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: git clone --depth 1 --branch ${{ env.OCCT_TAG }} https://github.com/Open-Cascade-SAS/OCCT occt-src
+      - name: Ninja (Linux)
+        if: steps.cache.outputs.cache-hit != 'true' && runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Configure
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          generator=()
+          if [ "$RUNNER_OS" = "Linux" ]; then generator=(-G Ninja); fi
+          cmake -S occt-src -B occt-build "${generator[@]}" \
+            -DCMAKE_BUILD_TYPE=Release -DBUILD_LIBRARY_TYPE=Shared \
+            -DBUILD_MODULE_FoundationClasses=ON -DBUILD_MODULE_ModelingData=ON \
+            -DBUILD_MODULE_ModelingAlgorithms=ON -DBUILD_MODULE_Visualization=OFF \
+            -DBUILD_MODULE_ApplicationFramework=OFF -DBUILD_MODULE_DataExchange=OFF \
+            -DBUILD_MODULE_Draw=OFF -DBUILD_ADDITIONAL_TOOLKITS="TKDESTEP" \
+            -DUSE_TK=OFF -DUSE_FREETYPE=OFF -DUSE_XLIB=OFF -DUSE_OPENGL=OFF -DUSE_GLES2=OFF \
+            -DBUILD_DOC_Overview=OFF -DINSTALL_DIR_LAYOUT=Unix \
+            -DINSTALL_DIR="$GITHUB_WORKSPACE/occt-install"
+      - name: Build and install
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: cmake --build occt-build --config Release --target install --parallel
+      - name: What was installed
+        shell: bash
+        run: |
+          ls occt-install
+          ls occt-install/lib | head -40
+          ls occt-install/bin 2>/dev/null | head -40 || true
+          ls occt-install/include/opencascade | wc -l

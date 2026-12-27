@@ -1,0 +1,8 @@
+{
+  "name": "collet-report-relay",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "license": "Apache-2.0",
+  "scripts": { "test": "node --test test/relay.test.mjs" }
+}

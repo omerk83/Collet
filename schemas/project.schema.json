@@ -1,0 +1,117 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "name": {
+      "type": "string"
+    },
+    "units": {
+      "$ref": "#/$defs/Units",
+      "default": {
+        "length": "mm",
+        "angle": "deg"
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Parameter"
+      },
+      "default": []
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DocEntry"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "format",
+    "name"
+  ],
+  "additionalProperties": true,
+  "description": "`project.json`.",
+  "title": "ProjectFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Units": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "string",
+          "description": "Unit of a plain number in a length field (`mm`, `cm`, `m`, `um`, `in`, `ft`)."
+        },
+        "angle": {
+          "type": "string",
+          "description": "Unit of a plain number in an angle field (`deg`, `rad`)."
+        }
+      },
+      "required": [
+        "length",
+        "angle"
+      ],
+      "description": "The units a project shows and accepts by default. Storage is always millimetres and radians."
+    },
+    "Parameter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity; the name can change freely."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name expressions use."
+        },
+        "expr": {
+          "type": "string",
+          "description": "The expression text exactly as entered. It is parsed when evaluated, so a file with a\nbroken expression still loads and the error shows on the parameter."
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A free-text note."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "expr"
+      ],
+      "additionalProperties": true,
+      "description": "A named expression: `width = 40 mm`, `pcd = flange_d - 15 mm`."
+    },
+    "DocEntry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity."
+        },
+        "kind": {
+          "type": "string",
+          "description": "`part`, `assembly`, `drawing`, or a kind this version does not know."
+        },
+        "path": {
+          "type": "string",
+          "description": "The document's folder inside the project."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "path"
+      ],
+      "additionalProperties": true,
+      "description": "A document entry of the manifest; also how a document of a kind this version does not open\nis kept."
+    }
+  }
+}

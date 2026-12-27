@@ -1,0 +1,11 @@
+[
+  {"command": "part.create", "params": {"name": "Tee"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [400, 0]}}, {"id": "e_a2", "line": {"from": [200.0, 0], "to": [200.0, 300]}}], "constraints": [], "dimensions": []}}, "as": "s"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/structural_member", "definition": {"path": {"sketch": "$s.id"}, "size": "SHS 40x40x3"}}, "as": "m"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/trim_member", "definition": {"ends": [{"face": "${m.id}/side/e_a2xstart"}], "to": [{"face": "${m.id}/side/e_a1x3"}]}}, "as": "t"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/end_cap", "definition": {"faces": [{"face": "${m.id}/side/e_a1xstart"}], "thickness": "3 mm"}}, "as": "c"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/gusset", "definition": {"first": [{"face": "${m.id}/side/e_a1x3"}], "second": [{"face": "${m.id}/side/e_a2x7"}], "distance": "40 mm", "distance2": "30 mm", "thickness": "5 mm"}}, "as": "g"},
+  {"check": "a tee, trimmed, capped and braced", "volume": [168329.20065876975, 117830.44046113883, 4707.292006587698, 3000.0]},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$s.id", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [500, 0]}}, {"id": "e_a2", "line": {"from": [250.0, 0], "to": [250.0, 350]}}], "constraints": [], "dimensions": []}}},
+  {"check": "a larger frame keeps the names", "volume": [210411.5008234622, 138871.59054348504, 4707.292006587698, 3000.0]}
+]

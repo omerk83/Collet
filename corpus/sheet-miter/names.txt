@@ -1,0 +1,202 @@
+== two walls mitred at the corner
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_b builtin/base_flange built
+  feature f_s2 builtin/sketch built
+  feature f_m builtin/miter_flange built
+    reference (f_b/side/e_a1|f_b/cap-end) exact
+    reference (f_b/side/e_a2|f_b/cap-end) exact
+  body f_b#0 valid, volume 18500.700, cylinder 4, plane 14
+    edge (f_b/cap-end|f_m/side/e_sheetbw0in)
+    edge (f_b/cap-end|f_m/side/e_sheetbw1in)
+    edge (f_b/cap-end|f_m/side/e_trim0n3)
+    edge (f_b/cap-end|f_m/side/e_trim1n3)
+    edge (f_b/cap-start|f_m/side/e_sheetbw0out)
+    edge (f_b/cap-start|f_m/side/e_sheetbw1out)
+    edge (f_b/cap-start|f_m/side/e_trim0n3)
+    edge (f_b/cap-start|f_m/side/e_trim1n3)
+    edge (f_b/side/e_a3|f_b/cap-end)
+    edge (f_b/side/e_a3|f_b/cap-start)
+    edge (f_b/side/e_a3|f_b/side/e_a4)
+    edge (f_b/side/e_a3|f_m/side/e_p1w1cape)
+    edge (f_b/side/e_a3|f_m/side/e_p1w1in)
+    edge (f_b/side/e_a3|f_m/side/e_p1w1out)
+    edge (f_b/side/e_a3|f_m/side/e_sheetbw1in)
+    edge (f_b/side/e_a3|f_m/side/e_sheetbw1out)
+    edge (f_b/side/e_a4|f_b/cap-end)
+    edge (f_b/side/e_a4|f_b/cap-start)
+    edge (f_b/side/e_a4|f_m/side/e_p1w0cape)
+    edge (f_b/side/e_a4|f_m/side/e_p1w0in)
+    edge (f_b/side/e_a4|f_m/side/e_p1w0out)
+    edge (f_b/side/e_a4|f_m/side/e_sheetbw0in)
+    edge (f_b/side/e_a4|f_m/side/e_sheetbw0out)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_p1w0cape)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_p1w0in)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_p1w0out)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_sheetbw0in)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_sheetbw0out)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_trim0n3)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_p1w1cape)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_p1w1in)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_p1w1out)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_sheetbw1in)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_sheetbw1out)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_trim1n3)
+    edge (f_m/side/e_p1w0cape|f_m/side/e_p1w0in)
+    edge (f_m/side/e_p1w0cape|f_m/side/e_p1w0out)
+    edge (f_m/side/e_p1w0in|f_m/side/e_sheetbw0in)
+    edge (f_m/side/e_p1w0out|f_m/side/e_sheetbw0out)
+    edge (f_m/side/e_p1w1cape|f_m/side/e_p1w1in)
+    edge (f_m/side/e_p1w1cape|f_m/side/e_p1w1out)
+    edge (f_m/side/e_p1w1in|f_m/side/e_sheetbw1in)
+    edge (f_m/side/e_p1w1out|f_m/side/e_sheetbw1out)
+    edge (f_m/side/e_trim0n3|f_m/side/e_trim1n3)
+    face f_b/cap-end
+    face f_b/cap-start
+    face f_b/side/e_a3
+    face f_b/side/e_a4
+    face f_m/side/e_miter0c0n0
+    face f_m/side/e_miter1c0n0
+    face f_m/side/e_p1w0cape
+    face f_m/side/e_p1w0in
+    face f_m/side/e_p1w0out
+    face f_m/side/e_p1w1cape
+    face f_m/side/e_p1w1in
+    face f_m/side/e_p1w1out
+    face f_m/side/e_sheetbw0in
+    face f_m/side/e_sheetbw0out
+    face f_m/side/e_sheetbw1in
+    face f_m/side/e_sheetbw1out
+    face f_m/side/e_trim0n3
+    face f_m/side/e_trim1n3
+    former f_m/cap-end -> f_b/side/e_a4
+    former f_m/cap-start -> f_b/side/e_a3
+    vertex <f_b/cap-end|f_m/side/e_miter0c0n0|f_m/side/e_sheetbw0in|f_m/side/e_trim0n3>
+    vertex <f_b/cap-end|f_m/side/e_miter1c0n0|f_m/side/e_sheetbw1in|f_m/side/e_trim1n3>
+    vertex <f_b/cap-end|f_m/side/e_trim0n3|f_m/side/e_trim1n3>
+    vertex <f_b/cap-start|f_m/side/e_miter0c0n0|f_m/side/e_sheetbw0out|f_m/side/e_trim0n3>
+    vertex <f_b/cap-start|f_m/side/e_miter1c0n0|f_m/side/e_sheetbw1out|f_m/side/e_trim1n3>
+    vertex <f_b/cap-start|f_m/side/e_trim0n3|f_m/side/e_trim1n3>
+    vertex <f_b/side/e_a3|f_b/cap-end|f_m/side/e_sheetbw1in>
+    vertex <f_b/side/e_a3|f_b/cap-start|f_m/side/e_sheetbw1out>
+    vertex <f_b/side/e_a3|f_b/side/e_a4|f_b/cap-end>
+    vertex <f_b/side/e_a3|f_b/side/e_a4|f_b/cap-start>
+    vertex <f_b/side/e_a3|f_m/side/e_p1w1cape|f_m/side/e_p1w1in>
+    vertex <f_b/side/e_a3|f_m/side/e_p1w1cape|f_m/side/e_p1w1out>
+    vertex <f_b/side/e_a3|f_m/side/e_p1w1in|f_m/side/e_sheetbw1in>
+    vertex <f_b/side/e_a3|f_m/side/e_p1w1out|f_m/side/e_sheetbw1out>
+    vertex <f_b/side/e_a4|f_b/cap-end|f_m/side/e_sheetbw0in>
+    vertex <f_b/side/e_a4|f_b/cap-start|f_m/side/e_sheetbw0out>
+    vertex <f_b/side/e_a4|f_m/side/e_p1w0cape|f_m/side/e_p1w0in>
+    vertex <f_b/side/e_a4|f_m/side/e_p1w0cape|f_m/side/e_p1w0out>
+    vertex <f_b/side/e_a4|f_m/side/e_p1w0in|f_m/side/e_sheetbw0in>
+    vertex <f_b/side/e_a4|f_m/side/e_p1w0out|f_m/side/e_sheetbw0out>
+    vertex <f_m/side/e_miter0c0n0|f_m/side/e_p1w0cape|f_m/side/e_p1w0in>
+    vertex <f_m/side/e_miter0c0n0|f_m/side/e_p1w0cape|f_m/side/e_p1w0out>
+    vertex <f_m/side/e_miter0c0n0|f_m/side/e_p1w0in|f_m/side/e_sheetbw0in>
+    vertex <f_m/side/e_miter0c0n0|f_m/side/e_p1w0out|f_m/side/e_sheetbw0out>
+    vertex <f_m/side/e_miter1c0n0|f_m/side/e_p1w1cape|f_m/side/e_p1w1in>
+    vertex <f_m/side/e_miter1c0n0|f_m/side/e_p1w1cape|f_m/side/e_p1w1out>
+    vertex <f_m/side/e_miter1c0n0|f_m/side/e_p1w1in|f_m/side/e_sheetbw1in>
+    vertex <f_m/side/e_miter1c0n0|f_m/side/e_p1w1out|f_m/side/e_sheetbw1out>
+== a wider gap keeps the names
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_b builtin/base_flange built
+  feature f_s2 builtin/sketch built
+  feature f_m builtin/miter_flange built
+    reference (f_b/side/e_a1|f_b/cap-end) exact
+    reference (f_b/side/e_a2|f_b/cap-end) exact
+  body f_b#0 valid, volume 18434.845, cylinder 4, plane 14
+    edge (f_b/cap-end|f_m/side/e_sheetbw0in)
+    edge (f_b/cap-end|f_m/side/e_sheetbw1in)
+    edge (f_b/cap-end|f_m/side/e_trim0n3)
+    edge (f_b/cap-end|f_m/side/e_trim1n3)
+    edge (f_b/cap-start|f_m/side/e_sheetbw0out)
+    edge (f_b/cap-start|f_m/side/e_sheetbw1out)
+    edge (f_b/cap-start|f_m/side/e_trim0n3)
+    edge (f_b/cap-start|f_m/side/e_trim1n3)
+    edge (f_b/side/e_a3|f_b/cap-end)
+    edge (f_b/side/e_a3|f_b/cap-start)
+    edge (f_b/side/e_a3|f_b/side/e_a4)
+    edge (f_b/side/e_a3|f_m/side/e_p1w1cape)
+    edge (f_b/side/e_a3|f_m/side/e_p1w1in)
+    edge (f_b/side/e_a3|f_m/side/e_p1w1out)
+    edge (f_b/side/e_a3|f_m/side/e_sheetbw1in)
+    edge (f_b/side/e_a3|f_m/side/e_sheetbw1out)
+    edge (f_b/side/e_a4|f_b/cap-end)
+    edge (f_b/side/e_a4|f_b/cap-start)
+    edge (f_b/side/e_a4|f_m/side/e_p1w0cape)
+    edge (f_b/side/e_a4|f_m/side/e_p1w0in)
+    edge (f_b/side/e_a4|f_m/side/e_p1w0out)
+    edge (f_b/side/e_a4|f_m/side/e_sheetbw0in)
+    edge (f_b/side/e_a4|f_m/side/e_sheetbw0out)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_p1w0cape)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_p1w0in)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_p1w0out)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_sheetbw0in)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_sheetbw0out)
+    edge (f_m/side/e_miter0c0n0|f_m/side/e_trim0n3)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_p1w1cape)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_p1w1in)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_p1w1out)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_sheetbw1in)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_sheetbw1out)
+    edge (f_m/side/e_miter1c0n0|f_m/side/e_trim1n3)
+    edge (f_m/side/e_p1w0cape|f_m/side/e_p1w0in)
+    edge (f_m/side/e_p1w0cape|f_m/side/e_p1w0out)
+    edge (f_m/side/e_p1w0in|f_m/side/e_sheetbw0in)
+    edge (f_m/side/e_p1w0out|f_m/side/e_sheetbw0out)
+    edge (f_m/side/e_p1w1cape|f_m/side/e_p1w1in)
+    edge (f_m/side/e_p1w1cape|f_m/side/e_p1w1out)
+    edge (f_m/side/e_p1w1in|f_m/side/e_sheetbw1in)
+    edge (f_m/side/e_p1w1out|f_m/side/e_sheetbw1out)
+    edge (f_m/side/e_trim0n3|f_m/side/e_trim1n3)
+    face f_b/cap-end
+    face f_b/cap-start
+    face f_b/side/e_a3
+    face f_b/side/e_a4
+    face f_m/side/e_miter0c0n0
+    face f_m/side/e_miter1c0n0
+    face f_m/side/e_p1w0cape
+    face f_m/side/e_p1w0in
+    face f_m/side/e_p1w0out
+    face f_m/side/e_p1w1cape
+    face f_m/side/e_p1w1in
+    face f_m/side/e_p1w1out
+    face f_m/side/e_sheetbw0in
+    face f_m/side/e_sheetbw0out
+    face f_m/side/e_sheetbw1in
+    face f_m/side/e_sheetbw1out
+    face f_m/side/e_trim0n3
+    face f_m/side/e_trim1n3
+    former f_m/cap-end -> f_b/side/e_a4
+    former f_m/cap-start -> f_b/side/e_a3
+    vertex <f_b/cap-end|f_m/side/e_miter0c0n0|f_m/side/e_sheetbw0in|f_m/side/e_trim0n3>
+    vertex <f_b/cap-end|f_m/side/e_miter1c0n0|f_m/side/e_sheetbw1in|f_m/side/e_trim1n3>
+    vertex <f_b/cap-end|f_m/side/e_trim0n3|f_m/side/e_trim1n3>
+    vertex <f_b/cap-start|f_m/side/e_miter0c0n0|f_m/side/e_sheetbw0out|f_m/side/e_trim0n3>
+    vertex <f_b/cap-start|f_m/side/e_miter1c0n0|f_m/side/e_sheetbw1out|f_m/side/e_trim1n3>
+    vertex <f_b/cap-start|f_m/side/e_trim0n3|f_m/side/e_trim1n3>
+    vertex <f_b/side/e_a3|f_b/cap-end|f_m/side/e_sheetbw1in>
+    vertex <f_b/side/e_a3|f_b/cap-start|f_m/side/e_sheetbw1out>
+    vertex <f_b/side/e_a3|f_b/side/e_a4|f_b/cap-end>
+    vertex <f_b/side/e_a3|f_b/side/e_a4|f_b/cap-start>
+    vertex <f_b/side/e_a3|f_m/side/e_p1w1cape|f_m/side/e_p1w1in>
+    vertex <f_b/side/e_a3|f_m/side/e_p1w1cape|f_m/side/e_p1w1out>
+    vertex <f_b/side/e_a3|f_m/side/e_p1w1in|f_m/side/e_sheetbw1in>
+    vertex <f_b/side/e_a3|f_m/side/e_p1w1out|f_m/side/e_sheetbw1out>
+    vertex <f_b/side/e_a4|f_b/cap-end|f_m/side/e_sheetbw0in>
+    vertex <f_b/side/e_a4|f_b/cap-start|f_m/side/e_sheetbw0out>
+    vertex <f_b/side/e_a4|f_m/side/e_p1w0cape|f_m/side/e_p1w0in>
+    vertex <f_b/side/e_a4|f_m/side/e_p1w0cape|f_m/side/e_p1w0out>
+    vertex <f_b/side/e_a4|f_m/side/e_p1w0in|f_m/side/e_sheetbw0in>
+    vertex <f_b/side/e_a4|f_m/side/e_p1w0out|f_m/side/e_sheetbw0out>
+    vertex <f_m/side/e_miter0c0n0|f_m/side/e_p1w0cape|f_m/side/e_p1w0in>
+    vertex <f_m/side/e_miter0c0n0|f_m/side/e_p1w0cape|f_m/side/e_p1w0out>
+    vertex <f_m/side/e_miter0c0n0|f_m/side/e_p1w0in|f_m/side/e_sheetbw0in>
+    vertex <f_m/side/e_miter0c0n0|f_m/side/e_p1w0out|f_m/side/e_sheetbw0out>
+    vertex <f_m/side/e_miter1c0n0|f_m/side/e_p1w1cape|f_m/side/e_p1w1in>
+    vertex <f_m/side/e_miter1c0n0|f_m/side/e_p1w1cape|f_m/side/e_p1w1out>
+    vertex <f_m/side/e_miter1c0n0|f_m/side/e_p1w1in|f_m/side/e_sheetbw1in>
+    vertex <f_m/side/e_miter1c0n0|f_m/side/e_p1w1out|f_m/side/e_sheetbw1out>

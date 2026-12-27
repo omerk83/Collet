@@ -1,0 +1,39 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Text profile",
+    "clean": true,
+    "status": [
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 1456.585,
+      "faces": 23
+     },
+     {
+      "volume": 38.801,
+      "faces": 9
+     },
+     {
+      "volume": 49.883,
+      "faces": 8
+     },
+     {
+      "volume": 64.333,
+      "faces": 10
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/text-profile/features/f_bb48847x.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_bb48847x\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a\", \"line\": {\"from\": [0, 0], \"to\": [30, 0]}},\n      {\"id\": \"e_b\", \"line\": {\"from\": [30, 0], \"to\": [30, 20]}},\n      {\"id\": \"e_c\", \"line\": {\"from\": [30, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_d\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}},\n      {\"id\": \"e_t\", \"text\": {\"at\": [5, 5], \"string\": \"Bo\", \"height\": 10}}\n    ]\n  }\n}\n",
+  "parts/text-profile/features/f_xgu7fr9k.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_xgu7fr9k\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_bb48847x\"\n    },\n    \"depth\": \"3 mm\"\n  }\n}\n",
+  "parts/text-profile/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_vqw438t7\",\n  \"name\": \"Text profile\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_bb48847x\",\n    \"f_xgu7fr9k\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"text-profile\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_vqw438t7\", \"kind\": \"part\", \"path\": \"parts/text-profile\"}\n  ]\n}\n"
+ }
+}

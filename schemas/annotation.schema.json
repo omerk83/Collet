@@ -1,0 +1,264 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "sheet": {
+      "type": "string",
+      "description": "The sheet it is on."
+    },
+    "view": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The view it belongs to and moves with, if any."
+    },
+    "kind": {
+      "type": "string",
+      "description": "One of [`ANNOTATION_KINDS`]. A kind from a newer version is kept."
+    },
+    "anchor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ViewAnchor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What its leader points at, in its view."
+    },
+    "position": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number",
+        "format": "double"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Where it is, millimetres: from the view's position if it has a view, else on the\nsheet. `None` finds a clear place."
+    },
+    "text": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The lines of a note, the letter of a datum, or the tail of a weld symbol."
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Frame"
+      },
+      "description": "The rows of a feature control frame."
+    },
+    "finish": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Finish"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A surface finish."
+    },
+    "weld": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Weld"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A weld."
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Revision"
+      },
+      "description": "The rows of the revision table."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "sheet",
+    "kind"
+  ],
+  "additionalProperties": true,
+  "description": "`<drawing>/annotations/<id>.json`.",
+  "title": "AnnotationFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ViewAnchor": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The chain of component ids down to the part; empty when the view shows a part."
+        },
+        "body": {
+          "$ref": "#/$defs/AnchorBody",
+          "description": "The body."
+        },
+        "anchor": {
+          "type": "string",
+          "description": "The text form of a `collet_drawing::Anchor`, such as `edge (…)`."
+        }
+      },
+      "required": [
+        "body",
+        "anchor"
+      ],
+      "additionalProperties": true,
+      "description": "A name of something of a model that a view or dimension holds on to (ADR-0058)."
+    },
+    "AnchorBody": {
+      "type": "object",
+      "properties": {
+        "feature": {
+          "type": "string",
+          "description": "The feature."
+        },
+        "slot": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "Which of its bodies."
+        }
+      },
+      "required": [
+        "feature",
+        "slot"
+      ],
+      "additionalProperties": true,
+      "description": "A body, by the feature that added it and which of its bodies it is."
+    },
+    "Frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "description": "One of [`GTOL_SYMBOLS`]."
+        },
+        "tolerance": {
+          "type": "string",
+          "description": "The tolerance as it is written, such as `0.05`."
+        },
+        "diameter": {
+          "type": "boolean",
+          "description": "The zone is round: `⌀` before the tolerance."
+        },
+        "modifier": {
+          "type": "string",
+          "description": "`M` (maximum material) or `L` (least), or empty."
+        },
+        "datums": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Datum references in order, each a letter, with `(M)` or `(L)` if it has one."
+        }
+      },
+      "required": [
+        "symbol",
+        "tolerance"
+      ],
+      "description": "One row of a feature control frame."
+    },
+    "Finish": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "removal": {
+          "type": "string",
+          "description": "One of [`FINISH_REMOVAL`]; empty is `any`."
+        },
+        "roughness": {
+          "type": "string",
+          "description": "The roughness as written, such as `Ra 1.6`."
+        }
+      },
+      "description": "What a surface finish symbol says."
+    },
+    "Weld": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "One of [`WELD_KINDS`]."
+        },
+        "side": {
+          "type": "string",
+          "description": "One of [`WELD_SIDES`]; empty is `arrow`."
+        },
+        "size": {
+          "type": "string",
+          "description": "Written left of the symbol, such as the leg of a fillet."
+        },
+        "length": {
+          "type": "string",
+          "description": "Written right of the symbol."
+        },
+        "all_around": {
+          "type": "boolean",
+          "description": "All round the joint."
+        },
+        "field": {
+          "type": "boolean",
+          "description": "Made on site."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "description": "What a weld symbol says (AWS A2.4). Text after the tail is the annotation's `text`."
+    },
+    "Revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rev": {
+          "type": "string",
+          "description": "The revision letter."
+        },
+        "description": {
+          "type": "string",
+          "description": "What changed."
+        },
+        "date": {
+          "type": "string",
+          "description": "When."
+        },
+        "approved": {
+          "type": "string",
+          "description": "Who approved it."
+        }
+      },
+      "required": [
+        "rev"
+      ],
+      "description": "One row of the revision table."
+    }
+  }
+}

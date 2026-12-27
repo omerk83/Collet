@@ -1,0 +1,16 @@
+[
+ {"command": "part.create", "params": {"name": "Imported block"}, "as": "part"},
+ {"command": "part.import_step", "params": {"part": "$part.id", "path": "block-a.step", "name": "Block"}, "as": "imp"},
+ {"check": "imported", "volume": 8000},
+ {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/chamfer", "definition": {"edges": [{"query": {"edges_of": {"face": "${imp.id}/imported/#897722150"}}}], "distance": "1 mm"}}, "as": "chamfer"},
+ {"check": "chamfered the bottom", "volume": 7941.333333333333},
+ {"command": "part.import_step", "params": {"part": "$part.id", "path": "block-b.step", "name": "Block B", "before": "$chamfer.id"}, "as": "imp2"},
+ {"command": "feature.edit", "params": {"part": "$part.id", "id": "$imp.id", "set": {"file": "$imp2.file", "bodies": null}}},
+ {"command": "feature.delete", "params": {"part": "$part.id", "id": "$imp2.id"}},
+ {"check": "file replaced by the taller block", "volume": 9541.333333333333},
+ {"undo": true},
+ {"undo": true},
+ {"redo": true},
+ {"redo": true},
+ {"check": "after undo and redo", "volume": 9541.333333333333}
+]

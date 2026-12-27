@@ -1,0 +1,13 @@
+[
+  {"command": "part.create", "params": {"name": "Printed bracket"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [60, 0]}}, {"id": "e_a2", "line": {"from": [60, 0], "to": [60, 30]}}, {"id": "e_a3", "line": {"from": [60, 30], "to": [0, 30]}}, {"id": "e_a4", "line": {"from": [0, 30], "to": [0, 0]}}]}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s1.id"}, "depth": "20 mm"}}, "as": "x1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XZ"}, "entities": [{"id": "e_h1", "point": {"at": [15, 10]}}]}}, "as": "s2"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/hole", "definition": {"points": {"sketch": "$s2.id"}, "size": "M6", "teardrop": "yes"}}, "as": "h1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/plane", "definition": {"kind": "offset", "plane": [{"datum": "XY"}], "distance": "20 mm"}}, "as": "p1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"plane": "$p1.id"}, "entities": [{"id": "e_h2", "point": {"at": [45, 15]}}, {"id": "e_h3", "point": {"at": [30, 15]}}]}}, "as": "s3"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/hole", "definition": {"points": {"sketch": "$s3.id"}, "kind": "counterbore", "size": "M5", "plug": "2 mm", "overrides": {"e_h3": {"kind": "simple", "end": "blind", "depth": "8 mm", "point": "118"}}}}, "as": "h2"},
+  {"check": "teardrop, sunk counterbore with plug, drill point", "volume": [33803.3954921694, 150.8592792253819]},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$h2.id", "definition": {"points": {"sketch": "$s3.id"}, "kind": "counterbore", "size": "M5", "plug": "3 mm", "overrides": {"e_h3": {"kind": "pem", "size": "M3"}}}}},
+  {"check": "deeper plug and a PEM hole", "volume": [33672.0324376341, 226.28891883807285]}
+]

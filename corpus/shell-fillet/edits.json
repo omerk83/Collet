@@ -1,0 +1,166 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Shell after fillet"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "10 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        30
+       ],
+       "to": [
+        0,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        30
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "height"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/fillet",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/cap-end",
+        "${e1.id}/side/e_a4"
+       ]
+      }
+     },
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/cap-end",
+        "${e1.id}/side/e_a1"
+       ]
+      }
+     }
+    ],
+    "radius": "2 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/shell",
+   "definition": {
+    "faces": [
+     {
+      "face": "${e1.id}/cap-end"
+     }
+    ],
+    "thickness": "1 mm"
+   }
+  },
+  "as": "sh1"
+ },
+ {
+  "check": "open top, where the fillets run into it",
+  "volume": 2506.7462993
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$sh1.id",
+   "definition": {
+    "faces": [
+     {
+      "face": "${e1.id}/cap-start"
+     }
+    ],
+    "thickness": "1 mm"
+   }
+  }
+ },
+ {
+  "check": "open bottom",
+  "volume": 2378.7462993
+ }
+]

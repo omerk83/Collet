@@ -1,0 +1,495 @@
+{
+ "id": "step-counterbore-plate",
+ "title": "Rebuild from STEP: Plate with a counterbored hole",
+ "prompt": "The part `Reference` holds an imported STEP file. Rebuild it in a new part as features in the tree, in the same coordinates, so that the volume and both differences (`step_compare`) are under 0.1 %. Read the sizes from the import with `step_faces`. Make these named parameters, with these names, with the values you read, so that I can edit them later: length (along X), width (along Y), thickness, hole_d, cb_d, cb_depth (counterbore diameter and depth).",
+ "step": "step-counterbore-plate.step",
+ "expect": {
+  "volume": 28878.45142266844,
+  "surfaces": {
+   "plane": 7,
+   "cylinder": 2
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 50
+  },
+  {
+   "name": "width",
+   "value": 50
+  },
+  {
+   "name": "thickness",
+   "value": 12
+  },
+  {
+   "name": "hole_d",
+   "value": 8
+  },
+  {
+   "name": "cb_d",
+   "value": 14
+  },
+  {
+   "name": "cb_depth",
+   "value": 5
+  }
+ ],
+ "edit": {
+  "name": "cb_depth",
+  "expr": "8 mm",
+  "volume": 28567.433749963053
+ },
+ "replay": [
+  {
+   "say": "The sizes come from the import's faces.",
+   "calls": [
+    {
+     "tool": "step_faces",
+     "args": {
+      "part": "Reference"
+     }
+    }
+   ]
+  },
+  {
+   "say": "The plate, then the through hole and the counterbore as two cuts from the bottom face.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Counterbore plate"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "50 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "50 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "12 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "hole_d",
+      "expr": "8 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "cb_d",
+      "expr": "14 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "cb_depth",
+      "expr": "5 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Plate sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           10,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           10,
+           0
+          ],
+          "to": [
+           10,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           10,
+           10
+          ],
+          "to": [
+           0,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           10
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Plate",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "thickness",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Hole sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_h1",
+         "circle": {
+          "center": [
+           5,
+           5
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [],
+       "dimensions": [
+        {
+         "id": "c_hd",
+         "diameter": {
+          "of": [
+           "e_h1"
+          ]
+         },
+         "value": "hole_d"
+        },
+        {
+         "id": "c_hx",
+         "distance": {
+          "of": [
+           "origin",
+           "e_h1.center"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "length / 2"
+        },
+        {
+         "id": "c_hy",
+         "distance": {
+          "of": [
+           "origin",
+           "e_h1.center"
+          ],
+          "direction": "vertical"
+         },
+         "value": "width / 2"
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Through hole",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "depth": "thickness",
+       "operation": "cut"
+      }
+     },
+     "as": "x2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Counterbore sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_k1",
+         "circle": {
+          "center": [
+           5,
+           5
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [],
+       "dimensions": [
+        {
+         "id": "c_kd",
+         "diameter": {
+          "of": [
+           "e_k1"
+          ]
+         },
+         "value": "cb_d"
+        },
+        {
+         "id": "c_kx",
+         "distance": {
+          "of": [
+           "origin",
+           "e_k1.center"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "length / 2"
+        },
+        {
+         "id": "c_ky",
+         "distance": {
+          "of": [
+           "origin",
+           "e_k1.center"
+          ],
+          "direction": "vertical"
+         },
+         "value": "width / 2"
+        }
+       ]
+      }
+     },
+     "as": "s3"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Counterbore",
+      "definition": {
+       "profile": {
+        "sketch": "$s3.id"
+       },
+       "depth": "cb_depth",
+       "operation": "cut"
+      }
+     },
+     "as": "x3"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "say": "Comparing with the import.",
+   "calls": [
+    {
+     "tool": "step_compare",
+     "args": {
+      "reference": "Reference",
+      "rebuilt": "$part.id"
+     }
+    }
+   ]
+  }
+ ]
+}

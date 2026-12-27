@@ -1,0 +1,27 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Coil",
+    "clean": true,
+    "status": [
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 789.568,
+      "faces": 3
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/coil/features/f_krydhh3c.coil.json": "{\n  \"format\": 1,\n  \"id\": \"f_krydhh3c\",\n  \"type\": \"builtin/coil\",\n  \"name\": \"Coil1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_rsqvz3dn\"\n    },\n    \"axis\": {\n      \"line\": \"e_z\"\n    },\n    \"pitch\": \"4 mm\",\n    \"turns\": \"5\"\n  }\n}\n",
+  "parts/coil/features/f_rsqvz3dn.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_rsqvz3dn\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XZ\"\n    },\n    \"entities\": [\n      {\"id\": \"e_w\", \"circle\": {\"center\": [8, 0], \"radius\": 1}},\n      {\"id\": \"e_z\", \"line\": {\"from\": [0, 0], \"to\": [0, 10]}, \"construction\": true}\n    ]\n  }\n}\n",
+  "parts/coil/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_q2zdnq4v\",\n  \"name\": \"Coil\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_rsqvz3dn\",\n    \"f_krydhh3c\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"coil\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_q2zdnq4v\", \"kind\": \"part\", \"path\": \"parts/coil\"}\n  ]\n}\n"
+ }
+}

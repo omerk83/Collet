@@ -1,0 +1,83 @@
+name: Package
+
+# A Windows build to try by hand: collet.exe, collet-cli.exe, collet-mcp.exe (docs/mcp.md), the
+# OpenCASCADE DLLs and a sample project, as a zip under the run's artifacts. It runs on every push to
+# main (every merge) and from the Actions tab ("Run workflow"); it needs the OpenCASCADE cache that the
+# OCCT workflow fills. The artifact is named collet-windows-<short sha> and kept 30 days; the run's
+# summary links to it.
+
+# Runs only by hand (see ci.yml): the daily Windows zip is built on the owner's PC.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Short commit name
+        id: meta
+        shell: bash
+        run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Toolchain (from rust-toolchain.toml)
+        run: rustup show
+      - name: OpenCASCADE from the cache
+        id: occt
+        uses: actions/cache/restore@v4
+        with:
+          path: occt-install
+          key: occt-8.0.1-${{ runner.os }}-v1
+          fail-on-cache-miss: true
+      - name: Use OpenCASCADE
+        shell: bash
+        run: |
+          echo "OCCT_ROOT=$GITHUB_WORKSPACE/occt-install" >> "$GITHUB_ENV"
+          cygpath -w "$GITHUB_WORKSPACE/occt-install/bin" >> "$GITHUB_PATH"
+      - name: Build
+        run: cargo build --release -p collet-app -p collet-cli -p collet-mcp -p collet-pilot
+      - name: Assemble
+        shell: bash
+        run: |
+          out=collet-windows
+          mkdir -p "$out/samples"
+          cp target/release/collet.exe target/release/collet-cli.exe target/release/collet-mcp.exe target/release/collet-pilot.exe "$out/"
+          mkdir -p "$out/tests/pilot" && cp tests/pilot/*.md "$out/tests/pilot/"
+          cp docs/mcp.md "$out/MCP.md"
+          cp occt-install/bin/*.dll "$out/"
+          cp packaging/windows/README.txt "packaging/windows/Open sample plate.bat" "$out/"
+          cp LICENSE THIRD_PARTY_LICENSES.md "$out/"
+          mkdir -p "$out/licenses/opencascade"
+          cp occt-install/share/doc/opencascade/*.txt "$out/licenses/opencascade/" || \
+            find occt-install -iname "LICENSE_LGPL_21.txt" -o -iname "OCCT_LGPL_EXCEPTION.txt" \
+              | xargs -I{} cp {} "$out/licenses/opencascade/"
+          ls "$out/licenses/opencascade" | grep -q LGPL
+          "$out/collet-cli.exe" new "$out/samples/plate"
+          "$out/collet-cli.exe" run samples/plate.json --project "$out/samples/plate"
+          # The sample must build on this machine, or the zip is not worth trying.
+          "$out/collet-cli.exe" rebuild --project "$out/samples/plate" > rebuild.json
+          grep -q '"status": "error"' rebuild.json && { cat rebuild.json; exit 1; } || true
+          # The MCP server starts, answers the handshake on the sample, and ends with its input.
+          echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"package","version":"1"}}}' \
+            | "$out/collet-mcp.exe" --project "$out/samples/plate" > mcp.json
+          grep -q '"serverInfo"' mcp.json || { cat mcp.json; exit 1; }
+          ls -la "$out"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: collet-windows-${{ steps.meta.outputs.short }}
+          path: collet-windows
+          retention-days: 30
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "### Windows build for \`${GITHUB_SHA::7}\`"
+            echo
+            echo "Download: [collet-windows-${GITHUB_SHA::7}](${{ steps.upload.outputs.artifact-url }}) (kept 30 days)"
+          } >> "$GITHUB_STEP_SUMMARY"

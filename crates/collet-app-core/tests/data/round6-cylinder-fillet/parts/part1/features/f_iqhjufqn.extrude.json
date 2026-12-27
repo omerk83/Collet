@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "f_iqhjufqn",
+  "type": "builtin/extrude",
+  "name": "Extrude1",
+  "definition": {
+    "profile": {
+      "sketch": "f_ixh3epz2"
+    },
+    "depth": "10 mm",
+    "operation": "join"
+  }
+}

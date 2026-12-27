@@ -1,0 +1,289 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Split by a sketch"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        20
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        20
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "10 mm"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "check": "one block",
+  "volume": [
+   8000.0
+  ]
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_c1",
+      "line": {
+       "from": [
+        10,
+        5
+       ],
+       "to": [
+        20,
+        5
+       ]
+      }
+     },
+     {
+      "id": "e_c2",
+      "line": {
+       "from": [
+        20,
+        5
+       ],
+       "to": [
+        20,
+        15
+       ]
+      }
+     },
+     {
+      "id": "e_c3",
+      "line": {
+       "from": [
+        20,
+        15
+       ],
+       "to": [
+        10,
+        15
+       ]
+      }
+     },
+     {
+      "id": "e_c4",
+      "line": {
+       "from": [
+        10,
+        15
+       ],
+       "to": [
+        10,
+        5
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/split",
+   "definition": {
+    "by": "sketch",
+    "profile": {
+     "sketch": "$s2.id"
+    }
+   }
+  },
+  "as": "sp"
+ },
+ {
+  "check": "a square prism out of the block",
+  "volume": [
+   7000.0,
+   1000.0
+  ]
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$s2.id",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_c1",
+      "line": {
+       "from": [
+        10,
+        5
+       ],
+       "to": [
+        30,
+        5
+       ]
+      }
+     },
+     {
+      "id": "e_c2",
+      "line": {
+       "from": [
+        30,
+        5
+       ],
+       "to": [
+        30,
+        15
+       ]
+      }
+     },
+     {
+      "id": "e_c3",
+      "line": {
+       "from": [
+        30,
+        15
+       ],
+       "to": [
+        10,
+        15
+       ]
+      }
+     },
+     {
+      "id": "e_c4",
+      "line": {
+       "from": [
+        10,
+        15
+       ],
+       "to": [
+        10,
+        5
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "check": "a wider one",
+  "volume": [
+   6000.0,
+   2000.0
+  ]
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/fillet",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${sp.id}/side/e_c1",
+        "${e1.id}/cap-end"
+       ]
+      },
+      "body": {
+       "feature": "${sp.id}",
+       "slot": 0
+      }
+     }
+    ],
+    "radius": "1 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "check": "an edge of the cut piece rounded",
+  "volume": [
+   6000.0,
+   1995.7079632679488
+  ]
+ }
+]

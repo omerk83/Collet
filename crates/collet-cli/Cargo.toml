@@ -1,0 +1,30 @@
+[package]
+name = "collet-cli"
+description = "Headless runner: apply commands to a project folder from the command line"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Builds the solidcore kernel in: `--kernel solidcore`.
+solidcore = ["collet-app-core/solidcore"]
+
+[dependencies]
+collet-agent.workspace = true
+collet-app-core.workspace = true
+collet-commands.workspace = true
+collet-core.workspace = true
+collet-packages.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+# The drawing check runs the corpus parts (tests only).
+collet-drawing.workspace = true
+collet-kernel-api.workspace = true
+
+[lints]
+workspace = true

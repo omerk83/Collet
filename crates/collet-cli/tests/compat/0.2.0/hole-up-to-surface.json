@@ -1,0 +1,35 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Holes to a plane",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 47247.337,
+      "faces": 10
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/holes-to-a-plane/features/f_7gfkbttg.hole.json": "{\n  \"format\": 1,\n  \"id\": \"f_7gfkbttg\",\n  \"type\": \"builtin/hole\",\n  \"name\": \"Hole1\",\n  \"definition\": {\n    \"points\": {\n      \"sketch\": \"f_mn4f9mhn\"\n    },\n    \"kind\": \"simple\",\n    \"size\": \"M6\",\n    \"end\": \"up_to_surface\",\n    \"to\": [\n      {\"plane\": \"f_rxb53bau\"}\n    ],\n    \"overrides\": {\n      \"e_h2\": {\n        \"end\": \"offset_from_surface\",\n        \"offset\": \"2 mm\"\n      },\n      \"e_h3\": {\n        \"skip\": \"yes\"\n      }\n    }\n  }\n}\n",
+  "parts/holes-to-a-plane/features/f_iwbt2fp2.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_iwbt2fp2\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane1\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"20 mm\"\n  }\n}\n",
+  "parts/holes-to-a-plane/features/f_j9q5atrk.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_j9q5atrk\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [60, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [60, 0], \"to\": [60, 40]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [60, 40], \"to\": [0, 40]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 40], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/holes-to-a-plane/features/f_mn4f9mhn.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_mn4f9mhn\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"plane\": \"f_iwbt2fp2\"\n    },\n    \"entities\": [\n      {\"id\": \"e_h1\", \"point\": {\"at\": [15, 20]}},\n      {\"id\": \"e_h2\", \"point\": {\"at\": [45, 20]}},\n      {\"id\": \"e_h3\", \"point\": {\"at\": [30, 35]}}\n    ]\n  }\n}\n",
+  "parts/holes-to-a-plane/features/f_rxb53bau.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_rxb53bau\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane2\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"8 mm\"\n  }\n}\n",
+  "parts/holes-to-a-plane/features/f_vffekyr8.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_vffekyr8\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_j9q5atrk\"\n    },\n    \"depth\": \"20 mm\"\n  }\n}\n",
+  "parts/holes-to-a-plane/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_kcj2i675\",\n  \"name\": \"Holes to a plane\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_j9q5atrk\",\n    \"f_vffekyr8\",\n    \"f_iwbt2fp2\",\n    \"f_rxb53bau\",\n    \"f_mn4f9mhn\",\n    \"f_7gfkbttg\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"hole-up-to-surface\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_kcj2i675\", \"kind\": \"part\", \"path\": \"parts/holes-to-a-plane\"}\n  ]\n}\n"
+ }
+}

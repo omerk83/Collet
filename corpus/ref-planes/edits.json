@@ -1,0 +1,363 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Reference planes"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "20 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        30
+       ],
+       "to": [
+        0,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        30
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "height"
+   }
+  },
+  "as": "x1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/plane",
+   "definition": {
+    "kind": "offset",
+    "plane": [
+     {
+      "face": "f_x1/cap-end"
+     }
+    ],
+    "distance": "10 mm"
+   }
+  },
+  "as": "p1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "plane": "$p1.id"
+    },
+    "entities": [
+     {
+      "id": "e_c1",
+      "circle": {
+       "center": [
+        20,
+        15
+       ],
+       "radius": 5
+      }
+     }
+    ]
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s2.id"
+    },
+    "depth": "10 mm",
+    "direction": "reverse",
+    "operation": "join"
+   }
+  },
+  "as": "x2"
+ },
+ {
+  "check": "a boss hangs from the offset plane down to the top",
+  "volume": 24785.398163397447
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/plane",
+   "definition": {
+    "kind": "mid",
+    "plane": [
+     {
+      "datum": "XY"
+     },
+     {
+      "face": "f_x1/cap-end"
+     }
+    ]
+   }
+  },
+  "as": "p2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "plane": "$p2.id"
+    },
+    "entities": [
+     {
+      "id": "e_g1",
+      "line": {
+       "from": [
+        -2,
+        10
+       ],
+       "to": [
+        2,
+        10
+       ]
+      }
+     },
+     {
+      "id": "e_g2",
+      "line": {
+       "from": [
+        2,
+        10
+       ],
+       "to": [
+        2,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_g3",
+      "line": {
+       "from": [
+        2,
+        20
+       ],
+       "to": [
+        -2,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_g4",
+      "line": {
+       "from": [
+        -2,
+        20
+       ],
+       "to": [
+        -2,
+        10
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s3"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s3.id"
+    },
+    "depth": "4 mm",
+    "direction": "symmetric",
+    "operation": "cut"
+   }
+  },
+  "as": "x3"
+ },
+ {
+  "check": "a groove on the mid plane",
+  "volume": 24705.398163397447
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/plane",
+   "definition": {
+    "kind": "points",
+    "points": [
+     {
+      "vertex": {
+       "of": [
+        "f_x1/side/e_a1",
+        "f_x1/side/e_a4",
+        "f_x1/cap-end"
+       ]
+      }
+     },
+     {
+      "vertex": {
+       "of": [
+        "f_x1/side/e_a1",
+        "f_x1/side/e_a2",
+        "f_x1/cap-end"
+       ]
+      }
+     },
+     {
+      "vertex": {
+       "of": [
+        "f_x1/side/e_a2",
+        "f_x1/side/e_a3",
+        "f_x1/cap-end"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "p3"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "plane": "$p3.id"
+    },
+    "entities": [
+     {
+      "id": "e_h1",
+      "circle": {
+       "center": [
+        30,
+        10
+       ],
+       "radius": 3
+      }
+     }
+    ]
+   }
+  },
+  "as": "s4"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s4.id"
+    },
+    "depth": "2 mm",
+    "direction": "reverse",
+    "operation": "cut"
+   }
+  },
+  "as": "x4"
+ },
+ {
+  "check": "a pocket from the three-point plane",
+  "volume": 24648.849495632832
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "30 mm"
+  }
+ },
+ {
+  "check": "every plane follows the taller block",
+  "volume": 36648.84949563283
+ }
+]

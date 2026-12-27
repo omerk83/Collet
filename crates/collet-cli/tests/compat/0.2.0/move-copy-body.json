@@ -1,0 +1,43 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Move and copy",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 8000.0,
+      "faces": 6
+     },
+     {
+      "volume": 8000.0,
+      "faces": 6
+     },
+     {
+      "volume": 8000.0,
+      "faces": 6
+     },
+     {
+      "volume": 8000.0,
+      "faces": 6
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/move-and-copy/features/f_bjsxtfsv.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_bjsxtfsv\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/move-and-copy/features/f_gtkgn5ev.movebody.json": "{\n  \"format\": 1,\n  \"id\": \"f_gtkgn5ev\",\n  \"type\": \"builtin/move_body\",\n  \"name\": \"Movebody1\",\n  \"definition\": {\n    \"bodies\": [\n      {\"face\": \"f_w7ecykp7/cap-end\", \"body\": {\"feature\": \"f_w7ecykp7\", \"slot\": 0}}\n    ],\n    \"dx\": \"60 mm\",\n    \"dy\": \"5 mm\",\n    \"rz\": \"90 deg\"\n  }\n}\n",
+  "parts/move-and-copy/features/f_tu6s5han.movebody.json": "{\n  \"format\": 1,\n  \"id\": \"f_tu6s5han\",\n  \"type\": \"builtin/move_body\",\n  \"name\": \"Movebody2\",\n  \"definition\": {\n    \"bodies\": [\n      {\"face\": \"f_w7ecykp7/cap-end\", \"body\": {\"feature\": \"f_w7ecykp7\", \"slot\": 0}}\n    ],\n    \"copy\": \"yes\",\n    \"count\": \"3\",\n    \"dx\": \"50 mm\"\n  }\n}\n",
+  "parts/move-and-copy/features/f_w7ecykp7.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_w7ecykp7\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_bjsxtfsv\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/move-and-copy/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_k8qpk29y\",\n  \"name\": \"Move and copy\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_bjsxtfsv\",\n    \"f_w7ecykp7\",\n    \"f_gtkgn5ev\",\n    \"f_tu6s5han\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"move-copy-body\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_k8qpk29y\", \"kind\": \"part\", \"path\": \"parts/move-and-copy\"}\n  ]\n}\n"
+ }
+}

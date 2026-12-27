@@ -1,0 +1,29 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Shell box",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 13968.0,
+      "faces": 11
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/shell-box/features/f_3exze8v3.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_3exze8v3\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 30]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 30], \"to\": [0, 30]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 30], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/shell-box/features/f_i9vn7thx.shell.json": "{\n  \"format\": 1,\n  \"id\": \"f_i9vn7thx\",\n  \"type\": \"builtin/shell\",\n  \"name\": \"Shell1\",\n  \"definition\": {\n    \"faces\": [\n      {\"face\": \"f_s47gd4fp/cap-end\"}\n    ],\n    \"thickness\": \"3 mm\"\n  }\n}\n",
+  "parts/shell-box/features/f_s47gd4fp.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_s47gd4fp\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_3exze8v3\"\n    },\n    \"depth\": \"height\"\n  }\n}\n",
+  "parts/shell-box/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_63e5px6a\",\n  \"name\": \"Shell box\",\n  \"parameters\": [\n    {\"id\": \"p_ek7zmgn4\", \"name\": \"height\", \"expr\": \"30 mm\"}\n  ],\n  \"features\": [\n    \"f_3exze8v3\",\n    \"f_s47gd4fp\",\n    \"f_i9vn7thx\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"shell-box\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_63e5px6a\", \"kind\": \"part\", \"path\": \"parts/shell-box\"}\n  ]\n}\n"
+ }
+}

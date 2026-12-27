@@ -1,0 +1,265 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Bracket"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XZ"
+    },
+    "entities": [
+     {
+      "id": "e_p1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        60,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_p2",
+      "line": {
+       "from": [
+        60,
+        0
+       ],
+       "to": [
+        60,
+        6
+       ]
+      }
+     },
+     {
+      "id": "e_p3",
+      "line": {
+       "from": [
+        60,
+        6
+       ],
+       "to": [
+        6,
+        6
+       ]
+      }
+     },
+     {
+      "id": "e_p4",
+      "line": {
+       "from": [
+        6,
+        6
+       ],
+       "to": [
+        6,
+        45
+       ]
+      }
+     },
+     {
+      "id": "e_p5",
+      "line": {
+       "from": [
+        6,
+        45
+       ],
+       "to": [
+        0,
+        45
+       ]
+      }
+     },
+     {
+      "id": "e_p6",
+      "line": {
+       "from": [
+        0,
+        45
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ],
+    "constraints": [
+     {
+      "id": "c_1",
+      "coincident": [
+       "e_p1.end",
+       "e_p2.start"
+      ]
+     },
+     {
+      "id": "c_2",
+      "coincident": [
+       "e_p2.end",
+       "e_p3.start"
+      ]
+     },
+     {
+      "id": "c_3",
+      "coincident": [
+       "e_p3.end",
+       "e_p4.start"
+      ]
+     },
+     {
+      "id": "c_4",
+      "coincident": [
+       "e_p4.end",
+       "e_p5.start"
+      ]
+     },
+     {
+      "id": "c_5",
+      "coincident": [
+       "e_p5.end",
+       "e_p6.start"
+      ]
+     },
+     {
+      "id": "c_6",
+      "coincident": [
+       "e_p6.end",
+       "e_p1.start"
+      ]
+     }
+    ],
+    "dimensions": []
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "end": "mid_plane",
+    "depth": "40 mm"
+   },
+   "name": "L"
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XZ"
+    },
+    "entities": [
+     {
+      "id": "e_r",
+      "line": {
+       "from": [
+        6,
+        36
+       ],
+       "to": [
+        42,
+        6
+       ]
+      }
+     }
+    ],
+    "constraints": [],
+    "dimensions": []
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/rib",
+   "definition": {
+    "profile": {
+     "sketch": "$s2.id"
+    },
+    "thickness": "5 mm"
+   },
+   "name": "Gusset"
+  },
+  "as": "r1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "face": "${e1.id}/side/e_p3"
+    },
+    "entities": [
+     {
+      "id": "e_h1",
+      "point": {
+       "at": [
+        45,
+        12
+       ]
+      }
+     }
+    ],
+    "constraints": [],
+    "dimensions": []
+   }
+  },
+  "as": "s3"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/hole",
+   "definition": {
+    "points": {
+     "sketch": "$s3.id"
+    },
+    "kind": "simple",
+    "size": "M6"
+   },
+   "name": "Screw hole"
+  },
+  "as": "h1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/mirror",
+   "definition": {
+    "seed": "$h1.id",
+    "plane": {
+     "datum": "XZ"
+    }
+   },
+   "name": "Other hole"
+  },
+  "as": "m1"
+ }
+]

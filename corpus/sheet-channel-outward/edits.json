@@ -1,0 +1,6 @@
+[
+  {"command": "part.create", "params": {"name": "Outward channel"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 30], "to": [0, 0]}}, {"id": "e_a2", "line": {"from": [0, 0], "to": [60, 0]}}, {"id": "e_a3", "line": {"from": [60, 0], "to": [60, 30]}}], "constraints": [{"id": "c_j0", "coincident": ["e_a1.end", "e_a2.start"]}, {"id": "c_j1", "coincident": ["e_a2.end", "e_a3.start"]}, {"id": "c_o0", "vertical": ["e_a1"]}, {"id": "c_o1", "horizontal": ["e_a2"]}, {"id": "c_o2", "vertical": ["e_a3"]}], "dimensions": []}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/base_flange", "definition": {"profile": {"sketch": "$s1.id"}, "thickness": "2 mm", "radius": "3 mm", "depth": "40 mm", "flip": "yes", "end": "mid_plane"}}, "as": "b"},
+  {"check": "the lines are the inner faces", "volume": 9645.309649148734}
+]

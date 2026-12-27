@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "Bracket",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": [
+    {"id": "p_k2w8d0qs", "name": "wall", "expr": "3 mm", "note": "shared by all parts"}
+  ],
+  "documents": [
+    {"id": "d_b7r1x9mc", "kind": "part", "path": "parts/bracket"}
+  ]
+}

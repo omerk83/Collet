@@ -1,0 +1,335 @@
+{
+ "id": "delete-face-hole",
+ "title": "Delete one of two holes",
+ "prompt": "Model a 40 mm by 30 mm plate, 10 mm thick, one corner at the origin and lying in the XY plane, with two 8 mm through holes centred at y = 15 mm, x = 12 mm and x = 28 mm, both in the plate's sketch. Then remove the hole at x = 28 mm with a Delete Face feature, leaving the sketch as it is. Make these named parameters, with these names, so that I can edit them later: length = 40 mm, width = 30 mm, thickness = 10 mm, bore_d = 8 mm.",
+ "expect": {
+  "volume": 11497.345175425633,
+  "surfaces": {
+   "plane": 6,
+   "cylinder": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 40
+  },
+  {
+   "name": "width",
+   "value": 30
+  },
+  {
+   "name": "thickness",
+   "value": 10
+  },
+  {
+   "name": "bore_d",
+   "value": 8
+  }
+ ],
+ "edit": {
+  "name": "thickness",
+  "expr": "16 mm",
+  "volume": 18395.752280681012
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Delete one of two holes"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "bore_d",
+      "expr": "8 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Plate sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           40,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           40,
+           0
+          ],
+          "to": [
+           40,
+           30
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           40,
+           30
+          ],
+          "to": [
+           0,
+           30
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           30
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_h1",
+         "circle": {
+          "center": [
+           12,
+           15
+          ],
+          "radius": 3
+         }
+        },
+        {
+         "id": "e_h2",
+         "circle": {
+          "center": [
+           28,
+           15
+          ],
+          "radius": 3
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        },
+        {
+         "id": "c_dh1",
+         "diameter": {
+          "of": [
+           "e_h1"
+          ]
+         },
+         "value": "bore_d"
+        },
+        {
+         "id": "c_dh2",
+         "diameter": {
+          "of": [
+           "e_h2"
+          ]
+         },
+         "value": "bore_d"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Plate",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "thickness"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/delete_face",
+      "name": "Remove hole",
+      "definition": {
+       "faces": [
+        {
+         "face": "${x1.id}/side/e_h2"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ],
+ "uses": [
+  "builtin/delete_face"
+ ]
+}

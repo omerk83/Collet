@@ -1,0 +1,426 @@
+{
+  "occt": {
+    "bracket": {
+      "edits": "afb0725121d3c891",
+      "lost": 0,
+      "unverified": 0
+    },
+    "coil": {
+      "edits": "95e27b24b984bb44",
+      "lost": 0,
+      "unverified": 0
+    },
+    "combine-blocks": {
+      "edits": "0c5dff7be1746a99",
+      "lost": 0,
+      "unverified": 0
+    },
+    "curve-profiles": {
+      "edits": "bbd0015c71dbd8bd",
+      "lost": 0,
+      "unverified": 0
+    },
+    "delete-body": {
+      "edits": "6f69e1dd4164946e",
+      "lost": 0,
+      "unverified": 0
+    },
+    "delete-face": {
+      "edits": "2b665c2365dc4348",
+      "lost": 0,
+      "unverified": 0
+    },
+    "draft-block": {
+      "edits": "ba37c30ddc13fe29",
+      "lost": 0,
+      "unverified": 0
+    },
+    "extrude-both": {
+      "edits": "af2de5d27090e8cb",
+      "lost": 0,
+      "unverified": 0
+    },
+    "extrude-draft": {
+      "edits": "3e45ad0dbd7fe2b8",
+      "lost": 0,
+      "unverified": 0
+    },
+    "extrude-up-to": {
+      "edits": "95085b51b6cdbd17",
+      "lost": 0,
+      "unverified": 0
+    },
+    "extrude-up-to-next": {
+      "edits": "d0b57679f9677dfc",
+      "lost": 0,
+      "unverified": 0
+    },
+    "face-fillet": {
+      "edits": "6d79b20a081f5400",
+      "lost": 0,
+      "unverified": 0
+    },
+    "face-fillet-across": {
+      "edits": "5b26ba4dc9745cae",
+      "lost": 0,
+      "unverified": 0
+    },
+    "fillet-run-off": {
+      "edits": "45a8e363da326d7f",
+      "lost": 0,
+      "unverified": 0
+    },
+    "frame-3d": {
+      "edits": "e42add2d7971f16c",
+      "lost": 0,
+      "unverified": 0
+    },
+    "frame-joints": {
+      "edits": "847b1ed570d8c7b3",
+      "lost": 0,
+      "unverified": 0
+    },
+    "frame-members": {
+      "edits": "e9cfec3a3c8d4135",
+      "lost": 0,
+      "unverified": 0
+    },
+    "full-round-end": {
+      "edits": "e12d2450db7e6e94",
+      "lost": 0,
+      "unverified": 0
+    },
+    "hole-counterbore": {
+      "edits": "56d4839f93ebd4cb",
+      "lost": 0,
+      "unverified": 0
+    },
+    "hole-countersink": {
+      "edits": "3c571a98840be3d5",
+      "lost": 0,
+      "unverified": 0
+    },
+    "hole-printing": {
+      "edits": "db7c6feff183bac6",
+      "lost": 0,
+      "unverified": 0
+    },
+    "hole-sinks": {
+      "edits": "e84b21d64f536bfc",
+      "lost": 0,
+      "unverified": 0
+    },
+    "hole-thread": {
+      "edits": "634f1a13427d10fd",
+      "lost": 0,
+      "unverified": 0
+    },
+    "hole-up-to-next": {
+      "edits": "7b02f7c596875b85",
+      "lost": 0,
+      "unverified": 0
+    },
+    "hole-up-to-surface": {
+      "edits": "459c4761aaaebabd",
+      "lost": 0,
+      "unverified": 0
+    },
+    "insert-mirrored": {
+      "edits": "7fd203ad1ab3a6f5",
+      "lost": 0,
+      "unverified": 0
+    },
+    "insert-part": {
+      "edits": "42f743a757e69775",
+      "lost": 0,
+      "unverified": 0
+    },
+    "loft-frustum": {
+      "edits": "31a4b357abea949e",
+      "lost": 0,
+      "unverified": 0
+    },
+    "lost-reference": {
+      "edits": "c4acb1edb942b4a2",
+      "lost": 1,
+      "unverified": 0
+    },
+    "mirror-bodies": {
+      "edits": "685f13261fa81418",
+      "lost": 0,
+      "unverified": 0
+    },
+    "mirror-fillet": {
+      "edits": "98453cc3c92918ff",
+      "lost": 0,
+      "unverified": 0
+    },
+    "move-copy-body": {
+      "edits": "980dff28592272f1",
+      "lost": 0,
+      "unverified": 0
+    },
+    "move-face": {
+      "edits": "c054442d052541d6",
+      "lost": 0,
+      "unverified": 0
+    },
+    "pattern-bodies": {
+      "edits": "87a4c07f9b697790",
+      "lost": 0,
+      "unverified": 0
+    },
+    "pattern-fillet": {
+      "edits": "09f58ac533aae9e9",
+      "lost": 1,
+      "unverified": 0
+    },
+    "pattern-grid": {
+      "edits": "6ca9d6fe07e12382",
+      "lost": 1,
+      "unverified": 0
+    },
+    "plate": {
+      "edits": "b22aaa064ab67465",
+      "lost": 0,
+      "unverified": 0
+    },
+    "ref-datums": {
+      "edits": "f2b0849e261906d7",
+      "lost": 0,
+      "unverified": 0
+    },
+    "ref-planes": {
+      "edits": "32e19329879a0080",
+      "lost": 0,
+      "unverified": 0
+    },
+    "rib": {
+      "edits": "65b92952fca302f6",
+      "lost": 0,
+      "unverified": 0
+    },
+    "scripted-nut-pocket": {
+      "edits": "147566e991b22b7d",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-channel-outward": {
+      "edits": "2f389b4ff6c7fd1d",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-closed-corner": {
+      "edits": "1e9cac1f55586551",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-convert": {
+      "edits": "55b6cd98481f6b05",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-corner-relief": {
+      "edits": "19f67b126ab881b5",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-edge-flange": {
+      "edits": "110e3f71886abc59",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-hem": {
+      "edits": "07247ee52059caf6",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-jog": {
+      "edits": "d004618ecb0360e9",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-l-bracket": {
+      "edits": "c7bb334e7d35e07d",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-miter": {
+      "edits": "20be67db9db077ac",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-sketched-bend": {
+      "edits": "80c84ba2f2410a07",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-tab-and-lip": {
+      "edits": "833e5dfafb172315",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-tray": {
+      "edits": "bf000ff5e1fd5950",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sheet-u-channel": {
+      "edits": "4e71b48268cde3ed",
+      "lost": 0,
+      "unverified": 0
+    },
+    "shell-box": {
+      "edits": "0db8bb9b3f6a48f0",
+      "lost": 0,
+      "unverified": 0
+    },
+    "shell-fillet": {
+      "edits": "88fba43739e686d6",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sketch-neighbour-face": {
+      "edits": "1ab7e34ea2614860",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sketch-reference": {
+      "edits": "99258c0bbd6dfeb2",
+      "lost": 0,
+      "unverified": 0
+    },
+    "split-body": {
+      "edits": "341919e213130fc7",
+      "lost": 0,
+      "unverified": 0
+    },
+    "split-halves": {
+      "edits": "37a8f7fe8c8ad9cb",
+      "lost": 0,
+      "unverified": 0
+    },
+    "split-sketch": {
+      "edits": "64a0dd112a0a5494",
+      "lost": 0,
+      "unverified": 0
+    },
+    "standard-screw": {
+      "edits": "f6e5da51a715eba3",
+      "lost": 0,
+      "unverified": 0
+    },
+    "step-import": {
+      "edits": "60cafc521d7a5a5b",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sweep-corner": {
+      "edits": "815ea3fab7bd2c63",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sweep-elbow": {
+      "edits": "18ee3b434f5bfc22",
+      "lost": 0,
+      "unverified": 0
+    },
+    "sweep-shaped": {
+      "edits": "bf78889cef2a8e49",
+      "lost": 0,
+      "unverified": 0
+    },
+    "text-profile": {
+      "edits": "5f9d985aa1e1b09b",
+      "lost": 0,
+      "unverified": 0
+    },
+    "thin-wall": {
+      "edits": "b223532b593bf8ee",
+      "lost": 0,
+      "unverified": 0
+    },
+    "thread": {
+      "edits": "aba0da615bbac641",
+      "lost": 0,
+      "unverified": 0
+    },
+    "trim": {
+      "edits": "ca2b7691da2a0783",
+      "lost": 0,
+      "unverified": 0
+    },
+    "turned-shaft": {
+      "edits": "cba97de379c89576",
+      "lost": 0,
+      "unverified": 0
+    },
+    "two-radius-fillet": {
+      "edits": "554bd34573178419",
+      "lost": 0,
+      "unverified": 0
+    },
+    "weld-bead": {
+      "edits": "ac80c906c7f82d80",
+      "lost": 0,
+      "unverified": 0
+    }
+  },
+  "solidcore": {
+    "bracket": {
+      "edits": "afb0725121d3c891",
+      "lost": 0,
+      "unverified": 103
+    },
+    "extrude-both": {
+      "edits": "af2de5d27090e8cb",
+      "lost": 0,
+      "unverified": 26
+    },
+    "extrude-up-to": {
+      "edits": "95085b51b6cdbd17",
+      "lost": 0,
+      "unverified": 33
+    },
+    "face-fillet": {
+      "edits": "6d79b20a081f5400",
+      "lost": 0,
+      "unverified": 30
+    },
+    "lost-reference": {
+      "edits": "c4acb1edb942b4a2",
+      "lost": 1,
+      "unverified": 48
+    },
+    "plate": {
+      "edits": "b22aaa064ab67465",
+      "lost": 0,
+      "unverified": 102
+    },
+    "ref-planes": {
+      "edits": "32e19329879a0080",
+      "lost": 0,
+      "unverified": 51
+    },
+    "scripted-nut-pocket": {
+      "edits": "147566e991b22b7d",
+      "lost": 0,
+      "unverified": 26
+    },
+    "sketch-reference": {
+      "edits": "99258c0bbd6dfeb2",
+      "lost": 0,
+      "unverified": 12
+    },
+    "split-body": {
+      "edits": "341919e213130fc7",
+      "lost": 0,
+      "unverified": 25
+    },
+    "trim": {
+      "edits": "ca2b7691da2a0783",
+      "lost": 0,
+      "unverified": 35
+    }
+  }
+}

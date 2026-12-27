@@ -1,0 +1,29 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Trimmed plate",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 7980.686,
+      "faces": 7
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/trimmed-plate/features/f_4wqmjfm5.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_4wqmjfm5\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [50, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, -5], \"to\": [40, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ],\n    \"constraints\": [\n      {\"id\": \"c_j1\", \"coincident\": [\"e_a2.end\", \"e_a3.start\"]},\n      {\"id\": \"c_j2\", \"coincident\": [\"e_a3.end\", \"e_a4.start\"]},\n      {\"id\": \"c_j3\", \"coincident\": [\"e_a4.end\", \"e_a1.start\"]},\n      {\"id\": \"c_o0\", \"horizontal\": [\"e_a1\"]},\n      {\"id\": \"c_o1\", \"vertical\": [\"e_a2\"]},\n      {\"id\": \"c_o2\", \"horizontal\": [\"e_a3\"]},\n      {\"id\": \"c_o3\", \"vertical\": [\"e_a4\"]},\n      {\"id\": \"c_p0\", \"coincident\": [\"e_a1.start\", \"origin\"]}\n    ],\n    \"dimensions\": [\n      {\"id\": \"c_w\", \"distance\": {\"of\": [\"e_a3\"]}, \"value\": \"width\"},\n      {\"id\": \"c_h\", \"distance\": {\"of\": [\"e_a4\"]}, \"value\": \"20 mm\"}\n    ]\n  }\n}\n",
+  "parts/trimmed-plate/features/f_6ff8vbrc.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_6ff8vbrc\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_dttpv54x/side/e_a2\", \"f_dttpv54x/side/e_a3\"]}}\n    ],\n    \"radius\": \"3 mm\"\n  }\n}\n",
+  "parts/trimmed-plate/features/f_dttpv54x.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_dttpv54x\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_4wqmjfm5\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/trimmed-plate/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_m2faffjb\",\n  \"name\": \"Trimmed plate\",\n  \"parameters\": [\n    {\"id\": \"p_q8e3kr58\", \"name\": \"width\", \"expr\": \"40 mm\"}\n  ],\n  \"features\": [\n    \"f_4wqmjfm5\",\n    \"f_dttpv54x\",\n    \"f_6ff8vbrc\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"trim\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_m2faffjb\", \"kind\": \"part\", \"path\": \"parts/trimmed-plate\"}\n  ]\n}\n"
+ }
+}

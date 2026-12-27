@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "f_ixh3epz2",
+  "type": "builtin/sketch",
+  "name": "Sketch1",
+  "definition": {
+    "plane": {
+      "datum": "XY"
+    },
+    "entities": [
+      {"id": "e_kspvw2x4", "circle": {"center": [0.0, 0.0], "radius": 5.203079241643562}}
+    ],
+    "constraints": [
+      {"id": "c_cxzasq88", "coincident": ["e_kspvw2x4.center", "origin"]}
+    ],
+    "dimensions": [
+      {"id": "c_n53umnym", "diameter": {"of": ["e_kspvw2x4"]}, "at": [7.21, 6.59], "value": "12"}
+    ]
+  }
+}

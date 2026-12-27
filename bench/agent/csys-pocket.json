@@ -1,0 +1,240 @@
+{
+ "id": "csys-pocket",
+ "title": "Pocket from a coordinate system on the top",
+ "prompt": "Model a 40 mm by 30 mm by 20 mm block with one corner at the origin. Put a coordinate system on the top face, sketch a 5 mm radius circle at its centre, and cut 2 mm deep into the block. Make these named parameters, with these names, so that I can edit them later: length = 40 mm, width = 30 mm, height = 20 mm, hole_r = 5 mm, cut_depth = 2 mm.",
+ "expect": {
+  "volume": 23842.92036732051,
+  "surfaces": {
+   "plane": 7,
+   "cylinder": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 40
+  },
+  {
+   "name": "width",
+   "value": 30
+  },
+  {
+   "name": "height",
+   "value": 20
+  },
+  {
+   "name": "hole_r",
+   "value": 5
+  },
+  {
+   "name": "cut_depth",
+   "value": 2
+  }
+ ],
+ "edit": {
+  "name": "height",
+  "expr": "30 mm",
+  "volume": 35842.92036732051
+ },
+ "replay": [
+  {
+   "say": "A block, a coordinate system on its top, then a pocket cut from that csys.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Csys pocket"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "hole_r",
+      "expr": "5 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "cut_depth",
+      "expr": "2 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Block sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [0, 0],
+          "to": [40, 0]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [40, 0],
+          "to": [40, 30]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [40, 30],
+          "to": [0, 30]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [0, 30],
+          "to": [0, 0]
+         }
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Block",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "height"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/csys",
+      "name": "Top csys",
+      "definition": {
+       "kind": "plane",
+       "plane": [
+        {
+         "face": "${x1.id}/cap-end"
+        }
+       ]
+      }
+     },
+     "as": "cs"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Pocket sketch",
+      "definition": {
+       "plane": {
+        "plane": "$cs.id"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [20, 15],
+          "radius": 5
+         }
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Pocket",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "depth": "cut_depth",
+       "direction": "reverse",
+       "operation": "cut"
+      }
+     },
+     "as": "x2"
+    }
+   ]
+  }
+ ]
+}

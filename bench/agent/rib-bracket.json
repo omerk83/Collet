@@ -1,0 +1,410 @@
+{
+ "id": "rib-bracket",
+ "title": "Bracket with a gusset rib",
+ "prompt": "Model an L-shaped bracket, drawn in the XZ plane with its outer corner at the origin: the base leg runs 60 mm along +X, the upright leg rises 50 mm along Z, and both legs are 10 mm thick. It is 30 mm wide, centred on the XZ plane. Stiffen the inside corner with a rib, 4 mm thick and centred on the XZ plane, whose sloped edge runs from x = 10 mm, z = 40 mm to x = 40 mm, z = 10 mm. Make these named parameters, with these names, so that I can edit them later: length = 60 mm, height = 50 mm, wall = 10 mm, width = 30 mm, rib_t = 4 mm.",
+ "expect": {
+  "volume": 31800.0,
+  "surfaces": {
+   "plane": 11
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 60
+  },
+  {
+   "name": "height",
+   "value": 50
+  },
+  {
+   "name": "wall",
+   "value": 10
+  },
+  {
+   "name": "width",
+   "value": 30
+  },
+  {
+   "name": "rib_t",
+   "value": 4
+  }
+ ],
+ "edit": {
+  "name": "rib_t",
+  "expr": "8 mm",
+  "volume": 33600.0
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Bracket with a gusset rib"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "60 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "50 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "wall",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "rib_t",
+      "expr": "4 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Bracket sketch",
+      "definition": {
+       "plane": {
+        "datum": "XZ"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           60,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           60,
+           0
+          ],
+          "to": [
+           60,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           60,
+           10
+          ],
+          "to": [
+           10,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           10,
+           10
+          ],
+          "to": [
+           10,
+           50
+          ]
+         }
+        },
+        {
+         "id": "e_a5",
+         "line": {
+          "from": [
+           10,
+           50
+          ],
+          "to": [
+           0,
+           50
+          ]
+         }
+        },
+        {
+         "id": "e_a6",
+         "line": {
+          "from": [
+           0,
+           50
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a5.start"
+         ]
+        },
+        {
+         "id": "c_aj4",
+         "coincident": [
+          "e_a5.end",
+          "e_a6.start"
+         ]
+        },
+        {
+         "id": "c_aj5",
+         "coincident": [
+          "e_a6.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ah5",
+         "horizontal": [
+          "e_a5"
+         ]
+        },
+        {
+         "id": "c_av6",
+         "vertical": [
+          "e_a6"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "wall"
+        },
+        {
+         "id": "c_ad5",
+         "distance": {
+          "of": [
+           "e_a5"
+          ]
+         },
+         "value": "wall"
+        },
+        {
+         "id": "c_ad6",
+         "distance": {
+          "of": [
+           "e_a6"
+          ]
+         },
+         "value": "height"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Bracket",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "end": "mid_plane",
+       "depth": "width"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Rib line",
+      "definition": {
+       "plane": {
+        "datum": "XZ"
+       },
+       "entities": [
+        {
+         "id": "e_r1",
+         "line": {
+          "from": [
+           10,
+           40
+          ],
+          "to": [
+           40,
+           10
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/rib",
+      "name": "Gusset",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "thickness": "rib_t"
+      }
+     },
+     "as": "r1"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

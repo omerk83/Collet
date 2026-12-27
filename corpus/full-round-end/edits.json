@@ -1,0 +1,117 @@
+[
+{
+"command": "part.create",
+"params": {
+"name": "Full round"
+},
+"as": "part"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_a1",
+"line": {
+"from": [
+0,
+0
+],
+"to": [
+40,
+0
+]
+}
+},
+{
+"id": "e_a2",
+"line": {
+"from": [
+40,
+0
+],
+"to": [
+40,
+10
+]
+}
+},
+{
+"id": "e_a3",
+"line": {
+"from": [
+40,
+10
+],
+"to": [
+0,
+10
+]
+}
+},
+{
+"id": "e_a4",
+"line": {
+"from": [
+0,
+10
+],
+"to": [
+0,
+0
+]
+}
+}
+]
+}
+},
+"as": "s1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/extrude",
+"definition": {
+"profile": {
+"sketch": "$s1.id"
+},
+"depth": "20 mm"
+}
+},
+"as": "x1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/full_round",
+"definition": {
+"centre": [
+{
+"face": "f_x1/side/e_a2"
+}
+],
+"sides": [
+{
+"face": "f_x1/cap-start"
+},
+{
+"face": "f_x1/cap-end"
+}
+]
+}
+},
+"as": "r1"
+},
+{
+"check": "the end of the block is a half-cylinder",
+"volume": 7570.796326794896
+}
+]

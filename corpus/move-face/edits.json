@@ -1,0 +1,179 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Move face"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_3",
+      "line": {
+       "from": [
+        40,
+        30
+       ],
+       "to": [
+        0,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_4",
+      "line": {
+       "from": [
+        0,
+        30
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_c",
+      "circle": {
+       "center": [
+        12,
+        15
+       ],
+       "radius": 4
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "10 mm"
+   }
+  },
+  "as": "x1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/move_face",
+   "definition": {
+    "faces": [
+     {
+      "face": "${x1.id}/side/e_c"
+     }
+    ],
+    "type": "translate",
+    "dx": "15 mm",
+    "dy": "3 mm"
+   }
+  },
+  "as": "m1"
+ },
+ {
+  "check": "a moved hole",
+  "volume": 11497.345175425633
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/move_face",
+   "definition": {
+    "faces": [
+     {
+      "face": "${x1.id}/cap-end"
+     }
+    ],
+    "distance": "3 mm"
+   }
+  },
+  "as": "m2"
+ },
+ {
+  "check": "a raised top",
+  "volume": 14946.548728053322
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/move_face",
+   "definition": {
+    "faces": [
+     {
+      "face": "${x1.id}/side/e_c"
+     }
+    ],
+    "distance": "1 mm"
+   }
+  },
+  "as": "m3"
+ },
+ {
+  "check": "a narrowed hole",
+  "volume": 15232.433659529994
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$x1.id",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "20 mm"
+   }
+  }
+ },
+ {
+  "check": "after a deeper block",
+  "volume": 26949.69032070691
+ }
+]

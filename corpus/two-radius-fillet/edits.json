@@ -1,0 +1,106 @@
+[
+  {
+    "command": "part.create",
+    "params": {
+      "name": "Two radius"
+    },
+    "as": "part"
+  },
+  {
+    "command": "feature.create",
+    "params": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "definition": {
+        "plane": {
+          "datum": "XY"
+        },
+        "entities": [
+          {
+            "id": "e_a1",
+            "line": {
+              "from": [0, 0],
+              "to": [40, 0]
+            }
+          },
+          {
+            "id": "e_a2",
+            "line": {
+              "from": [40, 0],
+              "to": [40, 20]
+            }
+          },
+          {
+            "id": "e_a3",
+            "line": {
+              "from": [40, 20],
+              "to": [0, 20]
+            }
+          },
+          {
+            "id": "e_a4",
+            "line": {
+              "from": [0, 20],
+              "to": [0, 0]
+            }
+          }
+        ]
+      }
+    },
+    "as": "s1"
+  },
+  {
+    "command": "feature.create",
+    "params": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "definition": {
+        "profile": {
+          "sketch": "$s1.id"
+        },
+        "depth": "10 mm"
+      }
+    },
+    "as": "e1"
+  },
+  {
+    "command": "feature.create",
+    "params": {
+      "part": "$part.id",
+      "type": "builtin/fillet",
+      "definition": {
+        "edges": [
+          {
+            "edge": {
+              "between": ["${e1.id}/side/e_a1", "${e1.id}/side/e_a2"]
+            }
+          },
+          {
+            "edge": {
+              "between": ["${e1.id}/side/e_a2", "${e1.id}/side/e_a3"]
+            }
+          }
+        ],
+        "radius": "2 mm",
+        "edges2": [
+          {
+            "edge": {
+              "between": ["${e1.id}/side/e_a3", "${e1.id}/side/e_a4"]
+            }
+          },
+          {
+            "edge": {
+              "between": ["${e1.id}/side/e_a4", "${e1.id}/side/e_a1"]
+            }
+          }
+        ],
+        "radius2": "1 mm"
+      }
+    },
+    "as": "f1"
+  },
+  {
+    "check": "two radii on the vertical edges",
+    "volume": 7978.539816339745
+  }
+]

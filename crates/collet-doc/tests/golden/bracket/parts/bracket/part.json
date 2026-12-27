@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "d_b7r1x9mc",
+  "name": "Bracket",
+  "parameters": [
+    {"id": "p_w41nd8tz", "name": "width", "expr": "40 mm"},
+    {"id": "p_c0r9e2rr", "name": "corner_r", "expr": "width / 20"}
+  ],
+  "features": [
+    "f_7kq2m9xa",
+    "f_p03hz1vd",
+    "f_m4c8y2ne"
+  ]
+}

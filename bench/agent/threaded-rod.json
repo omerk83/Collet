@@ -1,0 +1,168 @@
+{
+ "id": "threaded-rod",
+ "title": "Threaded M10 rod",
+ "prompt": "Model a 10 mm diameter rod standing on the XY plane on the Z axis, 20 mm long, with a modelled right-hand ISO metric coarse M10 thread along its whole length. Make these named parameters, with these names, so that I can edit them later: rod_d = 10 mm, rod_l = 20 mm.",
+ "expect": {
+  "volume": 1302.830611500115,
+  "surfaces": {
+   "plane": 2,
+   "cylinder": 15,
+   "other": 3
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "rod_d",
+   "value": 10
+  },
+  {
+   "name": "rod_l",
+   "value": 20
+  }
+ ],
+ "edit": {
+  "name": "rod_l",
+  "expr": "30 mm",
+  "volume": 1954.2459172501729
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Threaded M10 rod"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "rod_d",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "rod_l",
+      "expr": "20 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Rod sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 4
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "rod_d"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Rod",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "rod_l"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/thread",
+      "name": "M10",
+      "definition": {
+       "face": [
+        {
+         "face": "${x1.id}/side/e_c1"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

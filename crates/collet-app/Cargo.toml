@@ -1,0 +1,28 @@
+[package]
+name = "collet-app"
+build = "build.rs"
+description = "The Collet desktop application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "collet"
+path = "src/main.rs"
+
+[features]
+# Builds the solidcore kernel in: `--kernel solidcore`.
+solidcore = ["collet-app-core/solidcore"]
+
+[dependencies]
+collet-app-core.workspace = true
+collet-ui.workspace = true
+
+# Puts the Collet icon and version info into collet.exe (Windows only).
+[target.'cfg(windows)'.build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
+
+[lints]
+workspace = true

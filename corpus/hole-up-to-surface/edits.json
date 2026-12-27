@@ -1,0 +1,200 @@
+[
+{
+"command": "part.create",
+"params": {
+"name": "Holes to a plane"
+},
+"as": "part"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_a1",
+"line": {
+"from": [
+0,
+0
+],
+"to": [
+60,
+0
+]
+}
+},
+{
+"id": "e_a2",
+"line": {
+"from": [
+60,
+0
+],
+"to": [
+60,
+40
+]
+}
+},
+{
+"id": "e_a3",
+"line": {
+"from": [
+60,
+40
+],
+"to": [
+0,
+40
+]
+}
+},
+{
+"id": "e_a4",
+"line": {
+"from": [
+0,
+40
+],
+"to": [
+0,
+0
+]
+}
+}
+]
+}
+},
+"as": "s1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/extrude",
+"definition": {
+"profile": {
+"sketch": "$s1.id"
+},
+"depth": "20 mm"
+}
+},
+"as": "x1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/plane",
+"definition": {
+"kind": "offset",
+"plane": [
+{
+"datum": "XY"
+}
+],
+"distance": "20 mm"
+}
+},
+"as": "p1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/plane",
+"definition": {
+"kind": "offset",
+"plane": [
+{
+"datum": "XY"
+}
+],
+"distance": "8 mm"
+}
+},
+"as": "p2"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"plane": "$p1.id"
+},
+"entities": [
+{
+"id": "e_h1",
+"point": {
+"at": [
+15,
+20
+]
+}
+},
+{
+"id": "e_h2",
+"point": {
+"at": [
+45,
+20
+]
+}
+},
+{
+"id": "e_h3",
+"point": {
+"at": [
+30,
+35
+]
+}
+}
+]
+}
+},
+"as": "s2"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/hole",
+"definition": {
+"points": {
+"sketch": "$s2.id"
+},
+"kind": "simple",
+"size": "M6",
+"end": "up_to_surface",
+"to": [
+{
+"plane": "$p2.id"
+}
+],
+"overrides": {
+"e_h2": {
+"end": "offset_from_surface",
+"offset": "2 mm"
+},
+"e_h3": {
+"skip": "yes"
+}
+}
+}
+},
+"as": "h1"
+},
+{
+"check": "one hole to the plane, one stopping 2 mm short, one skipped",
+"volume": 47247.33723205296
+}
+]

@@ -1,0 +1,9 @@
+[
+  {"command": "part.create", "params": {"name": "Curves"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_1", "line": {"from": [0, 0], "to": [40, 0]}}, {"id": "e_2", "line": {"from": [40, 0], "to": [40, 20]}}, {"id": "e_s", "spline": {"points": [[40, 20], [30, 25], [10, 25], [0, 20]]}}, {"id": "e_4", "line": {"from": [0, 20], "to": [0, 0]}}, {"id": "e_e", "ellipse": {"center": [20, 10], "major": [28, 10], "minor": [20, 14]}}]}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s1.id"}, "depth": "10 mm"}}, "as": "x1"},
+  {"check": "spline top and elliptical hole", "volume": 8755.778569834858},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/fillet", "definition": {"edges": [{"edge": {"between": ["f_x1/side/e_1", "f_x1/side/e_2"]}}], "radius": "2 mm"}}, "as": "fi1"},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$s1.id", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_1", "line": {"from": [0, 0], "to": [40, 0]}}, {"id": "e_2", "line": {"from": [40, 0], "to": [40, 20]}}, {"id": "e_s", "spline": {"points": [[40, 20], [30, 25], [10, 25], [0, 20]]}}, {"id": "e_4", "line": {"from": [0, 20], "to": [0, 0]}}, {"id": "e_e", "ellipse": {"center": [20, 10], "major": [30, 10], "minor": [20, 15]}}]}}},
+  {"check": "wider elliptical hole, rounded corner", "volume": 8181.707818724592}
+]

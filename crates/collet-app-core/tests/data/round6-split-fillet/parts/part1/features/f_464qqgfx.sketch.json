@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "f_464qqgfx",
+  "type": "builtin/sketch",
+  "name": "Sketch1",
+  "definition": {
+    "plane": {
+      "datum": "XY"
+    },
+    "entities": [
+      {"id": "e_ecjejkap", "line": {"from": [5.03332121409779, -5.574279869731199], "to": [-9.354972336073217, -5.574279869731199]}},
+      {"id": "e_8cdk67ke", "line": {"from": [-9.354972336073217, -5.574279869731199], "to": [-9.354972336073217, 11.14725390961891]}},
+      {"id": "e_6s6snivu", "line": {"from": [-9.354972336073217, 11.14725390961891], "to": [5.03332121409779, 11.14725390961891]}},
+      {"id": "e_p5fsxzb3", "line": {"from": [5.03332121409779, 11.14725390961891], "to": [5.03332121409779, -5.574279869731199]}},
+      {"id": "e_nhs8res4", "line": {"from": [-2.1608255609877136, 11.14725390961891], "to": [0.0, 0.0]}, "construction": true},
+      {"id": "e_pj4ymmf9", "line": {"from": [0.0, 0.0], "to": [5.03332121409779, 2.786487019943855]}, "construction": true}
+    ],
+    "constraints": [
+      {"id": "c_gpzui3v9", "coincident": ["e_ecjejkap.end", "e_8cdk67ke.start"]},
+      {"id": "c_7yzprwe5", "coincident": ["e_8cdk67ke.end", "e_6s6snivu.start"]},
+      {"id": "c_axsyamxg", "coincident": ["e_6s6snivu.end", "e_p5fsxzb3.start"]},
+      {"id": "c_umxnfknx", "coincident": ["e_p5fsxzb3.end", "e_ecjejkap.start"]},
+      {"id": "c_tbf3a4mq", "horizontal": ["e_ecjejkap"]},
+      {"id": "c_x5qdisf6", "vertical": ["e_8cdk67ke"]},
+      {"id": "c_nacgbckw", "horizontal": ["e_6s6snivu"]},
+      {"id": "c_kri43rrn", "vertical": ["e_p5fsxzb3"]},
+      {"id": "c_9danb6bd", "midpoint": ["e_nhs8res4.start", "e_6s6snivu"]},
+      {"id": "c_u6ktcwj5", "coincident": ["e_nhs8res4.end", "origin"]},
+      {"id": "c_4fqmzpgs", "coincident": ["e_nhs8res4.end", "e_pj4ymmf9.start"]},
+      {"id": "c_kp9t48rb", "midpoint": ["e_pj4ymmf9.end", "e_p5fsxzb3"]},
+      {"id": "c_f54tmg48", "horizontal": ["e_pj4ymmf9"]},
+      {"id": "c_h9y7sfjx", "vertical": ["e_nhs8res4"]}
+    ]
+  }
+}

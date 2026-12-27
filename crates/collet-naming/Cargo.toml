@@ -1,0 +1,20 @@
+[package]
+name = "collet-naming"
+description = "Persistent names for faces, edges and vertices: name tables, composition from kernel history, resolution"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+collet-core.workspace = true
+collet-doc.workspace = true
+collet-kernel-api.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

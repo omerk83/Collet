@@ -1,0 +1,361 @@
+{
+ "id": "combine-common",
+ "title": "Rounded square spacer",
+ "prompt": "Model a spacer standing on the XY plane and centred on the Z axis: what a 30 mm square block (sides along X and Y) and a 36 mm diameter cylinder on the Z axis have in common, both 12 mm high. Build the block and the cylinder as two separate bodies and combine them. Make these named parameters, with these names, so that I can edit them later: side = 30 mm, round_d = 36 mm, height = 12 mm.",
+ "expect": {
+  "volume": 10269.84021247917,
+  "surfaces": {
+   "plane": 6,
+   "cylinder": 4
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "side",
+   "value": 30
+  },
+  {
+   "name": "round_d",
+   "value": 36
+  },
+  {
+   "name": "height",
+   "value": 12
+  }
+ ],
+ "edit": {
+  "name": "height",
+  "expr": "20 mm",
+  "volume": 17116.40035413195
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Rounded square spacer"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "side",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "round_d",
+      "expr": "36 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "12 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Square sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           -15,
+           -15
+          ],
+          "to": [
+           15,
+           -15
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           15,
+           -15
+          ],
+          "to": [
+           15,
+           15
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           15,
+           15
+          ],
+          "to": [
+           -15,
+           15
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           -15,
+           15
+          ],
+          "to": [
+           -15,
+           -15
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "side"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "side"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Block",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "height",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Circle sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 18
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "round_d"
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Cylinder",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "depth": "height",
+       "operation": "new"
+      }
+     },
+     "as": "x2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/combine",
+      "name": "Common",
+      "definition": {
+       "operation": "common",
+       "bodies": [
+        {
+         "face": "${x1.id}/cap-end",
+         "body": {
+          "feature": "$x1.id",
+          "slot": 0
+         }
+        },
+        {
+         "face": "${x2.id}/cap-end",
+         "body": {
+          "feature": "$x2.id",
+          "slot": 0
+         }
+        }
+       ]
+      }
+     },
+     "as": "c1"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

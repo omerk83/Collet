@@ -1,0 +1,369 @@
+{
+ "id": "two-hole-plate",
+ "title": "Mounting plate with two holes",
+ "prompt": "Model a mounting plate 70 mm by 30 mm and 5 mm thick, one corner at the origin, with two 6 mm diameter through holes on the centre line (y = 15 mm), each 10 mm from its end. Make these named parameters, with these names, so that I can edit them later: length = 70 mm, width = 30 mm, thickness = 5 mm, hole_d = 6 mm, hole_edge = 10 mm.",
+ "expect": {
+  "volume": 10217.256661176918,
+  "surfaces": {
+   "plane": 6,
+   "cylinder": 2
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 70
+  },
+  {
+   "name": "width",
+   "value": 30
+  },
+  {
+   "name": "thickness",
+   "value": 5
+  },
+  {
+   "name": "hole_d",
+   "value": 6
+  },
+  {
+   "name": "hole_edge",
+   "value": 10
+  }
+ ],
+ "edit": {
+  "name": "hole_d",
+  "expr": "10 mm",
+  "volume": 9714.601836602551
+ },
+ "replay": [
+  {
+   "say": "Both holes go in the plate's sketch, placed from the origin by formulas.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Mounting plate"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "70 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "5 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "hole_d",
+      "expr": "6 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "hole_edge",
+      "expr": "10 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Plate sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           10,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           10,
+           0
+          ],
+          "to": [
+           10,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           10,
+           10
+          ],
+          "to": [
+           0,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           10
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_h1",
+         "circle": {
+          "center": [
+           5,
+           5
+          ],
+          "radius": 5
+         }
+        },
+        {
+         "id": "e_k1",
+         "circle": {
+          "center": [
+           5,
+           5
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        },
+        {
+         "id": "c_hd",
+         "diameter": {
+          "of": [
+           "e_h1"
+          ]
+         },
+         "value": "hole_d"
+        },
+        {
+         "id": "c_hx",
+         "distance": {
+          "of": [
+           "origin",
+           "e_h1.center"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "hole_edge"
+        },
+        {
+         "id": "c_hy",
+         "distance": {
+          "of": [
+           "origin",
+           "e_h1.center"
+          ],
+          "direction": "vertical"
+         },
+         "value": "width / 2"
+        },
+        {
+         "id": "c_kd",
+         "diameter": {
+          "of": [
+           "e_k1"
+          ]
+         },
+         "value": "hole_d"
+        },
+        {
+         "id": "c_kx",
+         "distance": {
+          "of": [
+           "origin",
+           "e_k1.center"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "length - hole_edge"
+        },
+        {
+         "id": "c_ky",
+         "distance": {
+          "of": [
+           "origin",
+           "e_k1.center"
+          ],
+          "direction": "vertical"
+         },
+         "value": "width / 2"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Plate",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "depth": "thickness",
+       "operation": "new"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

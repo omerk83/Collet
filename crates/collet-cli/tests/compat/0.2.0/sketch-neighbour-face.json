@@ -1,0 +1,29 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Boss",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 799.142,
+      "faces": 7
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/boss/features/f_are2vc7h.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_are2vc7h\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_u375ixfp\"\n    },\n    \"depth\": \"4 mm\"\n  }\n}\n",
+  "parts/boss/features/f_mn4aizw7.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_mn4aizw7\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_are2vc7h/side/e_a1\", \"f_are2vc7h/side/e_a2\"]}}\n    ],\n    \"radius\": \"1 mm\"\n  }\n}\n",
+  "parts/boss/features/f_u375ixfp.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_u375ixfp\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"external\": {\n        \"assembly\": \"d_q4a7m2xk\",\n        \"own\": [\n          \"cmp_b0ss7a2k\"\n        ],\n        \"component\": [\n          \"cmp_base4m2q\"\n        ],\n        \"element\": {\n          \"face\": \"f_k2m9xq4a/cap-end\"\n        },\n        \"shape\": {\n          \"plane\": {\n            \"origin\": [0.0, 0.0, 6.0],\n            \"normal\": [0.0, 0.0, 1.0]\n          }\n        },\n        \"locked\": false\n      }\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [20, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [20, 0], \"to\": [20, 10]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [20, 10], \"to\": [0, 10]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 10], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/boss/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_8hwtmh28\",\n  \"name\": \"Boss\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_u375ixfp\",\n    \"f_are2vc7h\",\n    \"f_mn4aizw7\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"sketch-neighbour-face\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_8hwtmh28\", \"kind\": \"part\", \"path\": \"parts/boss\"}\n  ]\n}\n"
+ }
+}

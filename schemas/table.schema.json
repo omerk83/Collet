@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "sheet": {
+      "type": "string",
+      "description": "The sheet it is on."
+    },
+    "kind": {
+      "type": "string",
+      "description": "One of [`TABLE_KINDS`]. A kind from a newer version is kept."
+    },
+    "view": {
+      "type": "string",
+      "description": "The view it lists: of an assembly for a parts list, of the holes for a hole table, a\nflat pattern view for a bend table, of a part with structural members for a cut list."
+    },
+    "position": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "format": "double"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Where its top left corner is, millimetres on the sheet."
+    },
+    "list": {
+      "type": "string",
+      "description": "A parts list's [`LIST_TYPES`]; empty is `top_level`."
+    },
+    "origin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ViewAnchor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What a hole table measures from: a corner or a centre of its view. `None` is the\nlower left corner of the view's outline."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "sheet",
+    "kind",
+    "view",
+    "position"
+  ],
+  "additionalProperties": true,
+  "description": "`<drawing>/tables/<id>.json`.",
+  "title": "TableFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ViewAnchor": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The chain of component ids down to the part; empty when the view shows a part."
+        },
+        "body": {
+          "$ref": "#/$defs/AnchorBody",
+          "description": "The body."
+        },
+        "anchor": {
+          "type": "string",
+          "description": "The text form of a `collet_drawing::Anchor`, such as `edge (…)`."
+        }
+      },
+      "required": [
+        "body",
+        "anchor"
+      ],
+      "additionalProperties": true,
+      "description": "A name of something of a model that a view or dimension holds on to (ADR-0058)."
+    },
+    "AnchorBody": {
+      "type": "object",
+      "properties": {
+        "feature": {
+          "type": "string",
+          "description": "The feature."
+        },
+        "slot": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "Which of its bodies."
+        }
+      },
+      "required": [
+        "feature",
+        "slot"
+      ],
+      "additionalProperties": true,
+      "description": "A body, by the feature that added it and which of its bodies it is."
+    }
+  }
+}

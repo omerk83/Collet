@@ -1,0 +1,29 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Face fillet",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 19900.059,
+      "faces": 10
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/face-fillet/features/f_5cwykpsx.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_5cwykpsx\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"query\": {\"edges_of\": {\"face\": \"f_tjen8gpt/cap-end\"}}}\n    ],\n    \"radius\": \"2 mm\"\n  }\n}\n",
+  "parts/face-fillet/features/f_tjen8gpt.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_tjen8gpt\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_y4uz5s2a\"\n    },\n    \"depth\": \"height\"\n  }\n}\n",
+  "parts/face-fillet/features/f_y4uz5s2a.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_y4uz5s2a\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/face-fillet/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_vrv9xs4k\",\n  \"name\": \"Face fillet\",\n  \"parameters\": [\n    {\"id\": \"p_9fuk6za4\", \"name\": \"height\", \"expr\": \"25 mm\"}\n  ],\n  \"features\": [\n    \"f_y4uz5s2a\",\n    \"f_tjen8gpt\",\n    \"f_5cwykpsx\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"face-fillet\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_vrv9xs4k\", \"kind\": \"part\", \"path\": \"parts/face-fillet\"}\n  ]\n}\n"
+ }
+}

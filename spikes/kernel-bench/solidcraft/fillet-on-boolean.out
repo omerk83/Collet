@@ -1,0 +1,25 @@
+{
+  "timings": [
+    {
+      "command": "solid.box",
+      "index": 0,
+      "ms": 6.538
+    },
+    {
+      "command": "solid.cylinder",
+      "index": 1,
+      "ms": 30.381
+    },
+    {
+      "command": "solid.fillet",
+      "index": 2,
+      "ms": 105.279
+    },
+    {
+      "command": "solid.fillet",
+      "index": 3,
+      "ms": 128.155
+    }
+  ],
+  "total_ms": 270.409
+}

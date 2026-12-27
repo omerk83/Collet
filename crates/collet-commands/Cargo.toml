@@ -1,0 +1,24 @@
+[package]
+name = "collet-commands"
+description = "The single way to change a document: command registry, transactions, undo and the journal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+collet-core.workspace = true
+collet-doc.workspace = true
+collet-sketch.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

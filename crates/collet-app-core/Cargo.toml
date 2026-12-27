@@ -1,0 +1,47 @@
+[package]
+name = "collet-app-core"
+description = "The application without a window: sessions over a project folder"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Builds the solidcore kernel in (minutes of compiling; see docs/building.md).
+solidcore = ["collet-kernel-solidcore/solidcore"]
+
+[dependencies]
+collet-core.workspace = true
+collet-doc.workspace = true
+collet-mate.workspace = true
+collet-packages.workspace = true
+collet-commands.workspace = true
+collet-vcs.workspace = true
+collet-kernel-api.workspace = true
+collet-kernel-occt.workspace = true
+collet-kernel-solidcore.workspace = true
+collet-rebuild.workspace = true
+collet-features.workspace = true
+collet-io.workspace = true
+collet-drawing.workspace = true
+collet-export.workspace = true
+collet-naming.workspace = true
+collet-slicer.workspace = true
+collet-sketch.workspace = true
+collet-script.workspace = true
+serde = { workspace = true }
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+zip.workspace = true
+calamine.workspace = true
+rust_xlsxwriter.workspace = true
+
+[dev-dependencies]
+dxf.workspace = true
+# Reads the 3MF files back with an independent reader (tests only).
+threemf = "0.8.1"
+
+[lints]
+workspace = true

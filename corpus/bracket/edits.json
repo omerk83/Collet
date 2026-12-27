@@ -1,0 +1,496 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Bracket"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "leg",
+   "expr": "30 mm"
+  }
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "t",
+   "expr": "6 mm"
+  }
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "40 mm"
+  }
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "depth",
+   "expr": "20 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_l1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        28,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_l2",
+      "line": {
+       "from": [
+        28,
+        0
+       ],
+       "to": [
+        28,
+        5
+       ]
+      }
+     },
+     {
+      "id": "e_l3",
+      "line": {
+       "from": [
+        28,
+        5
+       ],
+       "to": [
+        5,
+        5
+       ]
+      }
+     },
+     {
+      "id": "e_l4",
+      "line": {
+       "from": [
+        5,
+        5
+       ],
+       "to": [
+        5,
+        38
+       ]
+      }
+     },
+     {
+      "id": "e_l5",
+      "line": {
+       "from": [
+        5,
+        38
+       ],
+       "to": [
+        0,
+        38
+       ]
+      }
+     },
+     {
+      "id": "e_l6",
+      "line": {
+       "from": [
+        0,
+        38
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ],
+    "constraints": [
+     {
+      "id": "c_j0",
+      "coincident": [
+       "e_l1.end",
+       "e_l2.start"
+      ]
+     },
+     {
+      "id": "c_j1",
+      "coincident": [
+       "e_l2.end",
+       "e_l3.start"
+      ]
+     },
+     {
+      "id": "c_j2",
+      "coincident": [
+       "e_l3.end",
+       "e_l4.start"
+      ]
+     },
+     {
+      "id": "c_j3",
+      "coincident": [
+       "e_l4.end",
+       "e_l5.start"
+      ]
+     },
+     {
+      "id": "c_j4",
+      "coincident": [
+       "e_l5.end",
+       "e_l6.start"
+      ]
+     },
+     {
+      "id": "c_j5",
+      "coincident": [
+       "e_l6.end",
+       "e_l1.start"
+      ]
+     },
+     {
+      "id": "c_o0",
+      "horizontal": [
+       "e_l1"
+      ]
+     },
+     {
+      "id": "c_o1",
+      "vertical": [
+       "e_l2"
+      ]
+     },
+     {
+      "id": "c_o2",
+      "horizontal": [
+       "e_l3"
+      ]
+     },
+     {
+      "id": "c_o3",
+      "vertical": [
+       "e_l4"
+      ]
+     },
+     {
+      "id": "c_o4",
+      "horizontal": [
+       "e_l5"
+      ]
+     },
+     {
+      "id": "c_o5",
+      "vertical": [
+       "e_l6"
+      ]
+     },
+     {
+      "id": "c_p0",
+      "vertical": [
+       "origin",
+       "e_l1.start"
+      ]
+     },
+     {
+      "id": "c_p1",
+      "horizontal": [
+       "origin",
+       "e_l1.start"
+      ]
+     }
+    ],
+    "dimensions": [
+     {
+      "id": "c_leg",
+      "distance": {
+       "of": [
+        "e_l1"
+       ]
+      },
+      "value": "leg"
+     },
+     {
+      "id": "c_t1",
+      "distance": {
+       "of": [
+        "e_l2"
+       ]
+      },
+      "value": "t"
+     },
+     {
+      "id": "c_t2",
+      "distance": {
+       "of": [
+        "e_l5"
+       ]
+      },
+      "value": "t"
+     },
+     {
+      "id": "c_h",
+      "distance": {
+       "of": [
+        "e_l6"
+       ]
+      },
+      "value": "height"
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "depth"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/chamfer",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "f_e1/side/e_l1",
+        "f_e1/side/e_l2"
+       ]
+      }
+     },
+     {
+      "edge": {
+       "between": [
+        "f_e1/side/e_l5",
+        "f_e1/side/e_l6"
+       ]
+      }
+     }
+    ],
+    "distance": "2 mm"
+   }
+  },
+  "as": "ch1"
+ },
+ {
+  "check": "L with two chamfers",
+  "volume": 7600.0
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/fillet",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "f_e1/side/e_l3",
+        "f_e1/side/e_l4"
+       ]
+      }
+     }
+    ],
+    "radius": "3 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "check": "inner corner rounded",
+  "volume": 7638.628330588459
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "face": "f_e1/cap-end"
+    },
+    "entities": [
+     {
+      "id": "e_c1",
+      "circle": {
+       "center": [
+        20,
+        3
+       ],
+       "radius": 1.5
+      }
+     }
+    ],
+    "dimensions": [
+     {
+      "id": "c_x",
+      "distance": {
+       "of": [
+        "origin",
+        "e_c1.center"
+       ],
+       "direction": "horizontal"
+      },
+      "value": "leg - 8 mm"
+     },
+     {
+      "id": "c_y",
+      "distance": {
+       "of": [
+        "origin",
+        "e_c1.center"
+       ],
+       "direction": "vertical"
+      },
+      "value": "t / 2"
+     },
+     {
+      "id": "c_d",
+      "diameter": {
+       "of": [
+        "e_c1"
+       ]
+      },
+      "value": "4 mm"
+     }
+    ]
+   },
+   "before": "$ch1.id"
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s2.id"
+    },
+    "depth": "depth + 2 mm",
+    "direction": "reverse",
+    "operation": "cut"
+   },
+   "before": "$ch1.id"
+  },
+  "as": "c1"
+ },
+ {
+  "check": "hole inserted before the chamfers",
+  "volume": 7387.3009183012755
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "leg",
+   "expr": "50 mm"
+  }
+ },
+ {
+  "check": "leg 50",
+  "volume": 9787.300918301276
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "t",
+   "expr": "8 mm"
+  }
+ },
+ {
+  "check": "thickness 8",
+  "volume": 12827.300918301276
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "25 mm"
+  }
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "depth",
+   "expr": "35 mm"
+  }
+ },
+ {
+  "check": "height 25, depth 35",
+  "volume": 18247.776607027234
+ },
+ {
+  "command": "feature.reorder",
+  "params": {
+   "part": "$part.id",
+   "id": "$f1.id",
+   "before": "$s2.id"
+  }
+ },
+ {
+  "check": "fillet moved before the hole",
+  "volume": 18247.776607027234
+ },
+ {
+  "command": "feature.suppress",
+  "params": {
+   "part": "$part.id",
+   "id": "$ch1.id",
+   "suppressed": true
+  }
+ },
+ {
+  "check": "chamfers suppressed",
+  "volume": 18387.776607027234
+ },
+ {
+  "undo": true
+ },
+ {
+  "undo": true
+ },
+ {
+  "check": "two steps undone",
+  "volume": 18247.776607027234
+ }
+]

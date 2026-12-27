@@ -1,0 +1,24 @@
+[package]
+name = "collet-kernel-solidcore"
+description = "The solidcore adapter: the experimental second kernel (ADR-0002)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Off by default: solidcore is some 900 000 lines of Rust and takes minutes to compile.
+# `cargo build --features collet-kernel-solidcore/solidcore` (or `collet-cli/solidcore`).
+solidcore = ["dep:solidcore-ops", "dep:solidcore-record", "dep:solidcore-tess"]
+
+[dependencies]
+collet-kernel-api.workspace = true
+serde_json.workspace = true
+# solidcore is not on crates.io; it is pinned to a commit (ADR-0002).
+solidcore-ops = { git = "https://github.com/bherbruck/solidcore", rev = "510e41d44256c634d2fcb1abb7f84c78b81b48c3", optional = true }
+solidcore-record = { git = "https://github.com/bherbruck/solidcore", rev = "510e41d44256c634d2fcb1abb7f84c78b81b48c3", optional = true }
+solidcore-tess = { git = "https://github.com/bherbruck/solidcore", rev = "510e41d44256c634d2fcb1abb7f84c78b81b48c3", optional = true }
+
+[lints]
+workspace = true

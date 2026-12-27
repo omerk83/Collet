@@ -1,0 +1,15 @@
+== a round bar round a sharp corner is mitred
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_s2 builtin/sketch built
+  feature f_w1 builtin/sweep built
+  body f_w1#0 valid, volume 3926.991, cylinder 2, plane 2
+    edge (f_w1/side/e_c1~[f_w1/cap-end]|f_w1/cap-end)
+    edge (f_w1/side/e_c1~[f_w1/cap-start]|f_w1/cap-start)
+    edge (f_w1/side/e_c1~[f_w1/cap-start]|f_w1/side/e_c1~[f_w1/cap-end]) x4
+    face f_w1/cap-end
+    face f_w1/cap-start
+    face f_w1/side/e_c1~[f_w1/cap-end]
+    face f_w1/side/e_c1~[f_w1/cap-start]
+    former f_w1/side/e_c1 -> f_w1/side/e_c1~[f_w1/cap-end] + f_w1/side/e_c1~[f_w1/cap-start]
+    vertex <f_w1/side/e_c1~[f_w1/cap-start]|f_w1/side/e_c1~[f_w1/cap-end]> x4

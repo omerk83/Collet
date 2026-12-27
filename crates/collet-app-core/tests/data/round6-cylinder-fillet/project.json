@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "161126 test part pasrt r456 no2",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": [],
+  "documents": [
+    {"id": "d_yseabx5x", "kind": "part", "path": "parts/part1"}
+  ]
+}

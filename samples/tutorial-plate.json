@@ -1,0 +1,357 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Plate"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "width",
+   "expr": "80 mm"
+  }
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "depth",
+   "expr": "50 mm"
+  }
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "thickness",
+   "expr": "12 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_l1",
+      "line": {
+       "from": [
+        -40.0,
+        -25.0
+       ],
+       "to": [
+        40.0,
+        -25.0
+       ]
+      }
+     },
+     {
+      "id": "e_l2",
+      "line": {
+       "from": [
+        40.0,
+        -25.0
+       ],
+       "to": [
+        40.0,
+        25.0
+       ]
+      }
+     },
+     {
+      "id": "e_l3",
+      "line": {
+       "from": [
+        40.0,
+        25.0
+       ],
+       "to": [
+        -40.0,
+        25.0
+       ]
+      }
+     },
+     {
+      "id": "e_l4",
+      "line": {
+       "from": [
+        -40.0,
+        25.0
+       ],
+       "to": [
+        -40.0,
+        -25.0
+       ]
+      }
+     }
+    ],
+    "constraints": [
+     {
+      "id": "c_1",
+      "coincident": [
+       "e_l1.end",
+       "e_l2.start"
+      ]
+     },
+     {
+      "id": "c_2",
+      "coincident": [
+       "e_l2.end",
+       "e_l3.start"
+      ]
+     },
+     {
+      "id": "c_3",
+      "coincident": [
+       "e_l3.end",
+       "e_l4.start"
+      ]
+     },
+     {
+      "id": "c_4",
+      "coincident": [
+       "e_l4.end",
+       "e_l1.start"
+      ]
+     },
+     {
+      "id": "c_h1",
+      "horizontal": [
+       "e_l1"
+      ]
+     },
+     {
+      "id": "c_h3",
+      "horizontal": [
+       "e_l3"
+      ]
+     },
+     {
+      "id": "c_v2",
+      "vertical": [
+       "e_l2"
+      ]
+     },
+     {
+      "id": "c_v4",
+      "vertical": [
+       "e_l4"
+      ]
+     },
+     {
+      "id": "c_fx",
+      "fix": [
+       "e_l1.start"
+      ],
+      "at": [
+       -40.0,
+       -25.0
+      ]
+     }
+    ],
+    "dimensions": [
+     {
+      "id": "c_w",
+      "distance": {
+       "of": [
+        "e_l1"
+       ]
+      },
+      "value": "width"
+     },
+     {
+      "id": "c_d",
+      "distance": {
+       "of": [
+        "e_l2"
+       ]
+      },
+      "value": "depth"
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "thickness"
+   },
+   "name": "Plate"
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/fillet",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/side/e_l1",
+        "${e1.id}/side/e_l2"
+       ]
+      }
+     },
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/side/e_l2",
+        "${e1.id}/side/e_l3"
+       ]
+      }
+     },
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/side/e_l3",
+        "${e1.id}/side/e_l4"
+       ]
+      }
+     },
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/side/e_l4",
+        "${e1.id}/side/e_l1"
+       ]
+      }
+     }
+    ],
+    "radius": "6 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "face": "${e1.id}/cap-end"
+    },
+    "entities": [
+     {
+      "id": "e_h1",
+      "point": {
+       "at": [
+        -30,
+        -15
+       ]
+      }
+     },
+     {
+      "id": "e_h2",
+      "point": {
+       "at": [
+        30,
+        -15
+       ]
+      }
+     },
+     {
+      "id": "e_h3",
+      "point": {
+       "at": [
+        30,
+        15
+       ]
+      }
+     },
+     {
+      "id": "e_h4",
+      "point": {
+       "at": [
+        -30,
+        15
+       ]
+      }
+     }
+    ],
+    "constraints": [],
+    "dimensions": []
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/hole",
+   "definition": {
+    "points": {
+     "sketch": "$s2.id"
+    },
+    "kind": "counterbore",
+    "size": "M5"
+   },
+   "name": "Mounting holes"
+  },
+  "as": "h1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "face": "${e1.id}/cap-end"
+    },
+    "entities": [
+     {
+      "id": "e_c",
+      "circle": {
+       "center": [
+        0,
+        0
+       ],
+       "radius": 10
+      }
+     }
+    ],
+    "constraints": [],
+    "dimensions": []
+   }
+  },
+  "as": "s3"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s3.id"
+    },
+    "end": "through_all",
+    "operation": "cut",
+    "direction": "reverse"
+   },
+   "name": "Bore"
+  },
+  "as": "e2"
+ }
+]

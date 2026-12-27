@@ -1,0 +1,50 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Pin",
+    "clean": true,
+    "status": [
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 1570.796,
+      "faces": 3
+     }
+    ]
+   },
+   {
+    "name": "Plate",
+    "clean": true,
+    "status": [
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 15214.602,
+      "faces": 7
+     }
+    ]
+   }
+  ],
+  "assembly_mass": 131.765
+ },
+ "files": {
+  "assemblies/pinned-plate/assembly.json": "{\n  \"format\": 1,\n  \"id\": \"d_7tvd4b4k\",\n  \"name\": \"Pinned plate\",\n  \"components\": [\n    \"cmp_yxdb5uf8\",\n    \"cmp_vxqfzkmh\"\n  ],\n  \"mates\": [\n    \"m_gs4sfc45\",\n    \"m_kpurada5\"\n  ]\n}\n",
+  "assemblies/pinned-plate/components/cmp_vxqfzkmh.json": "{\n  \"format\": 1,\n  \"id\": \"cmp_vxqfzkmh\",\n  \"name\": \"Pin<1>\",\n  \"source\": {\n    \"document\": \"d_n43cqxq9\"\n  },\n  \"fixed\": false,\n  \"suppressed\": false,\n  \"hidden\": false,\n  \"pose\": {\n    \"position\": [20.0, 20.0, 0.0],\n    \"rotation\": [1.0, 0.0, 0.0, 0.0]\n  },\n  \"seen\": {\n    \"content\": \"c8a69e5df1d8e27bd98408d672739bdfeb55a30e0f39d6e4710812e956b41c28\",\n    \"entry\": \"cb9f3ff75f741e28836b395bbcdb39e881cad5dd\"\n  }\n}\n",
+  "assemblies/pinned-plate/components/cmp_yxdb5uf8.json": "{\n  \"format\": 1,\n  \"id\": \"cmp_yxdb5uf8\",\n  \"name\": \"Plate<1>\",\n  \"source\": {\n    \"document\": \"d_628w7tjf\"\n  },\n  \"fixed\": true,\n  \"suppressed\": false,\n  \"hidden\": false,\n  \"pose\": {\n    \"position\": [0.0, 0.0, 0.0],\n    \"rotation\": [1.0, 0.0, 0.0, 0.0]\n  },\n  \"seen\": {\n    \"content\": \"1102de6d52474142f611c01fbdb3bccdcd3a587a08af02184288831a0229f50a\",\n    \"entry\": \"5476dd13853406df531d39eaf97c8684e56c015e\"\n  }\n}\n",
+  "assemblies/pinned-plate/mates/m_gs4sfc45.json": "{\n  \"format\": 1,\n  \"id\": \"m_gs4sfc45\",\n  \"name\": \"Concentric1\",\n  \"kind\": \"concentric\",\n  \"a\": {\n    \"component\": [\n      \"cmp_yxdb5uf8\"\n    ],\n    \"face\": \"f_tre48jyf/side/e_h1\"\n  },\n  \"b\": {\n    \"component\": [\n      \"cmp_vxqfzkmh\"\n    ],\n    \"face\": \"f_3e8sqkxe/side/e_c1\"\n  },\n  \"alignment\": \"aligned\",\n  \"suppressed\": false\n}\n",
+  "assemblies/pinned-plate/mates/m_kpurada5.json": "{\n  \"format\": 1,\n  \"id\": \"m_kpurada5\",\n  \"name\": \"Coincident1\",\n  \"kind\": \"coincident\",\n  \"a\": {\n    \"component\": [\n      \"cmp_yxdb5uf8\"\n    ],\n    \"face\": \"f_tre48jyf/cap-start\"\n  },\n  \"b\": {\n    \"component\": [\n      \"cmp_vxqfzkmh\"\n    ],\n    \"face\": \"f_3e8sqkxe/cap-start\"\n  },\n  \"alignment\": \"aligned\",\n  \"suppressed\": false\n}\n",
+  "parts/pin/features/f_3e8sqkxe.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_3e8sqkxe\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_k5e32igt\"\n    },\n    \"depth\": \"pin_length\",\n    \"operation\": \"new\"\n  }\n}\n",
+  "parts/pin/features/f_k5e32igt.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_k5e32igt\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_c1\", \"circle\": {\"center\": [0, 0], \"radius\": 5}}\n    ],\n    \"constraints\": [\n      {\"id\": \"c_o\", \"coincident\": [\"origin\", \"e_c1.center\"]}\n    ],\n    \"dimensions\": [\n      {\"id\": \"c_d\", \"diameter\": {\"of\": [\"e_c1\"]}, \"value\": \"pin_d\"}\n    ]\n  }\n}\n",
+  "parts/pin/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_n43cqxq9\",\n  \"name\": \"Pin\",\n  \"parameters\": [\n    {\"id\": \"p_yha4mma8\", \"name\": \"pin_d\", \"expr\": \"10 mm\"},\n    {\"id\": \"p_g33y34fk\", \"name\": \"pin_length\", \"expr\": \"20 mm\"}\n  ],\n  \"features\": [\n    \"f_k5e32igt\",\n    \"f_3e8sqkxe\"\n  ],\n  \"material\": {\n    \"name\": \"Steel\",\n    \"density\": 7.85\n  }\n}\n",
+  "parts/plate/features/f_idi2uzd5.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_idi2uzd5\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 40]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 40], \"to\": [0, 40]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 40], \"to\": [0, 0]}},\n      {\"id\": \"e_h1\", \"circle\": {\"center\": [20, 20], \"radius\": 5}}\n    ],\n    \"constraints\": [\n      {\"id\": \"c_j1\", \"coincident\": [\"e_a1.end\", \"e_a2.start\"]},\n      {\"id\": \"c_j2\", \"coincident\": [\"e_a2.end\", \"e_a3.start\"]},\n      {\"id\": \"c_j3\", \"coincident\": [\"e_a3.end\", \"e_a4.start\"]},\n      {\"id\": \"c_j4\", \"coincident\": [\"e_a4.end\", \"e_a1.start\"]},\n      {\"id\": \"c_h1\", \"horizontal\": [\"e_a1\"]},\n      {\"id\": \"c_h3\", \"horizontal\": [\"e_a3\"]},\n      {\"id\": \"c_v2\", \"vertical\": [\"e_a2\"]},\n      {\"id\": \"c_v4\", \"vertical\": [\"e_a4\"]},\n      {\"id\": \"c_o\", \"coincident\": [\"origin\", \"e_a1.start\"]}\n    ],\n    \"dimensions\": [\n      {\"id\": \"c_w\", \"distance\": {\"of\": [\"e_a1\"]}, \"value\": \"side\"},\n      {\"id\": \"c_d\", \"distance\": {\"of\": [\"e_a2\"]}, \"value\": \"side\"},\n      {\"id\": \"c_hd\", \"diameter\": {\"of\": [\"e_h1\"]}, \"value\": \"pin_d\"},\n      {\"id\": \"c_hx\", \"distance\": {\"of\": [\"origin\", \"e_h1.center\"], \"direction\": \"horizontal\"}, \"value\": \"side / 2\"},\n      {\"id\": \"c_hy\", \"distance\": {\"of\": [\"origin\", \"e_h1.center\"], \"direction\": \"vertical\"}, \"value\": \"side / 2\"}\n    ]\n  }\n}\n",
+  "parts/plate/features/f_tre48jyf.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_tre48jyf\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_idi2uzd5\"\n    },\n    \"depth\": \"thickness\",\n    \"operation\": \"new\"\n  }\n}\n",
+  "parts/plate/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_628w7tjf\",\n  \"name\": \"Plate\",\n  \"parameters\": [\n    {\"id\": \"p_upgjst8h\", \"name\": \"side\", \"expr\": \"40 mm\"},\n    {\"id\": \"p_wbt8j2kx\", \"name\": \"thickness\", \"expr\": \"10 mm\"},\n    {\"id\": \"p_hh6afaxm\", \"name\": \"pin_d\", \"expr\": \"10 mm\"}\n  ],\n  \"features\": [\n    \"f_idi2uzd5\",\n    \"f_tre48jyf\"\n  ],\n  \"material\": {\n    \"name\": \"Steel\",\n    \"density\": 7.85\n  }\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"assembly-pin-in-plate\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_628w7tjf\", \"kind\": \"part\", \"path\": \"parts/plate\"},\n    {\"id\": \"d_n43cqxq9\", \"kind\": \"part\", \"path\": \"parts/pin\"},\n    {\"id\": \"d_7tvd4b4k\", \"kind\": \"assembly\", \"path\": \"assemblies/pinned-plate\"}\n  ]\n}\n"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Delete and keep",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 8000.0,
+      "faces": 6
+     },
+     {
+      "volume": 797.854,
+      "faces": 7
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/delete-and-keep/features/f_8x6es9de.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_8x6es9de\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_92cujgcx\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/delete-and-keep/features/f_92cujgcx.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_92cujgcx\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/delete-and-keep/features/f_ha7cz9px.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_ha7cz9px\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_wy6cvkdm/side/e_c2\", \"f_wy6cvkdm/cap-end\"]}}\n    ],\n    \"radius\": \"1 mm\"\n  }\n}\n",
+  "parts/delete-and-keep/features/f_hfssiccp.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_hfssiccp\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_vaw8dzt4\"\n    },\n    \"depth\": \"5 mm\",\n    \"operation\": \"new\"\n  }\n}\n",
+  "parts/delete-and-keep/features/f_k23fhsy4.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_k23fhsy4\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch3\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_c1\", \"line\": {\"from\": [80, 0], \"to\": [90, 0]}},\n      {\"id\": \"e_c2\", \"line\": {\"from\": [90, 0], \"to\": [90, 10]}},\n      {\"id\": \"e_c3\", \"line\": {\"from\": [90, 10], \"to\": [80, 10]}},\n      {\"id\": \"e_c4\", \"line\": {\"from\": [80, 10], \"to\": [80, 0]}}\n    ]\n  }\n}\n",
+  "parts/delete-and-keep/features/f_vaw8dzt4.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_vaw8dzt4\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_b1\", \"line\": {\"from\": [60, 0], \"to\": [70, 0]}},\n      {\"id\": \"e_b2\", \"line\": {\"from\": [70, 0], \"to\": [70, 10]}},\n      {\"id\": \"e_b3\", \"line\": {\"from\": [70, 10], \"to\": [60, 10]}},\n      {\"id\": \"e_b4\", \"line\": {\"from\": [60, 10], \"to\": [60, 0]}}\n    ]\n  }\n}\n",
+  "parts/delete-and-keep/features/f_wy6cvkdm.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_wy6cvkdm\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude3\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_k23fhsy4\"\n    },\n    \"depth\": \"8 mm\",\n    \"operation\": \"new\"\n  }\n}\n",
+  "parts/delete-and-keep/features/f_zb42sb3b.deletebody.json": "{\n  \"format\": 1,\n  \"id\": \"f_zb42sb3b\",\n  \"type\": \"builtin/delete_body\",\n  \"name\": \"Deletebody1\",\n  \"definition\": {\n    \"bodies\": [\n      {\"face\": \"f_hfssiccp/cap-end\", \"body\": {\"feature\": \"f_hfssiccp\", \"slot\": 0}}\n    ]\n  }\n}\n",
+  "parts/delete-and-keep/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_9ikn2hwe\",\n  \"name\": \"Delete and keep\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_92cujgcx\",\n    \"f_8x6es9de\",\n    \"f_vaw8dzt4\",\n    \"f_hfssiccp\",\n    \"f_k23fhsy4\",\n    \"f_wy6cvkdm\",\n    \"f_zb42sb3b\",\n    \"f_ha7cz9px\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"delete-body\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_9ikn2hwe\", \"kind\": \"part\", \"path\": \"parts/delete-and-keep\"}\n  ]\n}\n"
+ }
+}

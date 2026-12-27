@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "f_ur3rsw7y",
+  "type": "builtin/sketch",
+  "name": "Sketch2",
+  "definition": {
+    "plane": {
+      "face": "f_bmr8yt9h/side/e_8cdk67ke"
+    },
+    "entities": [
+      {"id": "e_5x7bgbth", "circle": {"center": [-8.699261359791802, 5.032141259326063], "radius": 4.050686985202445}},
+      {"id": "e_j6jsv7bs", "line": {"from": [0.0, 0.0], "to": [0.0, 11.171141762554505]}}
+    ],
+    "constraints": [
+      {"id": "c_5bv5mp7g", "coincident": ["e_j6jsv7bs.start", "origin"]},
+      {"id": "c_5kye3qed", "vertical": ["e_j6jsv7bs"]}
+    ],
+    "dimensions": [
+      {"id": "c_fmdw92dv", "diameter": {"of": ["e_5x7bgbth"]}, "at": [3.5, 9.29], "value": "8"},
+      {"id": "c_muv2tsyp", "distance": {"of": ["e_5x7bgbth.center", "origin"], "direction": "vertical"}, "at": [10.4, 1.23], "value": "5"}
+    ]
+  }
+}

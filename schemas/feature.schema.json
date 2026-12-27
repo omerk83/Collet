@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity. Random; says nothing about order."
+    },
+    "type": {
+      "$ref": "#/$defs/FeatureType",
+      "description": "What the feature is."
+    },
+    "name": {
+      "type": "string",
+      "description": "The label in the feature tree."
+    },
+    "suppressed": {
+      "type": "boolean",
+      "description": "A suppressed feature is skipped by the rebuild."
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A free-text note (JSON has no comments)."
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "The feature's inputs, validated by its type's schema: literals, expressions, selections."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "type",
+    "name",
+    "definition"
+  ],
+  "additionalProperties": true,
+  "description": "`<part>/features/<id>.<kind>.json`.",
+  "title": "FeatureFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FeatureType": {
+      "type": "string",
+      "description": "What a feature is: `builtin/extrude`, or `script/<package>/<name>@<version>`.\n\nAny non-empty text is accepted, because a file may name a type this build does not have (a\nscript that is not installed). Such a feature is kept as it is and shown as unresolved."
+    }
+  }
+}

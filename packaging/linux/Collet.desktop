@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Collet
+Comment=Parametric CAD
+Exec=collet %f
+Icon=collet
+Terminal=false
+Categories=Graphics;Engineering;
+MimeType=application/x-collet-part;application/x-collet-assembly;application/x-collet-drawing;
+StartupWMClass=Collet

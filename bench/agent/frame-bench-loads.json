@@ -1,0 +1,95 @@
+{
+ "id": "frame-bench-loads",
+ "title": "Welded work bench from load points",
+ "prompt": "Design spec: a welded steel work bench frame standing on the floor at z = 0 with its top at z = 850 mm. It carries 10 kg at each of the points (0, 0), (1200, 0), (1200, 600) and (0, 600) and 100 kg at (600, 300), all x, y in mm and all at the top. Build it from these load points and size the tube for them. The named parameters are frame_length = 1200 mm, frame_width = 600 mm and frame_height = 850 mm.",
+ "expect": {
+  "volume": 1592058.3832309283,
+  "surfaces": {
+   "plane": 90,
+   "cylinder": 72
+  },
+  "bodies": 9
+ },
+ "parameters": [
+  {
+   "name": "frame_length",
+   "value": 1200
+  },
+  {
+   "name": "frame_width",
+   "value": 600
+  },
+  {
+   "name": "frame_height",
+   "value": 850
+  }
+ ],
+ "edit": {
+  "name": "frame_height",
+  "expr": "900 mm",
+  "volume": 1634798.2055995439
+ },
+ "replay": [
+  {
+   "say": "The loads give the frame.",
+   "calls": [
+    {
+     "tool": "frame_from_loads",
+     "args": {
+      "part": "Work bench",
+      "loads": [
+       {
+        "at": [
+         0,
+         0,
+         850
+        ],
+        "mass_kg": 10
+       },
+       {
+        "at": [
+         1200,
+         0,
+         850
+        ],
+        "mass_kg": 10
+       },
+       {
+        "at": [
+         1200,
+         600,
+         850
+        ],
+        "mass_kg": 10
+       },
+       {
+        "at": [
+         0,
+         600,
+         850
+        ],
+        "mass_kg": 10
+       },
+       {
+        "at": [
+         600,
+         300,
+         850
+        ],
+        "mass_kg": 100
+       }
+      ]
+     }
+    },
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

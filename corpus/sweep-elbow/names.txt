@@ -1,0 +1,14 @@
+== a round bar along a line and a quarter arc
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_s2 builtin/sketch built
+  feature f_w1 builtin/sweep built
+  body f_w1#0 valid, volume 6057.296, cylinder 1, plane 2, torus 1
+    edge (f_w1/side/e_c1~[f_w1/cap-end]|f_w1/cap-end)
+    edge (f_w1/side/e_c1~[f_w1/cap-start]|f_w1/cap-start)
+    edge (f_w1/side/e_c1~[f_w1/cap-start]|f_w1/side/e_c1~[f_w1/cap-end])
+    face f_w1/cap-end
+    face f_w1/cap-start
+    face f_w1/side/e_c1~[f_w1/cap-end]
+    face f_w1/side/e_c1~[f_w1/cap-start]
+    former f_w1/side/e_c1 -> f_w1/side/e_c1~[f_w1/cap-end] + f_w1/side/e_c1~[f_w1/cap-start]

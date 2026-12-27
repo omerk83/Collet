@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "f_6942iip6",
+  "type": "builtin/fillet",
+  "name": "Fillet3",
+  "definition": {
+    "edges": [
+      {"edge": {"between": ["f_iqhjufqn/side/e_kspvw2x4", "f_sz7dq464/side/e_44pyhuk8"]}}
+    ],
+    "radius": "0.01"
+  }
+}

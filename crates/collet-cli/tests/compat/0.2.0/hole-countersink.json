@@ -1,0 +1,33 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Countersunk plate",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 23494.731,
+      "faces": 8
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/countersunk-plate/features/f_85trsacr.hole.json": "{\n  \"format\": 1,\n  \"id\": \"f_85trsacr\",\n  \"type\": \"builtin/hole\",\n  \"name\": \"Hole1\",\n  \"definition\": {\n    \"points\": {\n      \"sketch\": \"f_zcsw7teb\"\n    },\n    \"kind\": \"countersink\",\n    \"size\": \"M6\"\n  }\n}\n",
+  "parts/countersunk-plate/features/f_k78yan5d.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_k78yan5d\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane1\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"10 mm\"\n  }\n}\n",
+  "parts/countersunk-plate/features/f_p2xbgs6y.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_p2xbgs6y\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_y78h7xvw\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/countersunk-plate/features/f_y78h7xvw.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_y78h7xvw\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [60, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [60, 0], \"to\": [60, 40]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [60, 40], \"to\": [0, 40]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 40], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/countersunk-plate/features/f_zcsw7teb.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_zcsw7teb\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"plane\": \"f_k78yan5d\"\n    },\n    \"entities\": [\n      {\"id\": \"e_h1\", \"point\": {\"at\": [30, 20]}}\n    ]\n  }\n}\n",
+  "parts/countersunk-plate/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_igfh4pcd\",\n  \"name\": \"Countersunk plate\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_y78h7xvw\",\n    \"f_p2xbgs6y\",\n    \"f_k78yan5d\",\n    \"f_zcsw7teb\",\n    \"f_85trsacr\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"hole-countersink\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_igfh4pcd\", \"kind\": \"part\", \"path\": \"parts/countersunk-plate\"}\n  ]\n}\n"
+ }
+}

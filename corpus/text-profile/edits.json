@@ -1,0 +1,110 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Text profile"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        30,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_b",
+      "line": {
+       "from": [
+        30,
+        0
+       ],
+       "to": [
+        30,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_c",
+      "line": {
+       "from": [
+        30,
+        20
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_d",
+      "line": {
+       "from": [
+        0,
+        20
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_t",
+      "text": {
+       "at": [
+        5,
+        5
+       ],
+       "string": "Bo",
+       "height": 10
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "3 mm"
+   }
+  },
+  "as": "x1"
+ },
+ {
+  "check": "a plate with the letters cut through it, their counters left as islands",
+  "volume": [
+   1456.5846723965021,
+   38.80093044762929,
+   49.88319033930202,
+   64.33251766374626
+  ]
+ }
+]

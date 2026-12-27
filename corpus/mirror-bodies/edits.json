@@ -1,0 +1,12 @@
+[
+  {"command": "part.create", "params": {"name": "Mirror bodies"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [40, 0]}}, {"id": "e_a2", "line": {"from": [40, 0], "to": [40, 20]}}, {"id": "e_a3", "line": {"from": [40, 20], "to": [0, 20]}}, {"id": "e_a4", "line": {"from": [0, 20], "to": [0, 0]}}]}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s1.id"}, "depth": "10 mm"}}, "as": "e1"},
+  {"check": "one block", "volume": [8000.0]},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/mirror", "definition": {"repeat": "bodies", "bodies": [{"face": "${e1.id}/cap-end", "body": {"feature": "${e1.id}", "slot": 0}}], "plane": {"datum": "YZ"}}}, "as": "m1"},
+  {"check": "merged with its image", "volume": [16000.0]},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$m1.id", "definition": {"repeat": "bodies", "bodies": [{"face": "${e1.id}/cap-end", "body": {"feature": "${e1.id}", "slot": 0}}], "plane": {"datum": "YZ"}, "merge": "no"}}},
+  {"check": "the image is a body of its own", "volume": [8000.0, 8000.0]},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$e1.id", "definition": {"profile": {"sketch": "$s1.id"}, "depth": "12 mm"}}},
+  {"check": "the image follows the seed", "volume": [9600.0, 9600.0]}
+]

@@ -1,0 +1,33 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Plate",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 7180.266,
+      "faces": 11
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/plate/features/f_5vnqzurr.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_5vnqzurr\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"face\": \"f_6j43vg36/cap-end\"\n    },\n    \"entities\": [\n      {\"id\": \"e_c1\", \"circle\": {\"center\": [18, 9], \"radius\": 4}}\n    ],\n    \"dimensions\": [\n      {\"id\": \"c_x\", \"distance\": {\"of\": [\"origin\", \"e_c1.center\"], \"direction\": \"horizontal\"}, \"value\": \"width / 2\"},\n      {\"id\": \"c_y\", \"distance\": {\"of\": [\"origin\", \"e_c1.center\"], \"direction\": \"vertical\"}, \"value\": \"10 mm\"},\n      {\"id\": \"c_d\", \"diameter\": {\"of\": [\"e_c1\"]}, \"value\": \"10 mm\"}\n    ]\n  }\n}\n",
+  "parts/plate/features/f_68vhjg39.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_68vhjg39\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [38, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [38, 0], \"to\": [38, 21]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [38, 21], \"to\": [0, 21]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 21], \"to\": [0, 0]}}\n    ],\n    \"constraints\": [\n      {\"id\": \"c_j0\", \"coincident\": [\"e_a1.end\", \"e_a2.start\"]},\n      {\"id\": \"c_j1\", \"coincident\": [\"e_a2.end\", \"e_a3.start\"]},\n      {\"id\": \"c_j2\", \"coincident\": [\"e_a3.end\", \"e_a4.start\"]},\n      {\"id\": \"c_j3\", \"coincident\": [\"e_a4.end\", \"e_a1.start\"]},\n      {\"id\": \"c_o0\", \"horizontal\": [\"e_a1\"]},\n      {\"id\": \"c_o1\", \"vertical\": [\"e_a2\"]},\n      {\"id\": \"c_o2\", \"horizontal\": [\"e_a3\"]},\n      {\"id\": \"c_o3\", \"vertical\": [\"e_a4\"]},\n      {\"id\": \"c_p0\", \"vertical\": [\"origin\", \"e_a1.start\"]},\n      {\"id\": \"c_p1\", \"horizontal\": [\"origin\", \"e_a1.start\"]}\n    ],\n    \"dimensions\": [\n      {\"id\": \"c_w\", \"distance\": {\"of\": [\"e_a1\"]}, \"value\": \"width\"},\n      {\"id\": \"c_h\", \"distance\": {\"of\": [\"e_a2\"]}, \"value\": \"20 mm\"}\n    ]\n  }\n}\n",
+  "parts/plate/features/f_6j43vg36.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_6j43vg36\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_68vhjg39\"\n    },\n    \"depth\": \"thickness\"\n  }\n}\n",
+  "parts/plate/features/f_7vs389fs.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_7vs389fs\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_6j43vg36/side/e_a1\", \"f_6j43vg36/side/e_a2\"]}},\n      {\"edge\": {\"between\": [\"f_6j43vg36/side/e_a2\", \"f_6j43vg36/side/e_a3\"]}},\n      {\"edge\": {\"between\": [\"f_6j43vg36/side/e_a3\", \"f_6j43vg36/side/e_a4\"]}},\n      {\"edge\": {\"between\": [\"f_6j43vg36/side/e_a4\", \"f_6j43vg36/side/e_a1\"]}}\n    ],\n    \"radius\": \"2 mm\"\n  }\n}\n",
+  "parts/plate/features/f_m7257pf3.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_m7257pf3\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_5vnqzurr\"\n    },\n    \"depth\": \"thickness + 2 mm\",\n    \"direction\": \"reverse\",\n    \"operation\": \"cut\"\n  }\n}\n",
+  "parts/plate/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_tcad5q5g\",\n  \"name\": \"Plate\",\n  \"parameters\": [\n    {\"id\": \"p_t4ccwi2j\", \"name\": \"width\", \"expr\": \"40 mm\"},\n    {\"id\": \"p_nj8t3qba\", \"name\": \"thickness\", \"expr\": \"10 mm\"}\n  ],\n  \"features\": [\n    \"f_68vhjg39\",\n    \"f_6j43vg36\",\n    \"f_5vnqzurr\",\n    \"f_m7257pf3\",\n    \"f_7vs389fs\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"sample-plate\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_tcad5q5g\", \"kind\": \"part\", \"path\": \"parts/plate\"}\n  ]\n}\n"
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "id": "rounded-stud",
+ "title": "Cylinder with a rounded top rim",
+ "prompt": "Model a cylinder 30 mm in diameter and 20 mm high, its axis on Z through the origin, standing on the XY plane, and round the circular edge of its top face with a 3 mm radius. Make these named parameters, with these names, so that I can edit them later: diameter = 30 mm, height = 20 mm, rim_r = 3 mm.",
+ "expect": {
+  "volume": 13963.26723175519,
+  "surfaces": {
+   "plane": 2,
+   "cylinder": 1,
+   "torus": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "diameter",
+   "value": 30
+  },
+  {
+   "name": "height",
+   "value": 20
+  },
+  {
+   "name": "rim_r",
+   "value": 3
+  }
+ ],
+ "edit": {
+  "name": "rim_r",
+  "expr": "5 mm",
+  "volume": 13669.171470595766
+ },
+ "replay": [
+  {
+   "say": "A cylinder, then a fillet on the circular edge of its top face.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Rounded stud"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "diameter",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "rim_r",
+      "expr": "3 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Stud sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "diameter"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Stud",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "depth": "height",
+       "operation": "new"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/fillet",
+      "name": "Top rim",
+      "definition": {
+       "edges": [
+        {
+         "query": {
+          "edges_of": {
+           "face": "${x.id}/cap-end"
+          }
+         }
+        }
+       ],
+       "radius": "rim_r"
+      }
+     },
+     "as": "f"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Delete face"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_3",
+      "line": {
+       "from": [
+        40,
+        30
+       ],
+       "to": [
+        0,
+        30
+       ]
+      }
+     },
+     {
+      "id": "e_4",
+      "line": {
+       "from": [
+        0,
+        30
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_c",
+      "circle": {
+       "center": [
+        12,
+        15
+       ],
+       "radius": 4
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "10 mm"
+   }
+  },
+  "as": "x1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/delete_face",
+   "definition": {
+    "faces": [
+     {
+      "face": "${x1.id}/side/e_c"
+     }
+    ]
+   }
+  },
+  "as": "d1"
+ },
+ {
+  "check": "a filled hole",
+  "volume": 12000
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$x1.id",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "20 mm"
+   }
+  }
+ },
+ {
+  "check": "after a deeper block",
+  "volume": 24000
+ }
+]

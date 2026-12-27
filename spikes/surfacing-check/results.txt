@@ -1,0 +1,47 @@
+create     extruded arc (half cylinder)                   ok
+create     revolved line (cone)                           ok
+create     lofted surface between circles                 ok
+create     ruled between two lines                        ok
+create     ruled, twisted (saddle) face builds            ok
+offset     sphere r10 by 2                                ok
+offset     sphere r10 by -3                               ok
+offset     sphere r10 by -9.9                             ok
+offset     half cylinder by 2                             ok
+offset     half cylinder inward past its radius (-12)     BUILDS a surface of area 125.7, valid=True
+thicken    plane 10x10 by 2                               ok
+thicken    plane 10x10 by -2                              ok
+thicken    half cylinder by 2                             ok
+thicken    half cylinder by -2                            ok
+thicken    cone by 1 (solid, valid)                       ok
+thicken    two faces at 90 degrees, outward or inward     ok
+thicken    half cylinder thicker than its radius          BUILDS a solid, valid=False, volume 3016
+thicken    half cylinder thicker than its radius, other side BUILDS a solid, valid=True, volume 12064
+trim       plane face by a plane                          ok
+trim       half cylinder by a plane                       ok
+trim       plane face by a cylinder (surface by surface)  ok
+trim       tool that stops short of the far edge          ok
+trim       tool touching along the face edge              ok
+trim       lofted surface by a plane                      ok
+untrim     rebuild a trimmed cylinder face on wider bounds ok
+extend     plane by 5 on one side                         ok
+extend     extruded arc along its axis by 5               ok
+extend     spline surface past its end                    needs GeomLib.ExtendSurfToLength (not tried here)
+knit       six box faces to a solid                       ok
+knit       box with one face missing                      left 4 free edges (not closed)
+knit       gap 0.0001 mm, tolerance 1e-06                 left 8 free edges
+knit       gap 0.0001 mm, tolerance 0.001                 closed, valid=True, volume 1000.003
+knit       gap 0.01 mm, tolerance 0.02                    closed, valid=True, volume 1000.333
+knit       half cylinder, flat back and two end caps      ok
+cut        box by a plane face                            ok
+cut        box by a cylinder surface                      ok
+cut        box by a surface that stops inside it          made 1 piece(s)
+filled     flat square                                    ok G0 gap 1.1e-15, area err 2.8e-16
+filled     saddle from four lines                         ok G0 gap 3.5e-15
+filled     circle                                         ok G0 gap 4.3e-05, area err 7.3e-07
+filled     cap on a cylinder rim, tangent (G1)            ok G0 gap 4.4e-04, tangent error 90.000 deg
+filled     cap on a cylinder rim, curvature (G2)          ok G0 gap 8.2e-06, tangent 90.000 deg, curvature 0.050
+filled     patch in a cylinder, tangent (G1)              ok G0 gap 1.3e-06, tangent error 0.001 deg, area err 8.7e-04
+filled     patch in a cylinder, curvature (G2)            ok G0 gap 9.2e-05, tangent 0.124 deg, curvature 0.006, area err 2.1e-04
+boundary   four splines, position only                    ok G0 gap 1.3e-04
+step       a lone surface                                 ok
+step       an open shell of two faces                     ok

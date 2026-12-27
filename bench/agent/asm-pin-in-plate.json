@@ -1,0 +1,506 @@
+{
+ "id": "asm-pin-in-plate",
+ "title": "A pin in a plate",
+ "prompt": "Make an assembly of two parts, both steel with density 7.85 g/cm3. A plate 40 mm by 40 mm and 10 mm thick with one corner at the origin and a 10 mm diameter through hole in the middle. A pin 10 mm in diameter and 20 mm long. Insert both into an assembly and mate the pin into the hole with its bottom flush with the plate's bottom. Make these named parameters, with these names, so that I can edit them later: side = 40 mm, thickness = 10 mm, pin_d = 10 mm, pin_length = 20 mm.",
+ "expect": {},
+ "assembly": {
+  "mass": 131.76537558266998,
+  "components": 2
+ },
+ "parameters": [
+  {
+   "name": "side",
+   "value": 40
+  },
+  {
+   "name": "thickness",
+   "value": 10
+  },
+  {
+   "name": "pin_d",
+   "value": 10
+  },
+  {
+   "name": "pin_length",
+   "value": 20
+  }
+ ],
+ "edit": {
+  "name": "pin_length",
+  "expr": "30 mm",
+  "mass": 137.93075116533993
+ },
+ "replay": [
+  {
+   "say": "Two parts, then the assembly.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Plate"
+     },
+     "as": "plate"
+    },
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Pin"
+     },
+     "as": "pin"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$plate.id",
+      "name": "side",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$plate.id",
+      "name": "thickness",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$plate.id",
+      "name": "pin_d",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$pin.id",
+      "name": "pin_d",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$pin.id",
+      "name": "pin_length",
+      "expr": "20 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$plate.id",
+      "type": "builtin/sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           40,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           40,
+           0
+          ],
+          "to": [
+           40,
+           40
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           40,
+           40
+          ],
+          "to": [
+           0,
+           40
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           40
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_h1",
+         "circle": {
+          "center": [
+           20,
+           20
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_j1",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_j2",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_j3",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_j4",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_h1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_h3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_v2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_v4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_o",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_w",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "side"
+        },
+        {
+         "id": "c_d",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "side"
+        },
+        {
+         "id": "c_hd",
+         "diameter": {
+          "of": [
+           "e_h1"
+          ]
+         },
+         "value": "pin_d"
+        },
+        {
+         "id": "c_hx",
+         "distance": {
+          "of": [
+           "origin",
+           "e_h1.center"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "side / 2"
+        },
+        {
+         "id": "c_hy",
+         "distance": {
+          "of": [
+           "origin",
+           "e_h1.center"
+          ],
+          "direction": "vertical"
+         },
+         "value": "side / 2"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$plate.id",
+      "type": "builtin/extrude",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "thickness",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$pin.id",
+      "type": "builtin/sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_o",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_d",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "pin_d"
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$pin.id",
+      "type": "builtin/extrude",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "depth": "pin_length",
+       "operation": "new"
+      }
+     },
+     "as": "x2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "material_set",
+     "args": {
+      "part": "$plate.id",
+      "name": "Steel",
+      "density": 7.85
+     }
+    },
+    {
+     "tool": "material_set",
+     "args": {
+      "part": "$pin.id",
+      "name": "Steel",
+      "density": 7.85
+     }
+    },
+    {
+     "tool": "assembly_create",
+     "args": {
+      "name": "Pinned plate"
+     },
+     "as": "asm"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "component_insert",
+     "args": {
+      "assembly": "$asm.id",
+      "document": "$plate.id"
+     },
+     "as": "c1"
+    },
+    {
+     "tool": "component_insert",
+     "args": {
+      "assembly": "$asm.id",
+      "document": "$pin.id",
+      "pose": {
+       "position": [
+        20,
+        20,
+        0
+       ],
+       "rotation": [
+        1,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "as": "c2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "mate_add",
+     "args": {
+      "assembly": "$asm.id",
+      "kind": "concentric",
+      "a": {
+       "component": [
+        "$c1.id"
+       ],
+       "face": "${x1.id}/side/e_h1"
+      },
+      "b": {
+       "component": [
+        "$c2.id"
+       ],
+       "face": "${x2.id}/side/e_c1"
+      }
+     }
+    },
+    {
+     "tool": "mate_add",
+     "args": {
+      "assembly": "$asm.id",
+      "kind": "coincident",
+      "alignment": "aligned",
+      "a": {
+       "component": [
+        "$c1.id"
+       ],
+       "face": "${x1.id}/cap-start"
+      },
+      "b": {
+       "component": [
+        "$c2.id"
+       ],
+       "face": "${x2.id}/cap-start"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "assembly_interference",
+     "args": {
+      "assembly": "$asm.id"
+     }
+    },
+    {
+     "tool": "assembly_mass_properties",
+     "args": {
+      "assembly": "$asm.id"
+     }
+    }
+   ]
+  }
+ ]
+}

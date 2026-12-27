@@ -1,0 +1,188 @@
+{
+ "id": "swept-elbow-bar",
+ "title": "Round bar swept along a bent path",
+ "prompt": "Model a round bar by sweeping a circle along a path. The circle is 10 mm in diameter, centred on the origin on the YZ plane. The path is a sketch on the XY plane: a straight line from (0, 0) to (30, 0), then a quarter-circle arc with centre (30, 30) from (30, 0) to (60, 30). Make these named parameters, with these names, so that I can edit them later: bar_d = 10 mm.",
+ "expect": {
+  "volume": 6057.296140600854,
+  "surfaces": {
+   "plane": 2,
+   "cylinder": 1,
+   "torus": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "bar_d",
+   "value": 10.0
+  }
+ ],
+ "edit": {
+  "name": "bar_d",
+  "expr": "20 mm",
+  "volume": 24229.184562403418
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Round bar swept along a bent path"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "bar_d",
+      "expr": "10 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Bar section",
+      "definition": {
+       "plane": {
+        "datum": "YZ"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 2
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "bar_d"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Path",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_p1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           30,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_p2",
+         "arc": {
+          "center": [
+           30,
+           30
+          ],
+          "from": [
+           30,
+           0
+          ],
+          "to": [
+           60,
+           30
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sweep",
+      "name": "Bar",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "path": {
+        "sketch": "$s2.id"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Trimmed plate"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "width",
+   "expr": "40 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        50,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        -5
+       ],
+       "to": [
+        40,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        20
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        20
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ],
+    "constraints": [
+     {
+      "id": "c_j1",
+      "coincident": [
+       "e_a2.end",
+       "e_a3.start"
+      ]
+     },
+     {
+      "id": "c_j2",
+      "coincident": [
+       "e_a3.end",
+       "e_a4.start"
+      ]
+     },
+     {
+      "id": "c_j3",
+      "coincident": [
+       "e_a4.end",
+       "e_a1.start"
+      ]
+     },
+     {
+      "id": "c_o0",
+      "horizontal": [
+       "e_a1"
+      ]
+     },
+     {
+      "id": "c_o1",
+      "vertical": [
+       "e_a2"
+      ]
+     },
+     {
+      "id": "c_o2",
+      "horizontal": [
+       "e_a3"
+      ]
+     },
+     {
+      "id": "c_o3",
+      "vertical": [
+       "e_a4"
+      ]
+     },
+     {
+      "id": "c_p0",
+      "coincident": [
+       "e_a1.start",
+       "origin"
+      ]
+     }
+    ],
+    "dimensions": [
+     {
+      "id": "c_w",
+      "distance": {
+       "of": [
+        "e_a3"
+       ]
+      },
+      "value": "width"
+     },
+     {
+      "id": "c_h",
+      "distance": {
+       "of": [
+        "e_a4"
+       ]
+      },
+      "value": "20 mm"
+     }
+    ],
+    "plane": {
+     "datum": "XY"
+    }
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "10 mm"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/fillet",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${e1.id}/side/e_a2",
+        "${e1.id}/side/e_a3"
+       ]
+      }
+     }
+    ],
+    "radius": "3 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "check": "sketch lines overhang the corner",
+  "volume": 7980.6858347057705
+ },
+ {
+  "command": "sketch.trim",
+  "params": {
+   "part": "$part.id",
+   "sketch": "$s1.id",
+   "entity": "e_a1",
+   "at": [
+    45,
+    0
+   ]
+  }
+ },
+ {
+  "check": "bottom line trimmed back to the side",
+  "volume": 7980.6858347057705
+ },
+ {
+  "command": "sketch.trim",
+  "params": {
+   "part": "$part.id",
+   "sketch": "$s1.id",
+   "entity": "e_a2",
+   "at": [
+    40,
+    -3
+   ]
+  }
+ },
+ {
+  "check": "side line trimmed back to the bottom",
+  "volume": 7980.6858347057705
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "width",
+   "expr": "60 mm"
+  }
+ },
+ {
+  "check": "width 60 after the trims",
+  "volume": 11980.68583470577
+ },
+ {
+  "undo": true
+ },
+ {
+  "undo": true
+ },
+ {
+  "undo": true
+ },
+ {
+  "check": "trims undone",
+  "volume": 7980.6858347057705
+ }
+]

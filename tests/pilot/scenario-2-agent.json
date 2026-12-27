@@ -1,0 +1,58 @@
+{
+  "turns": [
+    [
+      {
+        "text": "1. Make a part, Plate.\n2. Sketch a 30 x 20 rectangle on XY.\n3. Extrude it 5 mm.",
+        "calls": [
+          {
+            "id": "t1",
+            "name": "part_create",
+            "arguments": { "name": "Plate" }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "t2",
+            "name": "feature_create",
+            "arguments": {
+              "part": "$t1.id",
+              "type": "builtin/sketch",
+              "name": "Outline",
+              "definition": {
+                "plane": { "datum": "XY" },
+                "entities": [
+                  { "id": "e_p1", "line": { "from": [0, 0], "to": [30, 0] } },
+                  { "id": "e_p2", "line": { "from": [30, 0], "to": [30, 20] } },
+                  { "id": "e_p3", "line": { "from": [30, 20], "to": [0, 20] } },
+                  { "id": "e_p4", "line": { "from": [0, 20], "to": [0, 0] } }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "t3",
+            "name": "feature_create",
+            "arguments": {
+              "part": "$t1.id",
+              "type": "builtin/extrude",
+              "name": "Plate",
+              "definition": {
+                "profile": { "sketch": "$t2.id" },
+                "depth": "5 mm"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "text": "Built Plate: 30 x 20 x 5 mm, 3000 mm³."
+      }
+    ]
+  ]
+}

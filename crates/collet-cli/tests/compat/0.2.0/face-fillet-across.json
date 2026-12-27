@@ -1,0 +1,31 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Face fillet across a chamfer",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 7892.699,
+      "faces": 7
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/face-fillet-across-a-chamfer/features/f_drt58cpg.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_drt58cpg\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_tsq4bfpp\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/face-fillet-across-a-chamfer/features/f_tsq4bfpp.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_tsq4bfpp\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [40, 0], \"to\": [40, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [40, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/face-fillet-across-a-chamfer/features/f_uykp3yfx.facefillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_uykp3yfx\",\n  \"type\": \"builtin/face_fillet\",\n  \"name\": \"Facefillet1\",\n  \"definition\": {\n    \"first\": [\n      {\"face\": \"f_drt58cpg/cap-end\"}\n    ],\n    \"second\": [\n      {\"face\": \"f_drt58cpg/side/e_a2\"}\n    ],\n    \"radius\": \"5 mm\"\n  }\n}\n",
+  "parts/face-fillet-across-a-chamfer/features/f_xga6qa6q.chamfer.json": "{\n  \"format\": 1,\n  \"id\": \"f_xga6qa6q\",\n  \"type\": \"builtin/chamfer\",\n  \"name\": \"Chamfer1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_drt58cpg/side/e_a2\", \"f_drt58cpg/cap-end\"]}}\n    ],\n    \"distance\": \"1.5 mm\"\n  }\n}\n",
+  "parts/face-fillet-across-a-chamfer/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_g6sy7s3v\",\n  \"name\": \"Face fillet across a chamfer\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_tsq4bfpp\",\n    \"f_drt58cpg\",\n    \"f_xga6qa6q\",\n    \"f_uykp3yfx\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"face-fillet-across\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_g6sy7s3v\", \"kind\": \"part\", \"path\": \"parts/face-fillet-across-a-chamfer\"}\n  ]\n}\n"
+ }
+}

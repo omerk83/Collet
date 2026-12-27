@@ -1,0 +1,284 @@
+[
+{
+"command": "part.create",
+"params": {
+"name": "Pattern grid"
+},
+"as": "part"
+},
+{
+"command": "parameter.set",
+"params": {
+"part": "$part.id",
+"name": "n",
+"expr": "3"
+}
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_a1",
+"line": {
+"from": [
+-20,
+-20
+],
+"to": [
+20,
+-20
+]
+}
+},
+{
+"id": "e_a2",
+"line": {
+"from": [
+20,
+-20
+],
+"to": [
+20,
+20
+]
+}
+},
+{
+"id": "e_a3",
+"line": {
+"from": [
+20,
+20
+],
+"to": [
+-20,
+20
+]
+}
+},
+{
+"id": "e_a4",
+"line": {
+"from": [
+-20,
+20
+],
+"to": [
+-20,
+-20
+]
+}
+}
+]
+}
+},
+"as": "s1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/extrude",
+"definition": {
+"profile": {
+"sketch": "$s1.id"
+},
+"depth": "2 mm"
+}
+},
+"as": "x1"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/sketch",
+"definition": {
+"plane": {
+"datum": "XY"
+},
+"entities": [
+{
+"id": "e_b1",
+"line": {
+"from": [
+10,
+0
+],
+"to": [
+14,
+0
+]
+}
+},
+{
+"id": "e_b2",
+"line": {
+"from": [
+14,
+0
+],
+"to": [
+14,
+4
+]
+}
+},
+{
+"id": "e_b3",
+"line": {
+"from": [
+14,
+4
+],
+"to": [
+10,
+4
+]
+}
+},
+{
+"id": "e_b4",
+"line": {
+"from": [
+10,
+4
+],
+"to": [
+10,
+0
+]
+}
+}
+]
+}
+},
+"as": "s2"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/extrude",
+"definition": {
+"profile": {
+"sketch": "$s2.id"
+},
+"depth": "5 mm",
+"operation": "join"
+}
+},
+"as": "x2"
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/pattern",
+"definition": {
+"seed": "$x2.id",
+"kind": "linear",
+"count": "n",
+"direction": "-x",
+"spacing": "8 mm",
+"count2": "2",
+"direction2": "y",
+"spacing2": "10 mm"
+}
+},
+"as": "p1"
+},
+{
+"check": "a 3 by 2 grid",
+"volume": 3488.0
+},
+{
+"command": "feature.create",
+"params": {
+"part": "$part.id",
+"type": "builtin/fillet",
+"definition": {
+"edges": [
+{
+"edge": {
+"between": [
+"f_p1/instance/[f_p1/side/e_b1],#2,#1",
+"f_p1/instance/[f_p1/cap-end],#2,#1"
+]
+}
+}
+],
+"radius": "1 mm"
+}
+},
+"as": "r1"
+},
+{
+"check": "a fillet on instance (2, 1)",
+"volume": 3487.1415926535897
+},
+{
+"command": "parameter.set",
+"params": {
+"part": "$part.id",
+"name": "n",
+"expr": "4"
+}
+},
+{
+"check": "one more along direction 1: the fillet stays on (2, 1)",
+"volume": 3583.1415926535897
+},
+{
+"command": "feature.edit",
+"params": {
+"part": "$part.id",
+"id": "$p1.id",
+"definition": {
+"seed": "$x2.id",
+"kind": "linear",
+"count": "n",
+"direction": "-x",
+"spacing": "8 mm",
+"count2": "2",
+"direction2": "y",
+"spacing2": "10 mm",
+"skip": [
+[
+2,
+1
+]
+]
+}
+}
+},
+{
+"check": "(2, 1) skipped: the fillet waits",
+"volume": 3536
+},
+{
+"command": "feature.edit",
+"params": {
+"part": "$part.id",
+"id": "$p1.id",
+"definition": {
+"seed": "$x2.id",
+"kind": "linear",
+"count": "n",
+"direction": "-x",
+"spacing": "8 mm"
+}
+}
+},
+{
+"check": "direction 2 off: the fillet is lost",
+"volume": 3392
+}
+]

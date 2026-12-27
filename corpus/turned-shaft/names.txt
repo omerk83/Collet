@@ -1,0 +1,165 @@
+== shaft with the step rounded
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_r1 builtin/revolve built
+  feature f_fi1 builtin/fillet built
+    reference (f_r1/side/e_p3|f_r1/side/e_p4) exact
+  body f_r1#0 valid, volume 11122.813, cylinder 2, plane 3, torus 1
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p3)
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p4)
+    edge (f_r1/side/e_p1|f_r1/side/e_p2)
+    edge (f_r1/side/e_p2|f_r1/side/e_p3)
+    edge (f_r1/side/e_p4|f_r1/side/e_p5)
+    face f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)
+    face f_r1/side/e_p1
+    face f_r1/side/e_p2
+    face f_r1/side/e_p3
+    face f_r1/side/e_p4
+    face f_r1/side/e_p5
+== collar wider and taller
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_r1 builtin/revolve built
+  feature f_fi1 builtin/fillet built
+    reference (f_r1/side/e_p3|f_r1/side/e_p4) exact
+  body f_r1#0 valid, volume 16256.176, cylinder 2, plane 3, torus 1
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p3)
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p4)
+    edge (f_r1/side/e_p1|f_r1/side/e_p2)
+    edge (f_r1/side/e_p2|f_r1/side/e_p3)
+    edge (f_r1/side/e_p4|f_r1/side/e_p5)
+    face f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)
+    face f_r1/side/e_p1
+    face f_r1/side/e_p2
+    face f_r1/side/e_p3
+    face f_r1/side/e_p4
+    face f_r1/side/e_p5
+== groove cut
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_r1 builtin/revolve built
+  feature f_fi1 builtin/fillet built
+    reference (f_r1/side/e_p3|f_r1/side/e_p4) exact
+  feature f_s2 builtin/sketch built
+  feature f_r2 builtin/revolve built
+  body f_r1#0 valid, volume 15904.317, cylinder 4, plane 5, torus 1
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p3)
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1])
+    edge (f_r1/side/e_p1|f_r1/side/e_p2)
+    edge (f_r1/side/e_p2|f_r1/side/e_p3)
+    edge (f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r2/side/e_g1)
+    edge (f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/side/e_p5)
+    edge (f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r2/side/e_g3)
+    edge (f_r2/side/e_g1|f_r2/side/e_g4)
+    edge (f_r2/side/e_g3|f_r2/side/e_g4)
+    face f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)
+    face f_r1/side/e_p1
+    face f_r1/side/e_p2
+    face f_r1/side/e_p3
+    face f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]
+    face f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]
+    face f_r1/side/e_p5
+    face f_r2/side/e_g1
+    face f_r2/side/e_g3
+    face f_r2/side/e_g4
+    former f_r1/side/e_p4 -> f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1] + f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]
+== three quarters of a turn
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_r1 builtin/revolve built
+  feature f_fi1 builtin/fillet built
+    reference (f_r1/side/e_p3|f_r1/side/e_p4) exact
+  feature f_s2 builtin/sketch built
+  feature f_r2 builtin/revolve built
+  body f_r1#0 valid, volume 11928.238, cylinder 4, plane 7, torus 1
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/cap-end)
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/cap-start)
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p3)
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1])
+    edge (f_r1/cap-end|f_r2/side/e_g1)
+    edge (f_r1/cap-end|f_r2/side/e_g3)
+    edge (f_r1/cap-end|f_r2/side/e_g4)
+    edge (f_r1/cap-start|f_r1/cap-end)
+    edge (f_r1/cap-start|f_r2/side/e_g1)
+    edge (f_r1/cap-start|f_r2/side/e_g3)
+    edge (f_r1/side/e_p1|f_r1/cap-end)
+    edge (f_r1/side/e_p1|f_r1/cap-start)
+    edge (f_r1/side/e_p1|f_r1/side/e_p2)
+    edge (f_r1/side/e_p2|f_r1/cap-end)
+    edge (f_r1/side/e_p2|f_r1/cap-start)
+    edge (f_r1/side/e_p2|f_r1/side/e_p3)
+    edge (f_r1/side/e_p3|f_r1/cap-end)
+    edge (f_r1/side/e_p3|f_r1/cap-start)
+    edge (f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r1/cap-end)
+    edge (f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r1/cap-start)
+    edge (f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r2/side/e_g1)
+    edge (f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/cap-end)
+    edge (f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/cap-start)
+    edge (f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/side/e_p5)
+    edge (f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r2/side/e_g3)
+    edge (f_r1/side/e_p5|f_r1/cap-end)
+    edge (f_r1/side/e_p5|f_r1/cap-start)
+    edge (f_r2/side/e_g1|f_r2/side/e_g4)
+    edge (f_r2/side/e_g3|f_r2/side/e_g4)
+    face f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)
+    face f_r1/cap-end
+    face f_r1/cap-start
+    face f_r1/side/e_p1
+    face f_r1/side/e_p2
+    face f_r1/side/e_p3
+    face f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]
+    face f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]
+    face f_r1/side/e_p5
+    face f_r2/side/e_g1
+    face f_r2/side/e_g3
+    face f_r2/side/e_g4
+    former f_r1/side/e_p4 -> f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1] + f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]
+    vertex <f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p3|f_r1/cap-end>
+    vertex <f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p3|f_r1/cap-start>
+    vertex <f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r1/cap-end>
+    vertex <f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r1/cap-start>
+    vertex <f_r1/cap-end|f_r2/side/e_g1|f_r2/side/e_g4>
+    vertex <f_r1/cap-end|f_r2/side/e_g3|f_r2/side/e_g4>
+    vertex <f_r1/cap-start|f_r2/side/e_g1|f_r2/side/e_g4>
+    vertex <f_r1/cap-start|f_r2/side/e_g3|f_r2/side/e_g4>
+    vertex <f_r1/side/e_p1|f_r1/cap-start|f_r1/cap-end>
+    vertex <f_r1/side/e_p1|f_r1/side/e_p2|f_r1/cap-end>
+    vertex <f_r1/side/e_p1|f_r1/side/e_p2|f_r1/cap-start>
+    vertex <f_r1/side/e_p2|f_r1/side/e_p3|f_r1/cap-end>
+    vertex <f_r1/side/e_p2|f_r1/side/e_p3|f_r1/cap-start>
+    vertex <f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r1/cap-end|f_r2/side/e_g1>
+    vertex <f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r1/cap-start|f_r2/side/e_g1>
+    vertex <f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/cap-end|f_r2/side/e_g3>
+    vertex <f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/cap-start|f_r2/side/e_g3>
+    vertex <f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/side/e_p5|f_r1/cap-end>
+    vertex <f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/side/e_p5|f_r1/cap-start>
+    vertex <f_r1/side/e_p5|f_r1/cap-start|f_r1/cap-end>
+== full turn again
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_r1 builtin/revolve built
+  feature f_fi1 builtin/fillet built
+    reference (f_r1/side/e_p3|f_r1/side/e_p4) exact
+  feature f_s2 builtin/sketch built
+  feature f_r2 builtin/revolve built
+  body f_r1#0 valid, volume 15904.317, cylinder 4, plane 5, torus 1
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p3)
+    edge (f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1])
+    edge (f_r1/side/e_p1|f_r1/side/e_p2)
+    edge (f_r1/side/e_p2|f_r1/side/e_p3)
+    edge (f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]|f_r2/side/e_g1)
+    edge (f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r1/side/e_p5)
+    edge (f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]|f_r2/side/e_g3)
+    edge (f_r2/side/e_g1|f_r2/side/e_g4)
+    edge (f_r2/side/e_g3|f_r2/side/e_g4)
+    face f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)
+    face f_r1/side/e_p1
+    face f_r1/side/e_p2
+    face f_r1/side/e_p3
+    face f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1]
+    face f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]
+    face f_r1/side/e_p5
+    face f_r2/side/e_g1
+    face f_r2/side/e_g3
+    face f_r2/side/e_g4
+    former f_r1/side/e_p4 -> f_r1/side/e_p4~[f_fi1/blend/(f_r1/side/e_p3|f_r1/side/e_p4)|f_r2/side/e_g1] + f_r1/side/e_p4~[f_r1/side/e_p5|f_r2/side/e_g3]

@@ -1,0 +1,20 @@
+[package]
+name = "collet-drawing"
+description = "Drawings: what a dimension on a view is attached to, and what it reads"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+collet-core.workspace = true
+collet-doc.workspace = true
+collet-kernel-api.workspace = true
+collet-naming.workspace = true
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+skrifa.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

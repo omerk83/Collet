@@ -1,0 +1,22 @@
+[package]
+name = "collet-export"
+description = "Drawing sheets written as PDF and DXF"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+collet-core.workspace = true
+collet-drawing.workspace = true
+collet-kernel-api.workspace = true
+dxf.workspace = true
+miniz_oxide.workspace = true
+pdf-writer.workspace = true
+skrifa.workspace = true
+subsetter.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

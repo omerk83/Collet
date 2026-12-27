@@ -1,0 +1,248 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Knob"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XZ"
+    },
+    "entities": [
+     {
+      "id": "e_p1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        20,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_p2",
+      "line": {
+       "from": [
+        20,
+        0
+       ],
+       "to": [
+        20,
+        15
+       ]
+      }
+     },
+     {
+      "id": "e_p3",
+      "line": {
+       "from": [
+        20,
+        15
+       ],
+       "to": [
+        0,
+        15
+       ]
+      }
+     },
+     {
+      "id": "e_p4",
+      "line": {
+       "from": [
+        0,
+        15
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ],
+    "constraints": [
+     {
+      "id": "c_1",
+      "coincident": [
+       "e_p1.end",
+       "e_p2.start"
+      ]
+     },
+     {
+      "id": "c_2",
+      "coincident": [
+       "e_p2.end",
+       "e_p3.start"
+      ]
+     },
+     {
+      "id": "c_3",
+      "coincident": [
+       "e_p3.end",
+       "e_p4.start"
+      ]
+     },
+     {
+      "id": "c_4",
+      "coincident": [
+       "e_p4.end",
+       "e_p1.start"
+      ]
+     }
+    ],
+    "dimensions": []
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/revolve",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "axis": {
+     "line": "e_p4"
+    },
+    "angle": "360 deg"
+   },
+   "name": "Body"
+  },
+  "as": "r1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/chamfer",
+   "definition": {
+    "edges": [
+     {
+      "edge": {
+       "between": [
+        "${r1.id}/side/e_p2",
+        "${r1.id}/side/e_p3"
+       ]
+      }
+     }
+    ],
+    "distance": "2 mm"
+   }
+  },
+  "as": "c1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_c",
+      "circle": {
+       "center": [
+        20,
+        0
+       ],
+       "radius": 3
+      }
+     }
+    ],
+    "constraints": [],
+    "dimensions": []
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s2.id"
+    },
+    "end": "through_all",
+    "operation": "cut"
+   },
+   "name": "Grip"
+  },
+  "as": "g1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/pattern",
+   "definition": {
+    "seed": "$g1.id",
+    "kind": "circular",
+    "count": "8",
+    "axis": "z",
+    "angle": "360 deg"
+   },
+   "name": "Grips"
+  },
+  "as": "p1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_c",
+      "circle": {
+       "center": [
+        0,
+        0
+       ],
+       "radius": 4
+      }
+     }
+    ],
+    "constraints": [],
+    "dimensions": []
+   }
+  },
+  "as": "s3"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s3.id"
+    },
+    "depth": "10 mm",
+    "operation": "cut"
+   },
+   "name": "Shaft bore"
+  },
+  "as": "e2"
+ }
+]

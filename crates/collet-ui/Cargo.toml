@@ -1,0 +1,32 @@
+[package]
+name = "collet-ui"
+description = "The window: docked panels around the 3D view. Rendering and input only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+collet-agent.workspace = true
+collet-app-core.workspace = true
+collet-core.workspace = true
+collet-plugin-host.workspace = true
+collet-sketch.workspace = true
+collet-viewport.workspace = true
+eframe.workspace = true
+egui_tiles.workspace = true
+egui_extras.workspace = true
+glam.workspace = true
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+rfd.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+collet-packages.workspace = true
+egui_kittest.workspace = true
+pollster.workspace = true
+
+[lints]
+workspace = true

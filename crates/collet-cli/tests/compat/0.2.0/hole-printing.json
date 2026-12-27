@@ -1,0 +1,41 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Printed bracket",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 33672.032,
+      "faces": 13
+     },
+     {
+      "volume": 226.289,
+      "faces": 3
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/printed-bracket/features/f_6nzzqwjj.hole.json": "{\n  \"format\": 1,\n  \"id\": \"f_6nzzqwjj\",\n  \"type\": \"builtin/hole\",\n  \"name\": \"Hole1\",\n  \"definition\": {\n    \"points\": {\n      \"sketch\": \"f_zrfagtkz\"\n    },\n    \"size\": \"M6\",\n    \"teardrop\": \"yes\"\n  }\n}\n",
+  "parts/printed-bracket/features/f_7eivmbxw.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_7eivmbxw\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch3\",\n  \"definition\": {\n    \"plane\": {\n      \"plane\": \"f_qdztycmb\"\n    },\n    \"entities\": [\n      {\"id\": \"e_h2\", \"point\": {\"at\": [45, 15]}},\n      {\"id\": \"e_h3\", \"point\": {\"at\": [30, 15]}}\n    ]\n  }\n}\n",
+  "parts/printed-bracket/features/f_arhvumnw.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_arhvumnw\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [60, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [60, 0], \"to\": [60, 30]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [60, 30], \"to\": [0, 30]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 30], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/printed-bracket/features/f_cbnpjs8s.hole.json": "{\n  \"format\": 1,\n  \"id\": \"f_cbnpjs8s\",\n  \"type\": \"builtin/hole\",\n  \"name\": \"Hole2\",\n  \"definition\": {\n    \"points\": {\n      \"sketch\": \"f_7eivmbxw\"\n    },\n    \"kind\": \"counterbore\",\n    \"size\": \"M5\",\n    \"plug\": \"3 mm\",\n    \"overrides\": {\n      \"e_h3\": {\n        \"kind\": \"pem\",\n        \"size\": \"M3\"\n      }\n    }\n  }\n}\n",
+  "parts/printed-bracket/features/f_qdztycmb.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_qdztycmb\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane1\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"20 mm\"\n  }\n}\n",
+  "parts/printed-bracket/features/f_z8tgkjzj.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_z8tgkjzj\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_arhvumnw\"\n    },\n    \"depth\": \"20 mm\"\n  }\n}\n",
+  "parts/printed-bracket/features/f_zrfagtkz.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_zrfagtkz\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XZ\"\n    },\n    \"entities\": [\n      {\"id\": \"e_h1\", \"point\": {\"at\": [15, 10]}}\n    ]\n  }\n}\n",
+  "parts/printed-bracket/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_b2865hpn\",\n  \"name\": \"Printed bracket\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_arhvumnw\",\n    \"f_z8tgkjzj\",\n    \"f_zrfagtkz\",\n    \"f_6nzzqwjj\",\n    \"f_qdztycmb\",\n    \"f_7eivmbxw\",\n    \"f_cbnpjs8s\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"hole-printing\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_b2865hpn\", \"kind\": \"part\", \"path\": \"parts/printed-bracket\"}\n  ]\n}\n"
+ }
+}

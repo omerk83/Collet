@@ -1,0 +1,33 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Countersinks plate",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 23550.752,
+      "faces": 9
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/countersinks-plate/features/f_hwxpzcaz.plane.json": "{\n  \"format\": 1,\n  \"id\": \"f_hwxpzcaz\",\n  \"type\": \"builtin/plane\",\n  \"name\": \"Plane1\",\n  \"definition\": {\n    \"kind\": \"offset\",\n    \"plane\": [\n      {\"datum\": \"XY\"}\n    ],\n    \"distance\": \"10 mm\"\n  }\n}\n",
+  "parts/countersinks-plate/features/f_nv6awxyk.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_nv6awxyk\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_y9hkwt54\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/countersinks-plate/features/f_p9hm772j.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_p9hm772j\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"plane\": \"f_hwxpzcaz\"\n    },\n    \"entities\": [\n      {\"id\": \"e_h1\", \"point\": {\"at\": [30, 20]}}\n    ]\n  }\n}\n",
+  "parts/countersinks-plate/features/f_u6j52eru.hole.json": "{\n  \"format\": 1,\n  \"id\": \"f_u6j52eru\",\n  \"type\": \"builtin/hole\",\n  \"name\": \"Hole1\",\n  \"definition\": {\n    \"points\": {\n      \"sketch\": \"f_p9hm772j\"\n    },\n    \"size\": \"M6\",\n    \"fit\": \"loose\",\n    \"near_sink\": \"11 mm\",\n    \"far_sink\": \"9 mm\"\n  }\n}\n",
+  "parts/countersinks-plate/features/f_y9hkwt54.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_y9hkwt54\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [60, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [60, 0], \"to\": [60, 40]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [60, 40], \"to\": [0, 40]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 40], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/countersinks-plate/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_gebbtq4f\",\n  \"name\": \"Countersinks plate\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_y9hkwt54\",\n    \"f_nv6awxyk\",\n    \"f_hwxpzcaz\",\n    \"f_p9hm772j\",\n    \"f_u6j52eru\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"hole-sinks\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_gebbtq4f\", \"kind\": \"part\", \"path\": \"parts/countersinks-plate\"}\n  ]\n}\n"
+ }
+}

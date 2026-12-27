@@ -1,0 +1,102 @@
+[
+  {
+    "command": "part.create",
+    "params": {
+      "name": "Drafted block"
+    },
+    "as": "part"
+  },
+  {
+    "command": "parameter.set",
+    "params": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "20 mm"
+    }
+  },
+  {
+    "command": "feature.create",
+    "params": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "definition": {
+        "plane": {
+          "datum": "XY"
+        },
+        "entities": [
+          { "id": "e_a1", "line": { "from": [0, 0], "to": [40, 0] } },
+          { "id": "e_a2", "line": { "from": [40, 0], "to": [40, 30] } },
+          { "id": "e_a3", "line": { "from": [40, 30], "to": [0, 30] } },
+          { "id": "e_a4", "line": { "from": [0, 30], "to": [0, 0] } }
+        ]
+      }
+    },
+    "as": "s1"
+  },
+  {
+    "command": "feature.create",
+    "params": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "definition": {
+        "profile": {
+          "sketch": "$s1.id"
+        },
+        "depth": "height"
+      }
+    },
+    "as": "e1"
+  },
+  {
+    "command": "feature.create",
+    "params": {
+      "part": "$part.id",
+      "type": "builtin/draft",
+      "definition": {
+        "neutral": [{ "face": "${e1.id}/cap-start" }],
+        "faces": [
+          { "face": "${e1.id}/side/e_a1" },
+          { "face": "${e1.id}/side/e_a2" },
+          { "face": "${e1.id}/side/e_a3" },
+          { "face": "${e1.id}/side/e_a4" }
+        ],
+        "angle": "5 deg"
+      }
+    },
+    "as": "d1"
+  },
+  {
+    "check": "40x30x20 block drafted 5 deg from bottom face"
+  },
+  {
+    "command": "parameter.set",
+    "params": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "30 mm"
+    }
+  },
+  {
+    "check": "height 30, drafted faces and neutral plane re-resolve"
+  },
+  {
+    "command": "feature.edit",
+    "params": {
+      "part": "$part.id",
+      "id": "$d1.id",
+      "definition": {
+        "neutral": [{ "face": "${e1.id}/cap-start" }],
+        "faces": [
+          { "face": "${e1.id}/side/e_a1" },
+          { "face": "${e1.id}/side/e_a2" },
+          { "face": "${e1.id}/side/e_a3" },
+          { "face": "${e1.id}/side/e_a4" }
+        ],
+        "angle": "8 deg"
+      }
+    }
+  },
+  {
+    "check": "angle 8 deg"
+  }
+]

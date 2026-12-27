@@ -1,0 +1,290 @@
+{
+ "id": "boss-ring-disc",
+ "title": "Disc with a ring of bosses",
+ "prompt": "Model a disc 40 mm in diameter and 4 mm thick, its axis on Z through the origin, standing on the XY plane. On its top face stand 4 round bosses 4 mm in diameter and 3 mm high, on a 24 mm diameter circle, the first at x = 12 mm, y = 0. Build it as one boss and a circular pattern of it around Z over 360 degrees. Make these named parameters, with these names, so that I can edit them later: diameter = 40 mm, thickness = 4 mm, boss_d = 4 mm, boss_h = 3 mm.",
+ "expect": {
+  "volume": 5177.34469311598,
+  "surfaces": {
+   "plane": 6,
+   "cylinder": 5
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "diameter",
+   "value": 40.0
+  },
+  {
+   "name": "thickness",
+   "value": 4.0
+  },
+  {
+   "name": "boss_d",
+   "value": 4.0
+  },
+  {
+   "name": "boss_h",
+   "value": 3.0
+  }
+ ],
+ "edit": {
+  "name": "boss_h",
+  "expr": "6 mm",
+  "volume": 5328.141140488289
+ },
+ "replay": [
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Disc with a ring of bosses"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "diameter",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "thickness",
+      "expr": "4 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "boss_d",
+      "expr": "4 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "boss_h",
+      "expr": "3 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Disc sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 2
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "diameter"
+        }
+       ]
+      }
+     },
+     "as": "s1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Disc",
+      "definition": {
+       "profile": {
+        "sketch": "$s1.id"
+       },
+       "depth": "thickness",
+       "operation": "new"
+      }
+     },
+     "as": "x1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/plane",
+      "name": "Top plane",
+      "definition": {
+       "kind": "offset",
+       "plane": [
+        {
+         "datum": "XY"
+        }
+       ],
+       "distance": "thickness"
+      }
+     },
+     "as": "p1"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Boss sketch",
+      "definition": {
+       "plane": {
+        "plane": "$p1.id"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           12,
+           0
+          ],
+          "radius": 2
+         }
+        }
+       ],
+       "constraints": [],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "boss_d"
+        },
+        {
+         "id": "c_cx",
+         "distance": {
+          "of": [
+           "origin",
+           "e_c1.center"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "12 mm"
+        }
+       ]
+      }
+     },
+     "as": "s2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Boss",
+      "definition": {
+       "profile": {
+        "sketch": "$s2.id"
+       },
+       "depth": "boss_h",
+       "operation": "join"
+      }
+     },
+     "as": "x2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/pattern",
+      "name": "Boss ring",
+      "definition": {
+       "seed": "$x2.id",
+       "kind": "circular",
+       "count": "4",
+       "axis": "z",
+       "angle": "360 deg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

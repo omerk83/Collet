@@ -1,0 +1,84 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Component ids in tree order.",
+      "default": []
+    },
+    "mates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Mate ids in solve order.",
+      "default": []
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Pattern ids in tree order."
+    },
+    "explode": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExplodeStep"
+      },
+      "description": "The exploded view."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name"
+  ],
+  "additionalProperties": true,
+  "description": "`<assembly>/assembly.json`.",
+  "title": "AssemblyFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ExplodeStep": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The components it moves."
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "How far, in the assembly, in millimetres."
+        }
+      },
+      "required": [
+        "components",
+        "offset"
+      ],
+      "description": "One step of an exploded view: components drawn away from where they sit."
+    }
+  }
+}

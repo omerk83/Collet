@@ -1,0 +1,29 @@
+{
+ "expect": {
+  "clean": false,
+  "parts": [
+   {
+    "name": "Curves",
+    "clean": false,
+    "status": [
+     "built",
+     "built",
+     "error"
+    ],
+    "bodies": [
+     {
+      "volume": 8190.292,
+      "faces": 7
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/curves/features/f_3unmwuyg.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_3unmwuyg\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_pkj9kvk4\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/curves/features/f_6bsjedc3.fillet.json": "{\n  \"format\": 1,\n  \"id\": \"f_6bsjedc3\",\n  \"type\": \"builtin/fillet\",\n  \"name\": \"Fillet1\",\n  \"definition\": {\n    \"edges\": [\n      {\"edge\": {\"between\": [\"f_x1/side/e_1\", \"f_x1/side/e_2\"]}}\n    ],\n    \"radius\": \"2 mm\"\n  }\n}\n",
+  "parts/curves/features/f_pkj9kvk4.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_pkj9kvk4\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_1\", \"line\": {\"from\": [0, 0], \"to\": [40, 0]}},\n      {\"id\": \"e_2\", \"line\": {\"from\": [40, 0], \"to\": [40, 20]}},\n      {\"id\": \"e_s\", \"spline\": {\"points\": [[40, 20], [30, 25], [10, 25], [0, 20]]}},\n      {\"id\": \"e_4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}},\n      {\"id\": \"e_e\", \"ellipse\": {\"center\": [20, 10], \"major\": [30, 10], \"minor\": [20, 15]}}\n    ]\n  }\n}\n",
+  "parts/curves/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_7pvafhuc\",\n  \"name\": \"Curves\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_pkj9kvk4\",\n    \"f_3unmwuyg\",\n    \"f_6bsjedc3\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"curve-profiles\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_7pvafhuc\", \"kind\": \"part\", \"path\": \"parts/curves\"}\n  ]\n}\n"
+ }
+}

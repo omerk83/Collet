@@ -1,0 +1,174 @@
+== imported
+part d_part
+  feature f_imp builtin/import built
+  body f_imp#0 valid, volume 8000.000, plane 6
+    edge (f_imp/imported/#2764911537|f_imp/imported/#3069667103)
+    edge (f_imp/imported/#2764911537|f_imp/imported/#4228723267)
+    edge (f_imp/imported/#3069667103|f_imp/imported/#4228723267)
+    edge (f_imp/imported/#625569977|f_imp/imported/#2764911537)
+    edge (f_imp/imported/#625569977|f_imp/imported/#4228723267)
+    edge (f_imp/imported/#625569977|f_imp/imported/#690354049)
+    edge (f_imp/imported/#625569977|f_imp/imported/#897722150)
+    edge (f_imp/imported/#690354049|f_imp/imported/#3069667103)
+    edge (f_imp/imported/#690354049|f_imp/imported/#4228723267)
+    edge (f_imp/imported/#690354049|f_imp/imported/#897722150)
+    edge (f_imp/imported/#897722150|f_imp/imported/#2764911537)
+    edge (f_imp/imported/#897722150|f_imp/imported/#3069667103)
+    face f_imp/imported/#2764911537
+    face f_imp/imported/#3069667103
+    face f_imp/imported/#4228723267
+    face f_imp/imported/#625569977
+    face f_imp/imported/#690354049
+    face f_imp/imported/#897722150
+    vertex <f_imp/imported/#2764911537|f_imp/imported/#3069667103|f_imp/imported/#4228723267>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#2764911537|f_imp/imported/#4228723267>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#690354049|f_imp/imported/#4228723267>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#690354049|f_imp/imported/#897722150>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#897722150|f_imp/imported/#2764911537>
+    vertex <f_imp/imported/#690354049|f_imp/imported/#3069667103|f_imp/imported/#4228723267>
+    vertex <f_imp/imported/#690354049|f_imp/imported/#897722150|f_imp/imported/#3069667103>
+    vertex <f_imp/imported/#897722150|f_imp/imported/#2764911537|f_imp/imported/#3069667103>
+== chamfered the bottom
+part d_part
+  feature f_imp builtin/import built
+  feature f_chamfer builtin/chamfer built
+    reference f_imp/imported/#897722150 exact
+  body f_imp#0 valid, volume 7941.333, plane 10
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150))
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537))
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_imp/imported/#625569977)
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103))
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#690354049)
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103))
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#2764911537)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#3069667103)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150)
+    edge (f_imp/imported/#2764911537|f_imp/imported/#3069667103)
+    edge (f_imp/imported/#2764911537|f_imp/imported/#4228723267)
+    edge (f_imp/imported/#3069667103|f_imp/imported/#4228723267)
+    edge (f_imp/imported/#625569977|f_imp/imported/#2764911537)
+    edge (f_imp/imported/#625569977|f_imp/imported/#4228723267)
+    edge (f_imp/imported/#625569977|f_imp/imported/#690354049)
+    edge (f_imp/imported/#690354049|f_imp/imported/#3069667103)
+    edge (f_imp/imported/#690354049|f_imp/imported/#4228723267)
+    face f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)
+    face f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)
+    face f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)
+    face f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)
+    face f_imp/imported/#2764911537
+    face f_imp/imported/#3069667103
+    face f_imp/imported/#4228723267
+    face f_imp/imported/#625569977
+    face f_imp/imported/#690354049
+    face f_imp/imported/#897722150
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#625569977|f_imp/imported/#690354049>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#625569977|f_imp/imported/#2764911537>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#690354049|f_imp/imported/#3069667103>
+    vertex <f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#2764911537|f_imp/imported/#3069667103>
+    vertex <f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150>
+    vertex <f_imp/imported/#2764911537|f_imp/imported/#3069667103|f_imp/imported/#4228723267>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#2764911537|f_imp/imported/#4228723267>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#690354049|f_imp/imported/#4228723267>
+    vertex <f_imp/imported/#690354049|f_imp/imported/#3069667103|f_imp/imported/#4228723267>
+== file replaced by the taller block
+part d_part
+  feature f_imp builtin/import built
+  feature f_chamfer builtin/chamfer built
+    reference f_imp/imported/#897722150 exact
+  body f_imp#0 valid, volume 9541.333, plane 10
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150))
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537))
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_imp/imported/#625569977)
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103))
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#690354049)
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103))
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#2764911537)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#3069667103)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150)
+    edge (f_imp/imported/#1699757688|f_imp/imported/#2764911537)
+    edge (f_imp/imported/#1699757688|f_imp/imported/#3069667103)
+    edge (f_imp/imported/#2764911537|f_imp/imported/#3069667103)
+    edge (f_imp/imported/#625569977|f_imp/imported/#1699757688)
+    edge (f_imp/imported/#625569977|f_imp/imported/#2764911537)
+    edge (f_imp/imported/#625569977|f_imp/imported/#690354049)
+    edge (f_imp/imported/#690354049|f_imp/imported/#1699757688)
+    edge (f_imp/imported/#690354049|f_imp/imported/#3069667103)
+    face f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)
+    face f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)
+    face f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)
+    face f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)
+    face f_imp/imported/#1699757688
+    face f_imp/imported/#2764911537
+    face f_imp/imported/#3069667103
+    face f_imp/imported/#625569977
+    face f_imp/imported/#690354049
+    face f_imp/imported/#897722150
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#625569977|f_imp/imported/#690354049>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#625569977|f_imp/imported/#2764911537>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#690354049|f_imp/imported/#3069667103>
+    vertex <f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#2764911537|f_imp/imported/#3069667103>
+    vertex <f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150>
+    vertex <f_imp/imported/#1699757688|f_imp/imported/#2764911537|f_imp/imported/#3069667103>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#1699757688|f_imp/imported/#2764911537>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#690354049|f_imp/imported/#1699757688>
+    vertex <f_imp/imported/#690354049|f_imp/imported/#1699757688|f_imp/imported/#3069667103>
+== after undo and redo
+part d_part
+  feature f_imp builtin/import built
+  feature f_chamfer builtin/chamfer built
+    reference f_imp/imported/#897722150 exact
+  body f_imp#0 valid, volume 9541.333, plane 10
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150))
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537))
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_imp/imported/#625569977)
+    edge (f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103))
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#690354049)
+    edge (f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103))
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#2764911537)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#897722150)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#3069667103)
+    edge (f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150)
+    edge (f_imp/imported/#1699757688|f_imp/imported/#2764911537)
+    edge (f_imp/imported/#1699757688|f_imp/imported/#3069667103)
+    edge (f_imp/imported/#2764911537|f_imp/imported/#3069667103)
+    edge (f_imp/imported/#625569977|f_imp/imported/#1699757688)
+    edge (f_imp/imported/#625569977|f_imp/imported/#2764911537)
+    edge (f_imp/imported/#625569977|f_imp/imported/#690354049)
+    edge (f_imp/imported/#690354049|f_imp/imported/#1699757688)
+    edge (f_imp/imported/#690354049|f_imp/imported/#3069667103)
+    face f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)
+    face f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)
+    face f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)
+    face f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)
+    face f_imp/imported/#1699757688
+    face f_imp/imported/#2764911537
+    face f_imp/imported/#3069667103
+    face f_imp/imported/#625569977
+    face f_imp/imported/#690354049
+    face f_imp/imported/#897722150
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#625569977|f_imp/imported/#690354049>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#625569977|f_imp/imported/#2764911537>
+    vertex <f_chamfer/blend/(f_imp/imported/#625569977|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#690354049|f_imp/imported/#3069667103>
+    vertex <f_chamfer/blend/(f_imp/imported/#690354049|f_imp/imported/#897722150)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150>
+    vertex <f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#2764911537|f_imp/imported/#3069667103>
+    vertex <f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#2764911537)|f_chamfer/blend/(f_imp/imported/#897722150|f_imp/imported/#3069667103)|f_imp/imported/#897722150>
+    vertex <f_imp/imported/#1699757688|f_imp/imported/#2764911537|f_imp/imported/#3069667103>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#1699757688|f_imp/imported/#2764911537>
+    vertex <f_imp/imported/#625569977|f_imp/imported/#690354049|f_imp/imported/#1699757688>
+    vertex <f_imp/imported/#690354049|f_imp/imported/#1699757688|f_imp/imported/#3069667103>

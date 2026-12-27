@@ -1,0 +1,94 @@
+[
+  {
+    "command": "part.create",
+    "params": {"name": "Thin wall"},
+    "as": "part"
+  },
+  {
+    "command": "feature.create",
+    "params": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "definition": {
+        "plane": {"datum": "XY"},
+        "entities": [
+          {"id": "e_a1", "line": {"from": [0, 0], "to": [40, 0]}},
+          {"id": "e_a2", "line": {"from": [40, 0], "to": [40, 30]}},
+          {"id": "e_a3", "line": {"from": [40, 30], "to": [0, 30]}},
+          {"id": "e_a4", "line": {"from": [0, 30], "to": [0, 0]}}
+        ],
+        "constraints": [
+          {"id": "c_j0", "coincident": ["e_a1.end", "e_a2.start"]},
+          {"id": "c_j1", "coincident": ["e_a2.end", "e_a3.start"]},
+          {"id": "c_j2", "coincident": ["e_a3.end", "e_a4.start"]},
+          {"id": "c_j3", "coincident": ["e_a4.end", "e_a1.start"]},
+          {"id": "c_o0", "horizontal": ["e_a1"]},
+          {"id": "c_o1", "vertical": ["e_a2"]},
+          {"id": "c_o2", "horizontal": ["e_a3"]},
+          {"id": "c_o3", "vertical": ["e_a4"]},
+          {"id": "c_p0", "vertical": ["origin", "e_a1.start"]},
+          {"id": "c_p1", "horizontal": ["origin", "e_a1.start"]}
+        ],
+        "dimensions": [
+          {"id": "c_w", "distance": {"of": ["e_a1"]}, "value": "40 mm"},
+          {"id": "c_h", "distance": {"of": ["e_a2"]}, "value": "30 mm"}
+        ]
+      }
+    },
+    "as": "s1"
+  },
+  {
+    "command": "feature.create",
+    "params": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "definition": {
+        "profile": {"sketch": "$s1.id"},
+        "depth": "10 mm",
+        "thin": "mid",
+        "thickness": "2 mm"
+      }
+    },
+    "as": "x1"
+  },
+  {
+    "check": "a 40 by 30 wall, 2 mm thick about the sketch, 10 deep",
+    "volume": 2800.0
+  },
+  {
+    "command": "feature.edit",
+    "params": {
+      "part": "$part.id",
+      "id": "$s1.id",
+      "definition": {
+        "plane": {"datum": "XY"},
+        "entities": [
+          {"id": "e_a1", "line": {"from": [0, 0], "to": [40, 0]}},
+          {"id": "e_a2", "line": {"from": [40, 0], "to": [40, 30]}},
+          {"id": "e_a3", "line": {"from": [40, 30], "to": [0, 30]}},
+          {"id": "e_a4", "line": {"from": [0, 30], "to": [0, 0]}}
+        ],
+        "constraints": [
+          {"id": "c_j0", "coincident": ["e_a1.end", "e_a2.start"]},
+          {"id": "c_j1", "coincident": ["e_a2.end", "e_a3.start"]},
+          {"id": "c_j2", "coincident": ["e_a3.end", "e_a4.start"]},
+          {"id": "c_j3", "coincident": ["e_a4.end", "e_a1.start"]},
+          {"id": "c_o0", "horizontal": ["e_a1"]},
+          {"id": "c_o1", "vertical": ["e_a2"]},
+          {"id": "c_o2", "horizontal": ["e_a3"]},
+          {"id": "c_o3", "vertical": ["e_a4"]},
+          {"id": "c_p0", "vertical": ["origin", "e_a1.start"]},
+          {"id": "c_p1", "horizontal": ["origin", "e_a1.start"]}
+        ],
+        "dimensions": [
+          {"id": "c_w", "distance": {"of": ["e_a1"]}, "value": "50 mm"},
+          {"id": "c_h", "distance": {"of": ["e_a2"]}, "value": "30 mm"}
+        ]
+      }
+    }
+  },
+  {
+    "check": "the width dimension is now 50 mm",
+    "volume": 3200.0
+  }
+]

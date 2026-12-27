@@ -1,0 +1,199 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "projection": {
+      "type": "string",
+      "description": "`third_angle` or `first_angle`."
+    },
+    "model": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ViewSource"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Property"
+      }
+    },
+    "tolerances": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Tolerances"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The general tolerances; left out for the built-in ones."
+    },
+    "sheets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Sheet ids in tab order.",
+      "default": []
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "View ids in tree order.",
+      "default": []
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Dimension ids in the order they were added."
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Table ids in the order they were added."
+    },
+    "balloons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Balloon ids in the order they were added."
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Annotation ids in the order they were added."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "projection"
+  ],
+  "additionalProperties": true,
+  "description": "`<drawing>/drawing.json`.",
+  "title": "DrawingFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ViewSource": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The file, relative to the folder of the drawing, with `/`; `None` for a document of\nthe drawing's own project."
+        },
+        "document": {
+          "type": "string",
+          "description": "Which document of that file."
+        },
+        "configuration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The configuration shown; `None` is Default."
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "additionalProperties": true,
+      "description": "What a drawing or a view shows: a part or assembly, in this project or another file."
+    },
+    "Property": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The property's name, unique in its part."
+        },
+        "value": {
+          "type": "string",
+          "description": "The value as entered. A value starting with `=` is an expression over the part's\nparameters."
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "One of [`PROPERTY_KINDS`]; text if absent."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "value"
+      ],
+      "additionalProperties": true,
+      "description": "A custom property of a part (ADR-0041): a named value such as a part number or a finish."
+    },
+    "Tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mm": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Millimetre drawings: for sizes written `X`, `X.X` and `X.XX`, in millimetres."
+        },
+        "inch": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Inch drawings: for sizes written `.X`, `.XX` and `.XXX`, in inches."
+        },
+        "angle": {
+          "type": "number",
+          "format": "double",
+          "description": "For angles, in degrees."
+        }
+      },
+      "required": [
+        "mm",
+        "inch",
+        "angle"
+      ],
+      "description": "The general tolerances a title block states, for sizes that give none of their own: how\nfar a size may be off, by the decimals it is written with."
+    }
+  }
+}

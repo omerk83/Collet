@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc b51ff7747e7f3b6f9855507c9216cefb5a16cfc3ad27c685908b602513f4f651 # shrinks to steps = [Step { fates: [Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep], new: [0], edges: [] }, Step { fates: [Split, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep], new: [2, 2], edges: [] }, Step { fates: [Split, Keep, Merge, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep], new: [], edges: [] }, Step { fates: [Keep, Keep, Split, Drop, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep], new: [], edges: [] }]
+cc a03fce757144b4bb7b83fe1deb799f7b3741fc64817ff834a762080d8553492a # shrinks to steps = [Step { fates: [Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep], new: [2, 0], edges: [] }, Step { fates: [Split, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep], new: [0], edges: [] }, Step { fates: [Keep, Split, Merge, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep], new: [0], edges: [(1895, 42077), (5236, 18383)] }, Step { fates: [Keep, Split, Merge, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep, Keep], new: [], edges: [] }]

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "f_7kq2m9xa",
+  "type": "builtin/sketch",
+  "name": "Sketch1",
+  "definition": {
+    "plane": {
+      "datum": "XY"
+    },
+    "entities": [
+      {"id": "e_a1", "line": {"from": [0, 0], "to": [40, 0]}},
+      {"id": "e_a2", "line": {"from": [40, 0], "to": [40, 20]}},
+      {"id": "e_a3", "line": {"from": [40, 20], "to": [0, 20]}},
+      {"id": "e_a4", "line": {"from": [0, 20], "to": [0, 0]}}
+    ],
+    "dimensions": [
+      {"id": "c_d1", "distance": {"of": ["e_a1"]}, "value": "width"},
+      {"id": "c_d2", "distance": {"of": ["e_a2"]}, "value": "20 mm"}
+    ]
+  }
+}

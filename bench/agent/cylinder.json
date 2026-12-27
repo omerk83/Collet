@@ -1,0 +1,148 @@
+{
+ "id": "cylinder",
+ "title": "Cylinder",
+ "prompt": "Model a cylinder 30 mm in diameter and 40 mm high, its axis on Z through the origin, standing on the XY plane. Make these named parameters, with these names, so that I can edit them later: diameter = 30 mm, height = 40 mm.",
+ "expect": {
+  "volume": 28274.333882308136,
+  "surfaces": {
+   "plane": 2,
+   "cylinder": 1
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "diameter",
+   "value": 30
+  },
+  {
+   "name": "height",
+   "value": 40
+  }
+ ],
+ "edit": {
+  "name": "diameter",
+  "expr": "50 mm",
+  "volume": 78539.81633974484
+ },
+ "replay": [
+  {
+   "say": "A circle sketch and an extrude.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Cylinder"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "diameter",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "40 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Cylinder sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_c1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_co",
+         "coincident": [
+          "origin",
+          "e_c1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_cd",
+         "diameter": {
+          "of": [
+           "e_c1"
+          ]
+         },
+         "value": "diameter"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Cylinder",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "depth": "height",
+       "operation": "new"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+# The script engine as a WebAssembly module (ADR-0065). Not part of the workspace: it is built
+# for wasm32-wasip1 by `cargo xtask guest`, and the result, ../guest.wasm, is committed.
+[package]
+name = "collet-script-guest"
+description = "QuickJS compiled to WebAssembly, run by collet-script inside wasmtime"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+rquickjs = { version = "=0.14.0", default-features = false, features = ["std", "loader"] }
+serde_json = "1.0"
+libm = "0.2"
+
+[profile.release]
+opt-level = 2
+lto = true
+panic = "abort"
+strip = true
+codegen-units = 1
+
+[workspace]

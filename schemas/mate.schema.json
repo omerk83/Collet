@@ -1,0 +1,164 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "name": {
+      "type": "string",
+      "description": "The label in the tree, such as `Concentric1`."
+    },
+    "kind": {
+      "type": "string",
+      "description": "One of [`MATE_KINDS`]."
+    },
+    "a": {
+      "$ref": "#/$defs/Element",
+      "description": "The first element."
+    },
+    "b": {
+      "$ref": "#/$defs/Element",
+      "description": "The second element."
+    },
+    "more": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Element"
+      },
+      "description": "Further elements of the kinds that join more than two things: the other wall of the\ngroove and the other face of the tab (`width`), the plane of symmetry (`symmetric`),\nthe two faces in contact and then the two limit faces (`hinge`), the other end of the\nslot (`slot`), the further edges of the outline (`cam`, `path`)."
+    },
+    "alignment": {
+      "type": "string",
+      "description": "One of [`ALIGNMENTS`]; kept so that a solve never flips a part by chance."
+    },
+    "value": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The distance or angle, as an expression with a unit; for a `slot`, where the pin sits\nin percent of the slot; for a `gear`, the turns of `b` for one turn of `a`; for a\n`rack_pinion`, the pinion's pitch diameter; for a `screw`, the travel per turn."
+    },
+    "min": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The smallest distance or angle of a limit mate, or the start of a hinge's swing."
+    },
+    "max": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The largest, given with `min`."
+    },
+    "offset": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Pose"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "For a lock mate, the pose of `b` in the frame of `a` when it was made."
+    },
+    "suppressed": {
+      "type": "boolean",
+      "description": "A suppressed mate does not hold.",
+      "default": false
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "kind",
+    "a",
+    "b",
+    "alignment"
+  ],
+  "additionalProperties": true,
+  "description": "`<assembly>/mates/<id>.json`.",
+  "title": "MateFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Element": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The chain of component ids from the assembly down to the part; empty for a datum of the\nassembly itself.",
+          "default": []
+        },
+        "face": {
+          "description": "A face name."
+        },
+        "edge": {
+          "description": "An edge name."
+        },
+        "vertex": {
+          "description": "A vertex name."
+        },
+        "datum": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "`XY`, `XZ`, `YZ` or `origin`."
+        },
+        "feature": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A reference plane, axis or point feature of the part, by id."
+        },
+        "body": {
+          "description": "The body a face, edge or vertex was picked on (ADR-0022)."
+        }
+      },
+      "additionalProperties": true,
+      "description": "One side of a mate: the geometry of one copy of a part (ADR-0049). Exactly one of\n`face`, `edge`, `vertex`, `datum` and `feature` is set."
+    },
+    "Pose": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Translation."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Unit quaternion `w, x, y, z`."
+        }
+      },
+      "required": [
+        "position",
+        "rotation"
+      ],
+      "description": "Where a component sits: a rotation (unit quaternion `w, x, y, z`) about the origin, then a\ntranslation in millimetres."
+    }
+  }
+}

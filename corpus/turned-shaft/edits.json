@@ -1,0 +1,16 @@
+[
+  {"command": "part.create", "params": {"name": "Shaft"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_p1", "line": {"from": [0, 0], "to": [15, 0]}}, {"id": "e_p2", "line": {"from": [15, 0], "to": [15, 6]}}, {"id": "e_p3", "line": {"from": [15, 6], "to": [8, 6]}}, {"id": "e_p4", "line": {"from": [8, 6], "to": [8, 40]}}, {"id": "e_p5", "line": {"from": [8, 40], "to": [0, 40]}}, {"id": "e_p6", "line": {"from": [0, 40], "to": [0, 0]}}]}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/revolve", "definition": {"profile": {"sketch": "$s1.id"}, "axis": {"line": "e_p6"}, "angle": "360 deg"}}, "as": "r1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/fillet", "definition": {"edges": [{"edge": {"between": ["f_r1/side/e_p3", "f_r1/side/e_p4"]}}], "radius": "2 mm"}}, "as": "fi1"},
+  {"check": "shaft with the step rounded", "volume": 11122.813440413434},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$s1.id", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_p1", "line": {"from": [0, 0], "to": [18, 0]}}, {"id": "e_p2", "line": {"from": [18, 0], "to": [18, 10]}}, {"id": "e_p3", "line": {"from": [18, 10], "to": [8, 10]}}, {"id": "e_p4", "line": {"from": [8, 10], "to": [8, 40]}}, {"id": "e_p5", "line": {"from": [8, 40], "to": [0, 40]}}, {"id": "e_p6", "line": {"from": [0, 40], "to": [0, 0]}}]}}},
+  {"check": "collar wider and taller", "volume": 16256.175836379156},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_g1", "line": {"from": [6, 20], "to": [9, 20]}}, {"id": "e_g2", "line": {"from": [9, 20], "to": [9, 24]}}, {"id": "e_g3", "line": {"from": [9, 24], "to": [6, 24]}}, {"id": "e_g4", "line": {"from": [6, 24], "to": [6, 20]}}, {"id": "e_c1", "line": {"from": [0, 0], "to": [0, 40]}, "construction": true}]}}, "as": "s2"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/revolve", "definition": {"profile": {"sketch": "$s2.id"}, "axis": {"line": "e_c1"}, "angle": "360 deg", "operation": "cut"}}, "as": "r2"},
+  {"check": "groove cut", "volume": 15904.317459177098},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$r1.id", "definition": {"profile": {"sketch": "$s1.id"}, "axis": {"line": "e_p6"}, "angle": "270 deg"}}},
+  {"check": "three quarters of a turn", "volume": 11928.238094382825},
+  {"undo": true},
+  {"check": "full turn again", "volume": 15904.317459177098}
+]

@@ -1,0 +1,127 @@
+== a twisted square bar keeps its section
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_s2 builtin/sketch built
+  feature f_w1 builtin/sweep built
+  body f_w1#0 valid, volume 320.000, other 4, plane 2
+    edge (f_w1/side/e_q1|f_w1/cap-end)
+    edge (f_w1/side/e_q1|f_w1/cap-start)
+    edge (f_w1/side/e_q1|f_w1/side/e_q2)
+    edge (f_w1/side/e_q1|f_w1/side/e_q4)
+    edge (f_w1/side/e_q2|f_w1/cap-end)
+    edge (f_w1/side/e_q2|f_w1/cap-start)
+    edge (f_w1/side/e_q2|f_w1/side/e_q3)
+    edge (f_w1/side/e_q3|f_w1/cap-end)
+    edge (f_w1/side/e_q3|f_w1/cap-start)
+    edge (f_w1/side/e_q3|f_w1/side/e_q4)
+    edge (f_w1/side/e_q4|f_w1/cap-end)
+    edge (f_w1/side/e_q4|f_w1/cap-start)
+    face f_w1/cap-end
+    face f_w1/cap-start
+    face f_w1/side/e_q1
+    face f_w1/side/e_q2
+    face f_w1/side/e_q3
+    face f_w1/side/e_q4
+    vertex <f_w1/side/e_q1|f_w1/side/e_q2|f_w1/cap-end>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q2|f_w1/cap-start>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q4|f_w1/cap-end>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q4|f_w1/cap-start>
+    vertex <f_w1/side/e_q2|f_w1/side/e_q3|f_w1/cap-end>
+    vertex <f_w1/side/e_q2|f_w1/side/e_q3|f_w1/cap-start>
+    vertex <f_w1/side/e_q3|f_w1/side/e_q4|f_w1/cap-end>
+    vertex <f_w1/side/e_q3|f_w1/side/e_q4|f_w1/cap-start>
+== a guide curve grows a round bar into a frustum
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_s2 builtin/sketch built
+  feature f_w1 builtin/sweep built
+  feature f_s3 builtin/sketch built
+  feature f_s4 builtin/sketch built
+  feature f_s5 builtin/sketch built
+  feature f_w2 builtin/sweep built
+  body f_w1#0 valid, volume 320.000, other 4, plane 2
+    edge (f_w1/side/e_q1|f_w1/cap-end)
+    edge (f_w1/side/e_q1|f_w1/cap-start)
+    edge (f_w1/side/e_q1|f_w1/side/e_q2)
+    edge (f_w1/side/e_q1|f_w1/side/e_q4)
+    edge (f_w1/side/e_q2|f_w1/cap-end)
+    edge (f_w1/side/e_q2|f_w1/cap-start)
+    edge (f_w1/side/e_q2|f_w1/side/e_q3)
+    edge (f_w1/side/e_q3|f_w1/cap-end)
+    edge (f_w1/side/e_q3|f_w1/cap-start)
+    edge (f_w1/side/e_q3|f_w1/side/e_q4)
+    edge (f_w1/side/e_q4|f_w1/cap-end)
+    edge (f_w1/side/e_q4|f_w1/cap-start)
+    face f_w1/cap-end
+    face f_w1/cap-start
+    face f_w1/side/e_q1
+    face f_w1/side/e_q2
+    face f_w1/side/e_q3
+    face f_w1/side/e_q4
+    vertex <f_w1/side/e_q1|f_w1/side/e_q2|f_w1/cap-end>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q2|f_w1/cap-start>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q4|f_w1/cap-end>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q4|f_w1/cap-start>
+    vertex <f_w1/side/e_q2|f_w1/side/e_q3|f_w1/cap-end>
+    vertex <f_w1/side/e_q2|f_w1/side/e_q3|f_w1/cap-start>
+    vertex <f_w1/side/e_q3|f_w1/side/e_q4|f_w1/cap-end>
+    vertex <f_w1/side/e_q3|f_w1/side/e_q4|f_w1/cap-start>
+  body f_w2#0 valid, volume 586.431, other 1, plane 2
+    edge (f_w2/side/e_c1|f_w2/cap-end)
+    edge (f_w2/side/e_c1|f_w2/cap-start)
+    face f_w2/cap-end
+    face f_w2/cap-start
+    face f_w2/side/e_c1
+== a loft along a straight centreline is a frustum
+part d_part
+  feature f_s1 builtin/sketch built
+  feature f_s2 builtin/sketch built
+  feature f_w1 builtin/sweep built
+  feature f_s3 builtin/sketch built
+  feature f_s4 builtin/sketch built
+  feature f_s5 builtin/sketch built
+  feature f_w2 builtin/sweep built
+  feature f_top builtin/plane built
+  feature f_s6 builtin/sketch built
+  feature f_s7 builtin/sketch built
+  feature f_s8 builtin/sketch built
+  feature f_w3 builtin/loft built
+  body f_w1#0 valid, volume 320.000, other 4, plane 2
+    edge (f_w1/side/e_q1|f_w1/cap-end)
+    edge (f_w1/side/e_q1|f_w1/cap-start)
+    edge (f_w1/side/e_q1|f_w1/side/e_q2)
+    edge (f_w1/side/e_q1|f_w1/side/e_q4)
+    edge (f_w1/side/e_q2|f_w1/cap-end)
+    edge (f_w1/side/e_q2|f_w1/cap-start)
+    edge (f_w1/side/e_q2|f_w1/side/e_q3)
+    edge (f_w1/side/e_q3|f_w1/cap-end)
+    edge (f_w1/side/e_q3|f_w1/cap-start)
+    edge (f_w1/side/e_q3|f_w1/side/e_q4)
+    edge (f_w1/side/e_q4|f_w1/cap-end)
+    edge (f_w1/side/e_q4|f_w1/cap-start)
+    face f_w1/cap-end
+    face f_w1/cap-start
+    face f_w1/side/e_q1
+    face f_w1/side/e_q2
+    face f_w1/side/e_q3
+    face f_w1/side/e_q4
+    vertex <f_w1/side/e_q1|f_w1/side/e_q2|f_w1/cap-end>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q2|f_w1/cap-start>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q4|f_w1/cap-end>
+    vertex <f_w1/side/e_q1|f_w1/side/e_q4|f_w1/cap-start>
+    vertex <f_w1/side/e_q2|f_w1/side/e_q3|f_w1/cap-end>
+    vertex <f_w1/side/e_q2|f_w1/side/e_q3|f_w1/cap-start>
+    vertex <f_w1/side/e_q3|f_w1/side/e_q4|f_w1/cap-end>
+    vertex <f_w1/side/e_q3|f_w1/side/e_q4|f_w1/cap-start>
+  body f_w2#0 valid, volume 586.431, other 1, plane 2
+    edge (f_w2/side/e_c1|f_w2/cap-end)
+    edge (f_w2/side/e_c1|f_w2/cap-start)
+    face f_w2/cap-end
+    face f_w2/cap-start
+    face f_w2/side/e_c1
+  body f_w3#0 valid, volume 586.431, cone 1, plane 2
+    edge (f_w3/side/e_k1|f_w3/cap-end)
+    edge (f_w3/side/e_k1|f_w3/cap-start)
+    face f_w3/cap-end
+    face f_w3/cap-start
+    face f_w3/side/e_k1

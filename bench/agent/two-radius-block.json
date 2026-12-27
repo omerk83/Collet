@@ -1,0 +1,341 @@
+{
+ "id": "two-radius-block",
+ "title": "Block with two fillet radii",
+ "prompt": "Model a 40 mm by 30 mm by 10 mm block with one corner at the origin, and round two of its vertical edges with a 5 mm radius and the other two with a 2 mm radius, as one fillet feature. Make these named parameters, with these names, so that I can edit them later: length = 40 mm, width = 30 mm, height = 10 mm, corner_r = 5 mm, other_r = 2 mm.",
+ "expect": {
+  "volume": 11875.530934770519,
+  "surfaces": {
+   "plane": 6,
+   "cylinder": 4
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "length",
+   "value": 40
+  },
+  {
+   "name": "width",
+   "value": 30
+  },
+  {
+   "name": "height",
+   "value": 10
+  },
+  {
+   "name": "corner_r",
+   "value": 5
+  },
+  {
+   "name": "other_r",
+   "value": 2
+  }
+ ],
+ "edit": {
+  "name": "corner_r",
+  "expr": "8 mm",
+  "volume": 11708.14150222053
+ },
+ "replay": [
+  {
+   "say": "A block, then a fillet on the four vertical edges, each named by the two side faces it lies between.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Rounded block"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "40 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "width",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "height",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "corner_r",
+      "expr": "5 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "other_r",
+      "expr": "2 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Block sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           10,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           10,
+           0
+          ],
+          "to": [
+           10,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           10,
+           10
+          ],
+          "to": [
+           0,
+           10
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           0,
+           10
+          ],
+          "to": [
+           0,
+           0
+          ]
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ao",
+         "coincident": [
+          "origin",
+          "e_a1.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "length"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "width"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/extrude",
+      "name": "Block",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "depth": "height",
+       "operation": "new"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "One fillet with two radii, edges named by the faces they lie between.",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/fillet",
+      "name": "Corner rounds",
+      "definition": {
+       "edges": [
+        {
+         "edge": {
+          "between": [
+           "${x.id}/side/e_a1",
+           "${x.id}/side/e_a2"
+          ]
+         }
+        },
+        {
+         "edge": {
+          "between": [
+           "${x.id}/side/e_a2",
+           "${x.id}/side/e_a3"
+          ]
+         }
+        }
+       ],
+       "radius": "corner_r",
+       "edges2": [
+        {
+         "edge": {
+          "between": [
+           "${x.id}/side/e_a3",
+           "${x.id}/side/e_a4"
+          ]
+         }
+        },
+        {
+         "edge": {
+          "between": [
+           "${x.id}/side/e_a4",
+           "${x.id}/side/e_a1"
+          ]
+         }
+        }
+       ],
+       "radius2": "other_r"
+      }
+     },
+     "as": "f"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

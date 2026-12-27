@@ -1,0 +1,137 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Nut pocket"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "10 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        -20,
+        -20
+       ],
+       "to": [
+        20,
+        -20
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        20,
+        -20
+       ],
+       "to": [
+        20,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        20,
+        20
+       ],
+       "to": [
+        -20,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        -20,
+        20
+       ],
+       "to": [
+        -20,
+        -20
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "height"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "script/project/hex-nut-pocket@1",
+   "definition": {
+    "face": [
+     {
+      "face": "${e1.id}/cap-end"
+     }
+    ]
+   }
+  },
+  "as": "n1"
+ },
+ {
+  "check": "M3 nut pocket from the script",
+  "volume": 15937.12655568525
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$n1.id",
+   "definition": {
+    "face": [
+     {
+      "face": "${e1.id}/cap-end"
+     }
+    ],
+    "acrossFlats": "8 mm",
+    "depth": "4 mm"
+   }
+  }
+ },
+ {
+  "check": "M5 pocket, 8 mm across flats and 4 mm deep",
+  "volume": 15778.297496631183
+ }
+]

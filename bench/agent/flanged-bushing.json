@@ -1,0 +1,415 @@
+{
+ "id": "flanged-bushing",
+ "title": "Flanged bushing",
+ "prompt": "Model a flanged bushing by revolving its section about the Y axis of the sketch plane: bore 12 mm, body 20 mm outside diameter and 25 mm long overall, with a 30 mm diameter, 4 mm thick flange at the bottom (y = 0). Make these named parameters, with these names, so that I can edit them later: bore_d = 12 mm, body_d = 20 mm, length = 25 mm, flange_d = 30 mm, flange_t = 4 mm.",
+ "expect": {
+  "volume": 6597.344572538566,
+  "surfaces": {
+   "plane": 3,
+   "cylinder": 3
+  },
+  "bodies": 1
+ },
+ "parameters": [
+  {
+   "name": "bore_d",
+   "value": 12
+  },
+  {
+   "name": "body_d",
+   "value": 20
+  },
+  {
+   "name": "length",
+   "value": 25
+  },
+  {
+   "name": "flange_d",
+   "value": 30
+  },
+  {
+   "name": "flange_t",
+   "value": 4
+  }
+ ],
+ "edit": {
+  "name": "flange_d",
+  "expr": "36 mm",
+  "volume": 7841.415263360124
+ },
+ "replay": [
+  {
+   "say": "A half section revolved about a construction axis on the sketch's Y axis.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Flanged bushing"
+     },
+     "as": "part"
+    }
+   ]
+  },
+  {
+   "say": "The dimensions go in as named parameters first.",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "bore_d",
+      "expr": "12 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "body_d",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "length",
+      "expr": "25 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "flange_d",
+      "expr": "30 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$part.id",
+      "name": "flange_t",
+      "expr": "4 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/sketch",
+      "name": "Bushing section",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_a1",
+         "line": {
+          "from": [
+           6,
+           0
+          ],
+          "to": [
+           15,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_a2",
+         "line": {
+          "from": [
+           15,
+           0
+          ],
+          "to": [
+           15,
+           4
+          ]
+         }
+        },
+        {
+         "id": "e_a3",
+         "line": {
+          "from": [
+           15,
+           4
+          ],
+          "to": [
+           10,
+           4
+          ]
+         }
+        },
+        {
+         "id": "e_a4",
+         "line": {
+          "from": [
+           10,
+           4
+          ],
+          "to": [
+           10,
+           25
+          ]
+         }
+        },
+        {
+         "id": "e_a5",
+         "line": {
+          "from": [
+           10,
+           25
+          ],
+          "to": [
+           6,
+           25
+          ]
+         }
+        },
+        {
+         "id": "e_a6",
+         "line": {
+          "from": [
+           6,
+           25
+          ],
+          "to": [
+           6,
+           0
+          ]
+         }
+        },
+        {
+         "id": "e_ax",
+         "line": {
+          "from": [
+           0,
+           0
+          ],
+          "to": [
+           0,
+           25
+          ]
+         },
+         "construction": true
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_aj0",
+         "coincident": [
+          "e_a1.end",
+          "e_a2.start"
+         ]
+        },
+        {
+         "id": "c_aj1",
+         "coincident": [
+          "e_a2.end",
+          "e_a3.start"
+         ]
+        },
+        {
+         "id": "c_aj2",
+         "coincident": [
+          "e_a3.end",
+          "e_a4.start"
+         ]
+        },
+        {
+         "id": "c_aj3",
+         "coincident": [
+          "e_a4.end",
+          "e_a5.start"
+         ]
+        },
+        {
+         "id": "c_aj4",
+         "coincident": [
+          "e_a5.end",
+          "e_a6.start"
+         ]
+        },
+        {
+         "id": "c_aj5",
+         "coincident": [
+          "e_a6.end",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_ah1",
+         "horizontal": [
+          "e_a1"
+         ]
+        },
+        {
+         "id": "c_av2",
+         "vertical": [
+          "e_a2"
+         ]
+        },
+        {
+         "id": "c_ah3",
+         "horizontal": [
+          "e_a3"
+         ]
+        },
+        {
+         "id": "c_av4",
+         "vertical": [
+          "e_a4"
+         ]
+        },
+        {
+         "id": "c_ah5",
+         "horizontal": [
+          "e_a5"
+         ]
+        },
+        {
+         "id": "c_av6",
+         "vertical": [
+          "e_a6"
+         ]
+        },
+        {
+         "id": "c_ay",
+         "horizontal": [
+          "origin",
+          "e_a1.start"
+         ]
+        },
+        {
+         "id": "c_axv",
+         "vertical": [
+          "e_ax"
+         ]
+        },
+        {
+         "id": "c_axo",
+         "coincident": [
+          "origin",
+          "e_ax.start"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_ax",
+         "distance": {
+          "of": [
+           "origin",
+           "e_a1.start"
+          ],
+          "direction": "horizontal"
+         },
+         "value": "bore_d / 2"
+        },
+        {
+         "id": "c_ad1",
+         "distance": {
+          "of": [
+           "e_a1"
+          ]
+         },
+         "value": "(flange_d - bore_d) / 2"
+        },
+        {
+         "id": "c_ad2",
+         "distance": {
+          "of": [
+           "e_a2"
+          ]
+         },
+         "value": "flange_t"
+        },
+        {
+         "id": "c_ad3",
+         "distance": {
+          "of": [
+           "e_a3"
+          ]
+         },
+         "value": "(flange_d - body_d) / 2"
+        },
+        {
+         "id": "c_ad4",
+         "distance": {
+          "of": [
+           "e_a4"
+          ]
+         },
+         "value": "length - flange_t"
+        },
+        {
+         "id": "c_ad5",
+         "distance": {
+          "of": [
+           "e_a5"
+          ]
+         },
+         "value": "(body_d - bore_d) / 2"
+        },
+        {
+         "id": "c_axl",
+         "distance": {
+          "of": [
+           "e_ax"
+          ]
+         },
+         "value": "length"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$part.id",
+      "type": "builtin/revolve",
+      "name": "Bushing",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "axis": {
+        "line": "e_ax"
+       },
+       "angle": "360 deg"
+      }
+     },
+     "as": "x"
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "rebuild",
+     "args": {}
+    },
+    {
+     "tool": "mass_properties",
+     "args": {}
+    }
+   ]
+  }
+ ]
+}

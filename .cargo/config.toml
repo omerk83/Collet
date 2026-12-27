@@ -1,0 +1,8 @@
+[alias]
+xtask = "run -q -p xtask --"
+
+# No debug names on graphics objects in what cargo runs. The Linux Vulkan loader (1.3.275 to
+# 1.4.344) can crash when one thread names an object while another opens or closes a device, as
+# parallel window tests do. `WGPU_DEBUG=1 cargo ...` turns the names back on.
+[env]
+WGPU_DEBUG = "0"

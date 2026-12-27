@@ -1,0 +1,136 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+dbg_macro = "deny"
+
+[workspace.dependencies]
+# Pin versions here, once, for the whole workspace. Update THIRD_PARTY_LICENSES.md when changing.
+collet-core = { path = "crates/collet-core" }
+collet-doc = { path = "crates/collet-doc" }
+collet-commands = { path = "crates/collet-commands" }
+collet-kernel-api = { path = "crates/collet-kernel-api" }
+collet-kernel-occt = { path = "crates/collet-kernel-occt" }
+collet-kernel-solidcore = { path = "crates/collet-kernel-solidcore" }
+collet-naming = { path = "crates/collet-naming" }
+collet-drawing = { path = "crates/collet-drawing" }
+collet-export = { path = "crates/collet-export" }
+collet-sketch = { path = "crates/collet-sketch" }
+collet-packages = { path = "crates/collet-packages" }
+collet-mate = { path = "crates/collet-mate" }
+collet-rebuild = { path = "crates/collet-rebuild" }
+collet-features = { path = "crates/collet-features" }
+collet-app-core = { path = "crates/collet-app-core" }
+collet-viewport = { path = "crates/collet-viewport" }
+collet-ui = { path = "crates/collet-ui" }
+collet-agent = { path = "crates/collet-agent" }
+collet-io = { path = "crates/collet-io" }
+collet-slicer = { path = "crates/collet-slicer" }
+collet-mcp = { path = "crates/collet-mcp" }
+collet-pilot = { path = "crates/collet-pilot" }
+collet-vcs = { path = "crates/collet-vcs" }
+collet-plugin-host = { path = "crates/collet-plugin-host" }
+collet-script = { path = "crates/collet-script" }
+thiserror = "2.0.21"
+libm = "0.2.16"
+getrandom = "0.4.3"
+serde = { version = "1.0.229", features = ["derive"] }
+# preserve_order: files keep schema key order. float_roundtrip: numbers survive load and save.
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+schemars = "1.2.3"
+sha2 = "0.11.1"
+proptest = "1.12.0"
+# Glyph outlines of the embedded font, for sketch text (already in the tree through egui).
+skrifa = { version = "0.44.0", default-features = false, features = ["std"] }
+# Drawings out (ADR-0059): PDF, its font subset and compression, and DXF.
+pdf-writer = "0.16.0"
+subsetter = { version = "0.2.6", default-features = false }
+miniz_oxide = "0.9.1"
+dxf = "0.6.2"
+base64 = "0.22.1"
+glam = "0.34.3"
+wgpu = "30.0.2"
+# The window. Rendering through wgpu only (no OpenGL back end), so that the 3D view and the
+# interface share one device.
+eframe = { version = "0.37.0", default-features = false, features = ["wgpu", "accesskit", "default_fonts", "wayland", "x11", "clipboard", "links"] }
+egui_tiles = "0.18.0"
+# SVG icons (resvg, rasterised on the CPU into textures). Only the svg loader: no file, http or
+# text rendering.
+egui_extras = { version = "0.37.0", default-features = false, features = ["svg"] }
+egui_kittest = { version = "0.37.0", features = ["wgpu", "snapshot", "eframe"] }
+pollster = "1.0.1"
+# The MCP server (collet-mcp): the official Rust SDK, stdio transport only, no HTTP.
+rmcp = { version = "3.10.0", default-features = false, features = ["server", "transport-io"] }
+tokio = { version = "1.54.1", features = ["rt", "io-std", "time"] }
+# The built-in agent (collet-agent): a blocking HTTP client for the Claude Messages API, and the
+# OS keychain for the API key (never a file).
+ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
+keyring = "4.2.0"
+# The system's folder dialog (File menu). On Linux through the XDG desktop portal (D-Bus), no GTK.
+rfd = { version = "0.17.2", default-features = false, features = ["xdg-portal"] }
+
+# Version history (collet-vcs): libgit2 through git2, vendored C source built by cc. No default
+# features: no https and no ssh until a sync feature needs them (R6-0).
+git2 = { version = "0.21.0", default-features = false }
+
+# The .colletprt container (a zip): stored entries only, so no compression library is linked.
+zip = { version = "9.5.1", default-features = false }
+
+# Design tables as Excel files (collet-app-core): read with calamine, written with
+# rust_xlsxwriter. Both pure Rust.
+calamine = "0.40.0"
+rust_xlsxwriter = "0.107.0"
+
+# Scripted features (collet-script): QuickJS-ng inside WebAssembly, run by wasmtime (ADR-0065;
+# the module is built from crates/collet-script/guest), and oxc
+# to strip TypeScript. oxc is 0.x and changes its API between releases: exact pins (R7-1).
+wasmtime = { version = "48.0.12", default-features = false, features = ["cranelift", "parallel-compilation", "runtime", "std"] }
+oxc_allocator = "=0.158.0"
+oxc_parser = "=0.158.0"
+oxc_semantic = "=0.158.0"
+oxc_transformer = "=0.158.0"
+oxc_codegen = "=0.158.0"
+oxc_span = "=0.158.0"
+
+# Every program compiles the script engine's WebAssembly module when it first runs a script
+# (ADR-0065). An unoptimised compiler takes seconds over it, which the tests pay again and again.
+[profile.dev.package.cranelift-codegen]
+opt-level = 2
+[profile.dev.package.cranelift-frontend]
+opt-level = 2
+[profile.dev.package.regalloc2]
+opt-level = 2
+[profile.dev.package.wasmparser]
+opt-level = 2
+[profile.dev.package.wasmtime-internal-cranelift]
+opt-level = 2
+
+# solidcore is far too slow unoptimised to run its tests (a boolean takes a second).
+[profile.dev.package.solidcore]
+opt-level = 2
+debug = false
+[profile.dev.package.solidcore-ops]
+opt-level = 2
+debug = false
+[profile.dev.package.solidcore-convert]
+opt-level = 2
+debug = false
+[profile.dev.package.solidcore-tess]
+opt-level = 2
+debug = false
+[profile.dev.package.solidcore-record]
+opt-level = 2
+debug = false

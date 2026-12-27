@@ -1,0 +1,242 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "name": {
+      "type": "string",
+      "description": "The tab's label."
+    },
+    "paper": {
+      "type": "string",
+      "description": "The paper: a name in [`formats::PAPERS`], or `custom`."
+    },
+    "width": {
+      "type": "number",
+      "format": "double",
+      "description": "Width in millimetres."
+    },
+    "height": {
+      "type": "number",
+      "format": "double",
+      "description": "Height in millimetres."
+    },
+    "scale": {
+      "$ref": "#/$defs/Scale",
+      "description": "The scale of views that have none of their own."
+    },
+    "sheet_format": {
+      "$ref": "#/$defs/SheetFormat",
+      "description": "Border and title block."
+    },
+    "properties_view": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The view whose model fills the title block; `None` is the sheet's first."
+    },
+    "projection": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "`third_angle` or `first_angle`; `None` follows the drawing's."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "paper",
+    "width",
+    "height",
+    "scale",
+    "sheet_format"
+  ],
+  "additionalProperties": true,
+  "description": "`<drawing>/sheets/<id>.json`.",
+  "title": "SheetFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Scale": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "A drawing scale: `[1, 2]` is 1:2, half size."
+    },
+    "SheetFormat": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "A built-in name such as `asme-b`, or the person's own."
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SheetLine"
+          },
+          "description": "Border and title block lines.",
+          "default": []
+        },
+        "texts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SheetText"
+          },
+          "description": "Labels and fields.",
+          "default": []
+        },
+        "pictures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SheetPicture"
+          },
+          "description": "Pictures such as a logo, drawn under the lines and texts."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true,
+      "description": "The border and title block of a sheet. A sheet holds its own copy, so that a drawing does\nnot change when the built-in formats do."
+    },
+    "SheetLine": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "One end."
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The other end."
+        },
+        "thick": {
+          "type": "boolean",
+          "description": "Drawn thick, as the border is."
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": true,
+      "description": "A straight line of a sheet format."
+    },
+    "SheetText": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "The name a title block field is edited by; empty for a fixed label."
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The baseline point."
+        },
+        "height": {
+          "type": "number",
+          "format": "double",
+          "description": "Capital height."
+        },
+        "centred": {
+          "type": "boolean",
+          "description": "Centred on `at`; otherwise it starts there."
+        },
+        "width": {
+          "type": "number",
+          "format": "double",
+          "description": "The width it must fit in; longer text is drawn narrower. Zero is no limit.",
+          "default": 0.0
+        },
+        "text": {
+          "type": "string",
+          "description": "What it says."
+        }
+      },
+      "required": [
+        "at",
+        "height",
+        "text"
+      ],
+      "additionalProperties": true,
+      "description": "A text of a sheet format. `text` may hold `$` references (see `collet-drawing`), such as\n`$PRPSHEET:\"Description\"`."
+    },
+    "SheetPicture": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The lower-left corner."
+        },
+        "width": {
+          "type": "number",
+          "format": "double",
+          "description": "Width on the paper, millimetres."
+        },
+        "height": {
+          "type": "number",
+          "format": "double",
+          "description": "Height on the paper, millimetres."
+        },
+        "data": {
+          "type": "string",
+          "description": "The PNG or JPEG file, in base64."
+        }
+      },
+      "required": [
+        "at",
+        "width",
+        "height",
+        "data"
+      ],
+      "additionalProperties": true,
+      "description": "A picture and where it goes."
+    }
+  }
+}

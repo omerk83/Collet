@@ -1,0 +1,236 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identity."
+    },
+    "name": {
+      "type": "string",
+      "description": "The label in the tree, such as `LinearPattern1`."
+    },
+    "shape": {
+      "$ref": "#/$defs/PatternShape",
+      "description": "Where the copies sit."
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The components that are copied."
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "description": "Places left empty, as SolidWorks \"instances to skip\"."
+    },
+    "centers": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Center"
+      },
+      "description": "For a mirror, the middle of each seed's geometry, which the copy is turned over\nabout; the seed's origin if a seed is not listed. Filled in by the application."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "shape",
+    "seeds"
+  ],
+  "additionalProperties": true,
+  "description": "`<assembly>/patterns/<id>.json`.",
+  "title": "PatternFile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "PatternShape": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "linear"
+            },
+            "first": {
+              "$ref": "#/$defs/LinearStep",
+              "description": "The first direction."
+            },
+            "second": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/LinearStep"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The second direction."
+            }
+          },
+          "required": [
+            "kind",
+            "first"
+          ],
+          "description": "In rows along one or two directions."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "circular"
+            },
+            "point": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "A point on the axis."
+            },
+            "axis": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "The direction of the axis."
+            },
+            "count": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0,
+              "description": "Instances, the seed included."
+            },
+            "angle": {
+              "type": "number",
+              "format": "double",
+              "description": "Degrees between neighbours, or over all instances with `equal`."
+            },
+            "equal": {
+              "type": "boolean",
+              "description": "Spread the instances evenly over `angle`.",
+              "default": false
+            }
+          },
+          "required": [
+            "kind",
+            "point",
+            "axis",
+            "count",
+            "angle"
+          ],
+          "description": "Around an axis."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "mirror"
+            },
+            "point": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "A point on the plane."
+            },
+            "normal": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "The plane's normal."
+            },
+            "flip": {
+              "type": "integer",
+              "format": "uint8",
+              "minimum": 0,
+              "maximum": 255,
+              "description": "`0`, `1` or `2` for the local `x`, `y` or `z` axis."
+            }
+          },
+          "required": [
+            "kind",
+            "point",
+            "normal",
+            "flip"
+          ],
+          "description": "One copy on the other side of a plane. The copy is the same part, turned so that the\nlocal axis `flip` points where its reflection would, about the middle of the part: it\nfills the mirror image of a part that is symmetric across that axis. An opposite-hand\npart needs the body mirrored."
+        }
+      ],
+      "description": "Where the copies of a pattern sit, in the frame of the assembly."
+    },
+    "LinearStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Direction in the assembly; its length does not matter."
+        },
+        "spacing": {
+          "type": "number",
+          "format": "double",
+          "description": "Distance between neighbours, in millimetres."
+        },
+        "count": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0,
+          "description": "Instances in this direction, the seed included."
+        }
+      },
+      "required": [
+        "direction",
+        "spacing",
+        "count"
+      ],
+      "description": "One direction of a linear pattern."
+    },
+    "Center": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "format": "double"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "A point in a component's own coordinates."
+    }
+  }
+}

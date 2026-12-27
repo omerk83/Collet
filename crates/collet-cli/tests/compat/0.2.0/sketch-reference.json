@@ -1,0 +1,31 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Boss from edges",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 18000.0,
+      "faces": 6
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/boss-from-edges/features/f_4myuvgb6.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_4myuvgb6\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [0, 0], \"to\": [60, 0]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [60, 0], \"to\": [60, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [60, 20], \"to\": [0, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [0, 20], \"to\": [0, 0]}}\n    ]\n  }\n}\n",
+  "parts/boss-from-edges/features/f_93kgb9rq.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_93kgb9rq\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch2\",\n  \"definition\": {\n    \"plane\": {\n      \"face\": \"f_9akfz92e/cap-end\"\n    },\n    \"entities\": [\n      {\"id\": \"e_bts8pwfs\", \"line\": {\"from\": [0, 0], \"to\": [1, 0]}, \"construction\": true, \"reference\": {\"edge\": {\"between\": [\"f_9akfz92e/side/e_a1\", \"f_9akfz92e/cap-end\"]}}},\n      {\"id\": \"e_7i6iwv3g\", \"line\": {\"from\": [0, 0], \"to\": [1, 0]}, \"construction\": true, \"reference\": {\"edge\": {\"between\": [\"f_9akfz92e/side/e_a2\", \"f_9akfz92e/cap-end\"]}}},\n      {\"id\": \"e_g5gd8k7y\", \"line\": {\"from\": [0, 0], \"to\": [1, 0]}, \"construction\": true, \"reference\": {\"edge\": {\"between\": [\"f_9akfz92e/side/e_a3\", \"f_9akfz92e/cap-end\"]}}},\n      {\"id\": \"e_qnym4t97\", \"line\": {\"from\": [0, 0], \"to\": [1, 0]}, \"construction\": true, \"reference\": {\"edge\": {\"between\": [\"f_9akfz92e/side/e_a4\", \"f_9akfz92e/cap-end\"]}}},\n      {\"id\": \"e_kdh9ew7i\", \"line\": {\"from\": [0, 0], \"to\": [1, 0]}},\n      {\"id\": \"e_efc4ta9h\", \"line\": {\"from\": [0, 0], \"to\": [1, 0]}},\n      {\"id\": \"e_wipret2r\", \"line\": {\"from\": [0, 0], \"to\": [1, 0]}},\n      {\"id\": \"e_8s42gszh\", \"line\": {\"from\": [0, 0], \"to\": [1, 0]}}\n    ],\n    \"constraints\": [\n      {\"id\": \"c_4m9ah7gv\", \"on_edge\": [\"e_kdh9ew7i\", \"e_bts8pwfs\"]},\n      {\"id\": \"c_d48hhrxk\", \"on_edge\": [\"e_efc4ta9h\", \"e_7i6iwv3g\"]},\n      {\"id\": \"c_8fscdk5f\", \"on_edge\": [\"e_wipret2r\", \"e_g5gd8k7y\"]},\n      {\"id\": \"c_qmbnye8q\", \"on_edge\": [\"e_8s42gszh\", \"e_qnym4t97\"]}\n    ]\n  }\n}\n",
+  "parts/boss-from-edges/features/f_9akfz92e.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_9akfz92e\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_4myuvgb6\"\n    },\n    \"depth\": \"10 mm\"\n  }\n}\n",
+  "parts/boss-from-edges/features/f_jytxnfng.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_jytxnfng\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude2\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_93kgb9rq\"\n    },\n    \"depth\": \"5 mm\",\n    \"operation\": \"join\"\n  }\n}\n",
+  "parts/boss-from-edges/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_vvjjvrr7\",\n  \"name\": \"Boss from edges\",\n  \"parameters\": [],\n  \"features\": [\n    \"f_4myuvgb6\",\n    \"f_9akfz92e\",\n    \"f_93kgb9rq\",\n    \"f_jytxnfng\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"sketch-reference\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_vvjjvrr7\", \"kind\": \"part\", \"path\": \"parts/boss-from-edges\"}\n  ]\n}\n"
+ }
+}

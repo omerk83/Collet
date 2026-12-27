@@ -1,0 +1,26 @@
+[package]
+name = "collet-kernel-occt"
+description = "The OpenCASCADE adapter: the only crate with C++ or OCCT types"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+collet-kernel-api.workspace = true
+
+[build-dependencies]
+cc = "1.11.2"
+
+# The workspace forbids unsafe code. This crate is the one place that calls C++, so it denies
+# it instead and allows it in `src/ffi.rs` only.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(occt)'] }
+
+[lints.clippy]
+unwrap_used = "warn"
+dbg_macro = "deny"

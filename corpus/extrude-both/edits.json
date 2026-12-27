@@ -1,0 +1,12 @@
+[
+  {"command": "part.create", "params": {"name": "Extrude both ways"}, "as": "part"},
+  {"command": "parameter.set", "params": {"part": "$part.id", "name": "back", "expr": "5 mm"}},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [40, 0]}}, {"id": "e_a2", "line": {"from": [40, 0], "to": [40, 30]}}, {"id": "e_a3", "line": {"from": [40, 30], "to": [0, 30]}}, {"id": "e_a4", "line": {"from": [0, 30], "to": [0, 0]}}]}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s1.id"}, "end": "blind", "depth": "10 mm", "end2": "blind", "depth2": "back"}}, "as": "x1"},
+  {"check": "a block grows both ways from the sketch", "volume": 18000.0},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XY"}, "entities": [{"id": "e_b1", "line": {"from": [15, 10], "to": [25, 10]}}, {"id": "e_b2", "line": {"from": [25, 10], "to": [25, 20]}}, {"id": "e_b3", "line": {"from": [25, 20], "to": [15, 20]}}, {"id": "e_b4", "line": {"from": [15, 20], "to": [15, 10]}}]}}, "as": "s2"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s2.id"}, "end": "through_all", "end2": "through_all", "operation": "cut"}}, "as": "x2"},
+  {"check": "a square hole through all both ways", "volume": 16500.0},
+  {"command": "parameter.set", "params": {"part": "$part.id", "name": "back", "expr": "8 mm"}},
+  {"check": "the hole follows the longer second direction", "volume": 19800.0}
+]

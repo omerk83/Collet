@@ -1,0 +1,30 @@
+{
+ "expect": {
+  "clean": true,
+  "parts": [
+   {
+    "name": "Nut pocket",
+    "clean": true,
+    "status": [
+     "built",
+     "built",
+     "built"
+    ],
+    "bodies": [
+     {
+      "volume": 15778.297,
+      "faces": 13
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "parts/nut-pocket/features/f_628xta3c.sketch.json": "{\n  \"format\": 1,\n  \"id\": \"f_628xta3c\",\n  \"type\": \"builtin/sketch\",\n  \"name\": \"Sketch1\",\n  \"definition\": {\n    \"plane\": {\n      \"datum\": \"XY\"\n    },\n    \"entities\": [\n      {\"id\": \"e_a1\", \"line\": {\"from\": [-20, -20], \"to\": [20, -20]}},\n      {\"id\": \"e_a2\", \"line\": {\"from\": [20, -20], \"to\": [20, 20]}},\n      {\"id\": \"e_a3\", \"line\": {\"from\": [20, 20], \"to\": [-20, 20]}},\n      {\"id\": \"e_a4\", \"line\": {\"from\": [-20, 20], \"to\": [-20, -20]}}\n    ]\n  }\n}\n",
+  "parts/nut-pocket/features/f_ajccmavw.hex-nut-pocket.json": "{\n  \"format\": 1,\n  \"id\": \"f_ajccmavw\",\n  \"type\": \"script/project/hex-nut-pocket@1\",\n  \"name\": \"Hex-nut-pocket1\",\n  \"definition\": {\n    \"face\": [\n      {\"face\": \"f_w8z3hbna/cap-end\"}\n    ],\n    \"acrossFlats\": \"8 mm\",\n    \"depth\": \"4 mm\"\n  }\n}\n",
+  "parts/nut-pocket/features/f_w8z3hbna.extrude.json": "{\n  \"format\": 1,\n  \"id\": \"f_w8z3hbna\",\n  \"type\": \"builtin/extrude\",\n  \"name\": \"Extrude1\",\n  \"definition\": {\n    \"profile\": {\n      \"sketch\": \"f_628xta3c\"\n    },\n    \"depth\": \"height\"\n  }\n}\n",
+  "parts/nut-pocket/part.json": "{\n  \"format\": 1,\n  \"id\": \"d_87isvhx3\",\n  \"name\": \"Nut pocket\",\n  \"parameters\": [\n    {\"id\": \"p_naaip6vb\", \"name\": \"height\", \"expr\": \"10 mm\"}\n  ],\n  \"features\": [\n    \"f_628xta3c\",\n    \"f_w8z3hbna\",\n    \"f_ajccmavw\"\n  ]\n}\n",
+  "project.json": "{\n  \"format\": 1,\n  \"name\": \"scripted-nut-pocket\",\n  \"units\": {\n    \"length\": \"mm\",\n    \"angle\": \"deg\"\n  },\n  \"parameters\": [],\n  \"documents\": [\n    {\"id\": \"d_87isvhx3\", \"kind\": \"part\", \"path\": \"parts/nut-pocket\"}\n  ]\n}\n",
+  "scripts/hex-nut-pocket.ts": "// A hex pocket for a nut, cut into a planar face. Copy this file into a project's `scripts/`\n// folder (lower-case name with dashes, ending in .ts) and it appears as a feature in the\n// ribbon. Edit it in any outside editor; the feature rebuilds when you save.\nimport { defineFeature, length, select } from \"collet\";\n\nexport default defineFeature({\n  id: \"hex-nut-pocket\",\n  name: \"Hex nut pocket\",\n  description: \"A hexagonal pocket for a nut, cut into a planar face\",\n  params: {\n    face: select.face({ label: \"Face\" }),\n    acrossFlats: length({ default: \"5.5 mm\", min: \"1 mm\", label: \"Across flats\" }),\n    depth: length({ default: \"2.4 mm\", min: \"0.1 mm\", label: \"Depth\" }),\n  },\n  build(ctx, p) {\n    const [face] = p.face;\n    const sketch = ctx.sketch(ctx.planeOf(face));\n    // The circumradius of a regular hexagon is the across-flats width over root three.\n    const r = p.acrossFlats.mm / Math.sqrt(3);\n    const corners = [0, 1, 2, 3, 4, 5].map((i) => [\n      r * Math.cos((Math.PI / 3) * i),\n      r * Math.sin((Math.PI / 3) * i),\n    ]);\n    sketch.polyline(corners);\n    ctx.extrude(sketch, { depth: p.depth, direction: \"reverse\", op: \"cut\" });\n  },\n});\n"
+ }
+}

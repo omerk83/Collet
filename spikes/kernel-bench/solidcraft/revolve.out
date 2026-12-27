@@ -1,0 +1,25 @@
+{
+  "timings": [
+    {
+      "command": "sketch.create",
+      "index": 0,
+      "ms": 0.543
+    },
+    {
+      "command": "sketch.line",
+      "index": 1,
+      "ms": 0.42
+    },
+    {
+      "command": "sketch.finish",
+      "index": 2,
+      "ms": 0.009
+    },
+    {
+      "command": "solid.revolve",
+      "index": 3,
+      "ms": 54.054
+    }
+  ],
+  "total_ms": 55.062
+}

@@ -1,0 +1,283 @@
+{
+ "id": "asm-spaced-rings",
+ "title": "Two rings 3 mm apart",
+ "prompt": "Make an assembly of one ring used twice, aluminium with density 2.7 g/cm3. The ring has an outer diameter of 20 mm, a 10 mm hole and is 5 mm thick, its axis on Z through the origin. Mate the two copies coaxial, the second 3 mm above the first (a 3 mm gap between their faces). Make these named parameters, with these names, so that I can edit them later: outer_d = 20 mm, inner_d = 10 mm, ring_h = 5 mm.",
+ "expect": {},
+ "assembly": {
+  "mass": 6.3617251235193315,
+  "components": 2
+ },
+ "parameters": [
+  {
+   "name": "outer_d",
+   "value": 20
+  },
+  {
+   "name": "inner_d",
+   "value": 10
+  },
+  {
+   "name": "ring_h",
+   "value": 5
+  }
+ ],
+ "edit": {
+  "name": "outer_d",
+  "expr": "24 mm",
+  "mass": 10.093937195984005
+ },
+ "replay": [
+  {
+   "say": "One ring, inserted twice.",
+   "calls": [
+    {
+     "tool": "part_create",
+     "args": {
+      "name": "Ring"
+     },
+     "as": "ring"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$ring.id",
+      "name": "outer_d",
+      "expr": "20 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$ring.id",
+      "name": "inner_d",
+      "expr": "10 mm"
+     }
+    },
+    {
+     "tool": "parameter_set",
+     "args": {
+      "part": "$ring.id",
+      "name": "ring_h",
+      "expr": "5 mm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$ring.id",
+      "type": "builtin/sketch",
+      "definition": {
+       "plane": {
+        "datum": "XY"
+       },
+       "entities": [
+        {
+         "id": "e_o1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 10
+         }
+        },
+        {
+         "id": "e_i1",
+         "circle": {
+          "center": [
+           0,
+           0
+          ],
+          "radius": 5
+         }
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c_o",
+         "coincident": [
+          "origin",
+          "e_o1.center"
+         ]
+        },
+        {
+         "id": "c_i",
+         "coincident": [
+          "origin",
+          "e_i1.center"
+         ]
+        }
+       ],
+       "dimensions": [
+        {
+         "id": "c_od",
+         "diameter": {
+          "of": [
+           "e_o1"
+          ]
+         },
+         "value": "outer_d"
+        },
+        {
+         "id": "c_id",
+         "diameter": {
+          "of": [
+           "e_i1"
+          ]
+         },
+         "value": "inner_d"
+        }
+       ]
+      }
+     },
+     "as": "s"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "feature_create",
+     "args": {
+      "part": "$ring.id",
+      "type": "builtin/extrude",
+      "definition": {
+       "profile": {
+        "sketch": "$s.id"
+       },
+       "depth": "ring_h",
+       "operation": "new"
+      }
+     },
+     "as": "x"
+    },
+    {
+     "tool": "material_set",
+     "args": {
+      "part": "$ring.id",
+      "name": "Aluminium",
+      "density": 2.7
+     }
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "assembly_create",
+     "args": {
+      "name": "Spaced rings"
+     },
+     "as": "asm"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "component_insert",
+     "args": {
+      "assembly": "$asm.id",
+      "document": "$ring.id"
+     },
+     "as": "c1"
+    },
+    {
+     "tool": "component_insert",
+     "args": {
+      "assembly": "$asm.id",
+      "document": "$ring.id",
+      "pose": {
+       "position": [
+        0,
+        0,
+        9
+       ],
+       "rotation": [
+        1,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "as": "c2"
+    }
+   ]
+  },
+  {
+   "say": "",
+   "calls": [
+    {
+     "tool": "mate_add",
+     "args": {
+      "assembly": "$asm.id",
+      "kind": "concentric",
+      "a": {
+       "component": [
+        "$c1.id"
+       ],
+       "face": "${x.id}/side/e_o1"
+      },
+      "b": {
+       "component": [
+        "$c2.id"
+       ],
+       "face": "${x.id}/side/e_o1"
+      }
+     }
+    },
+    {
+     "tool": "mate_add",
+     "args": {
+      "assembly": "$asm.id",
+      "kind": "distance",
+      "value": "3 mm",
+      "a": {
+       "component": [
+        "$c1.id"
+       ],
+       "face": "${x.id}/cap-end"
+      },
+      "b": {
+       "component": [
+        "$c2.id"
+       ],
+       "face": "${x.id}/cap-start"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Checking.",
+   "calls": [
+    {
+     "tool": "assembly_interference",
+     "args": {
+      "assembly": "$asm.id"
+     }
+    },
+    {
+     "tool": "assembly_mass_properties",
+     "args": {
+      "assembly": "$asm.id"
+     }
+    }
+   ]
+  }
+ ]
+}

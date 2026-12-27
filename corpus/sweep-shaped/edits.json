@@ -1,0 +1,354 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Sweep shaped"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_q1",
+      "line": {
+       "from": [
+        -2,
+        -2
+       ],
+       "to": [
+        2,
+        -2
+       ]
+      }
+     },
+     {
+      "id": "e_q2",
+      "line": {
+       "from": [
+        2,
+        -2
+       ],
+       "to": [
+        2,
+        2
+       ]
+      }
+     },
+     {
+      "id": "e_q3",
+      "line": {
+       "from": [
+        2,
+        2
+       ],
+       "to": [
+        -2,
+        2
+       ]
+      }
+     },
+     {
+      "id": "e_q4",
+      "line": {
+       "from": [
+        -2,
+        2
+       ],
+       "to": [
+        -2,
+        -2
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XZ"
+    },
+    "entities": [
+     {
+      "id": "e_p1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s2"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sweep",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "path": {
+     "sketch": "$s2.id"
+    },
+    "twist": "90 deg"
+   }
+  },
+  "as": "w1"
+ },
+ {
+  "check": "a twisted square bar keeps its section",
+  "volume": 320.0001246916677
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_c1",
+      "circle": {
+       "center": [
+        40,
+        0
+       ],
+       "radius": 2
+      }
+     }
+    ]
+   }
+  },
+  "as": "s3"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XZ"
+    },
+    "entities": [
+     {
+      "id": "e_p2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        20
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s4"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XZ"
+    },
+    "entities": [
+     {
+      "id": "e_g1",
+      "line": {
+       "from": [
+        42,
+        0
+       ],
+       "to": [
+        44,
+        20
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s5"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sweep",
+   "definition": {
+    "profile": {
+     "sketch": "$s3.id"
+    },
+    "path": {
+     "sketch": "$s4.id"
+    },
+    "guide": {
+     "sketch": "$s5.id"
+    }
+   }
+  },
+  "as": "w2"
+ },
+ {
+  "check": "a guide curve grows a round bar into a frustum",
+  "volume": [
+   320.0001246916677,
+   586.4306286700947
+  ]
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/plane",
+   "definition": {
+    "kind": "offset",
+    "plane": [
+     {
+      "datum": "XY"
+     }
+    ],
+    "distance": "20 mm"
+   }
+  },
+  "as": "top"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_k1",
+      "circle": {
+       "center": [
+        80,
+        0
+       ],
+       "radius": 2
+      }
+     }
+    ]
+   }
+  },
+  "as": "s6"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "plane": "$top.id"
+    },
+    "entities": [
+     {
+      "id": "e_k1",
+      "circle": {
+       "center": [
+        80,
+        0
+       ],
+       "radius": 4
+      }
+     }
+    ]
+   }
+  },
+  "as": "s7"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XZ"
+    },
+    "entities": [
+     {
+      "id": "e_c1l",
+      "line": {
+       "from": [
+        80,
+        0
+       ],
+       "to": [
+        80,
+        20
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s8"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/loft",
+   "definition": {
+    "profile": {
+     "sketch": "$s6.id"
+    },
+    "profile2": {
+     "sketch": "$s7.id"
+    },
+    "centreline": {
+     "sketch": "$s8.id"
+    }
+   }
+  },
+  "as": "w3"
+ },
+ {
+  "check": "a loft along a straight centreline is a frustum",
+  "volume": [
+   320.0001246916677,
+   586.4306286700947,
+   586.4306286700947
+  ]
+ }
+]

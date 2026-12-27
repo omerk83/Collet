@@ -1,0 +1,18 @@
+[package]
+name = "collet-packages"
+description = "Script and plugin packages: a registry, install, update, remove, and the hashes that show a change"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+ureq.workspace = true
+
+[lints]
+workspace = true

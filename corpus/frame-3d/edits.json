@@ -1,0 +1,11 @@
+[
+  {"command": "part.create", "params": {"name": "Frame"}, "as": "part"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch3d", "definition": {"entities": [{"id": "e_a1", "line": {"from": [0, 0, 0], "to": [400, 0, 0]}}, {"id": "e_a2", "line": {"from": [400, 0, 0], "to": [400, 300, 0]}}, {"id": "e_a3", "line": {"from": [400, 300, 0], "to": [400, 300, 250]}}], "constraints": [{"id": "c_f", "fix": ["e_a1.start"], "at": [0, 0, 0]}, {"id": "c_x", "along_x": ["e_a1"]}, {"id": "c_j1", "coincident": ["e_a1.end", "e_a2.start"]}, {"id": "c_y", "along_y": ["e_a2"]}, {"id": "c_j2", "coincident": ["e_a2.end", "e_a3.start"]}, {"id": "c_z", "along_z": ["e_a3"]}], "dimensions": [{"id": "c_d1", "distance": {"of": ["e_a1"]}, "value": "400"}, {"id": "c_d2", "distance": {"of": ["e_a2"]}, "value": "300"}, {"id": "c_d3", "distance": {"of": ["e_a3"]}, "value": "250"}]}}, "as": "s"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/structural_member", "definition": {"path": {"sketch": "$s.id"}, "size": "SHS 40x40x3", "corner": "miter"}}, "as": "m"},
+  {"check": "a frame out of one plane: section area times the lines", "volume": [168329.20065876978, 126246.90049407734, 105205.75041173112]},
+  {"command": "sketch.set_dimension", "params": {"part": "$part.id", "sketch": "$s.id", "id": "c_d1", "value": "500"}},
+  {"command": "sketch.set_dimension", "params": {"part": "$part.id", "sketch": "$s.id", "id": "c_d3", "value": "180"}},
+  {"check": "changed lengths keep the names", "volume": [210411.50082346224, 126246.90049407734, 75748.1402964464]},
+  {"command": "feature.edit", "params": {"part": "$part.id", "id": "$m.id", "definition": {"path": {"sketch": "$s.id"}, "size": "SHS 50x50x4", "corner": "miter"}}},
+  {"check": "a larger tube keeps the names", "volume": [347398.2236861551, 208438.93421169306, 125063.36052701584]}
+]

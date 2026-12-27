@@ -1,0 +1,157 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Face fillet"
+  },
+  "as": "part"
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "10 mm"
+  }
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XY"
+    },
+    "entities": [
+     {
+      "id": "e_a1",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        40,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e_a2",
+      "line": {
+       "from": [
+        40,
+        0
+       ],
+       "to": [
+        40,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a3",
+      "line": {
+       "from": [
+        40,
+        20
+       ],
+       "to": [
+        0,
+        20
+       ]
+      }
+     },
+     {
+      "id": "e_a4",
+      "line": {
+       "from": [
+        0,
+        20
+       ],
+       "to": [
+        0,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/extrude",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "depth": "height"
+   }
+  },
+  "as": "e1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/fillet",
+   "definition": {
+    "edges": [
+     {
+      "query": {
+       "edges_of": {
+        "face": "${e1.id}/cap-end"
+       }
+      }
+     }
+    ],
+    "radius": "1 mm"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "check": "top face filleted by its face",
+  "volume": 7974.63126096718
+ },
+ {
+  "command": "parameter.set",
+  "params": {
+   "part": "$part.id",
+   "name": "height",
+   "expr": "25 mm"
+  }
+ },
+ {
+  "check": "height 25, the fillet follows the face",
+  "volume": 19974.63126096718
+ },
+ {
+  "command": "feature.edit",
+  "params": {
+   "part": "$part.id",
+   "id": "$f1.id",
+   "definition": {
+    "edges": [
+     {
+      "query": {
+       "edges_of": {
+        "face": "${e1.id}/cap-end"
+       }
+      }
+     }
+    ],
+    "radius": "2 mm"
+   }
+  }
+ },
+ {
+  "check": "radius 2",
+  "volume": 19900.058969306672
+ }
+]

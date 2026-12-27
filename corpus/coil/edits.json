@@ -1,0 +1,70 @@
+[
+ {
+  "command": "part.create",
+  "params": {
+   "name": "Coil"
+  },
+  "as": "part"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/sketch",
+   "definition": {
+    "plane": {
+     "datum": "XZ"
+    },
+    "entities": [
+     {
+      "id": "e_w",
+      "circle": {
+       "center": [
+        8,
+        0
+       ],
+       "radius": 1
+      }
+     },
+     {
+      "id": "e_z",
+      "line": {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        10
+       ]
+      },
+      "construction": true
+     }
+    ]
+   }
+  },
+  "as": "s1"
+ },
+ {
+  "command": "feature.create",
+  "params": {
+   "part": "$part.id",
+   "type": "builtin/coil",
+   "definition": {
+    "profile": {
+     "sketch": "$s1.id"
+    },
+    "axis": {
+     "line": "e_z"
+    },
+    "pitch": "4 mm",
+    "turns": "5"
+   }
+  },
+  "as": "w1"
+ },
+ {
+  "check": "a spring of five turns",
+  "volume": 789.568352660832
+ }
+]

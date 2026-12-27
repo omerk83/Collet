@@ -1,0 +1,15 @@
+[
+  {"command": "part.create", "params": {"name": "Rib"}, "as": "part"},
+  {"command": "parameter.set", "params": {"part": "$part.id", "name": "t", "expr": "4 mm"}},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XZ"}, "entities": [{"id": "e_a1", "line": {"from": [0, 0], "to": [60, 0]}}, {"id": "e_a2", "line": {"from": [60, 0], "to": [60, 10]}}, {"id": "e_a3", "line": {"from": [60, 10], "to": [10, 10]}}, {"id": "e_a4", "line": {"from": [10, 10], "to": [10, 50]}}, {"id": "e_a5", "line": {"from": [10, 50], "to": [0, 50]}}, {"id": "e_a6", "line": {"from": [0, 50], "to": [0, 0]}}]}}, "as": "s1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/extrude", "definition": {"profile": {"sketch": "$s1.id"}, "end": "mid_plane", "depth": "30 mm"}}, "as": "x1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"datum": "XZ"}, "entities": [{"id": "e_b1", "line": {"from": [10, 40], "to": [40, 10]}}]}}, "as": "s2"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/rib", "definition": {"profile": {"sketch": "$s2.id"}, "thickness": "t"}}, "as": "r1"},
+  {"check": "a gusset fills the corner below the line", "volume": 31800.0},
+  {"command": "parameter.set", "params": {"part": "$part.id", "name": "t", "expr": "6 mm"}},
+  {"check": "a thicker gusset", "volume": 32700.0},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/plane", "definition": {"kind": "offset", "plane": [{"datum": "XY"}], "distance": "30 mm"}}, "as": "p1"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/sketch", "definition": {"plane": {"plane": "$p1.id"}, "entities": [{"id": "e_c1", "line": {"from": [10, 10], "to": [40, 10]}}]}}, "as": "s3"},
+  {"command": "feature.create", "params": {"part": "$part.id", "type": "builtin/rib", "definition": {"profile": {"sketch": "$s3.id"}, "thickness": "2 mm", "direction": "normal"}}, "as": "r2"},
+  {"check": "a wall from a plane above runs down to the floor", "volume": 33900.0}
+]

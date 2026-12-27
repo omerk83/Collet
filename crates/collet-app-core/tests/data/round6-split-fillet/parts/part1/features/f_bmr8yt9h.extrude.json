@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "f_bmr8yt9h",
+  "type": "builtin/extrude",
+  "name": "Extrude1",
+  "definition": {
+    "profile": {
+      "sketch": "f_464qqgfx"
+    },
+    "depth": "10 mm"
+  }
+}

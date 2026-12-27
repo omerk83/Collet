@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="2,15 10,19 20,13.5 12,9.5" fill="#2fa86b" fill-opacity="0.45" stroke="currentColor" stroke-width="1.0"/>
+  <polygon points="2,15 10,19 10,21 2,17" fill="#2fa86b" fill-opacity="0.85" stroke="currentColor" stroke-width="1.0"/>
+  <polygon points="10,19 20,13.5 20,15.5 10,21" fill="#2fa86b" fill-opacity="0.65" stroke="currentColor" stroke-width="1.0"/>
+  <polygon points="6,13 6,4 14,8 14,11.2 10,9.5" fill="#2fa86b" fill-opacity="0.8" stroke="currentColor" stroke-width="1.0"/>
+  <ellipse cx="10" cy="9" rx="1.6" ry="1.9" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1.0"/>
+</svg>
